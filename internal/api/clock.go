@@ -119,6 +119,8 @@ func (s *Server) handleAtlas(w http.ResponseWriter, r *http.Request) {
 			"global_cpi":              v.Snapshot.GlobalCPI,
 			"global_purchasing_power": v.Snapshot.GlobalPurchasingPower,
 		},
+		"markets":  v.Snapshot.Markets,
+		"factions": v.Snapshot.Factions,
 		"regions":  v.Snapshot.Regions,
 		"routes":   v.Snapshot.Routes,
 		"events":   v.Snapshot.RecentEvents,
