@@ -18,7 +18,7 @@ const output=await build({absWorkingDir:root,bundle:true,minify:true,write:false
  createRoot(document.getElementById("root")).render(<MemoryRouter><MapPage archiveFiles={JSON.parse(document.getElementById('survey').textContent)}/></MemoryRouter>)
  `},plugins:[{name:"archive",setup(builder){
  builder.onResolve({filter:/^(\.\/SurveyMap|@\/services\/restClient)$/},a=>({path:a.path,namespace:'archive'}))
- builder.onLoad({filter:/.*/,namespace:'archive'},()=>({contents:'export default function Field(){return null};export const apiRequest=()=>Promise.reject()'}))
+ builder.onLoad({filter:/.*/,namespace:'archive'},()=>({contents:'export default function Field(){return null};export const getApiBaseUrl=()=>"";export const apiRequest=()=>Promise.reject()'}))
  }}]})
 const get=ext=>output.outputFiles.find(f=>f.path.endsWith(ext)).text
 const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemora · World atlas · 64 YAR</title>
