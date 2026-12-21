@@ -1,0 +1,9 @@
+bin/
+colab/
+data/
+docs/
+scripts/
+*.db
+*.db-wal
+*.db-shm
+*.tar.gz

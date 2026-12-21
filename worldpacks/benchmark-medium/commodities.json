@@ -1,0 +1,628 @@
+[
+  {
+    "id": "grain",
+    "name": "Grain",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 18,
+    "perishability": 0.004,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.42
+  },
+  {
+    "id": "fish",
+    "name": "Salt Fish",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 24,
+    "perishability": 0.012,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.18
+  },
+  {
+    "id": "timber",
+    "name": "Timber",
+    "category": "timber",
+    "unit": "m3",
+    "base_price_krm": 16,
+    "perishability": 0.001,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.14
+  },
+  {
+    "id": "coal",
+    "name": "Thermal Coal",
+    "category": "energy",
+    "unit": "ton",
+    "base_price_krm": 22,
+    "perishability": 0,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.22
+  },
+  {
+    "id": "iron_ore",
+    "name": "Iron Ore",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 28,
+    "perishability": 0,
+    "weight": 2,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "copper_ore",
+    "name": "Copper Ore",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 36,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": false,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "worldshard",
+    "name": "Worldshard Crystal",
+    "category": "lore",
+    "unit": "kg",
+    "base_price_krm": 240,
+    "perishability": 0,
+    "weight": 0.4,
+    "strategic": true,
+    "demand_per_cap": 0.015
+  },
+  {
+    "id": "aetherium",
+    "name": "Aetherium Core Dust",
+    "category": "lore",
+    "unit": "kg",
+    "base_price_krm": 380,
+    "perishability": 0,
+    "weight": 0.3,
+    "strategic": true,
+    "demand_per_cap": 0.008
+  },
+  {
+    "id": "steel",
+    "name": "Refined Steel",
+    "category": "industrial",
+    "unit": "ton",
+    "base_price_krm": 68,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": true,
+    "demand_per_cap": 0.08,
+    "recipe_inputs": [
+      {
+        "commodity_id": "iron_ore",
+        "qty": 1.4
+      },
+      {
+        "commodity_id": "coal",
+        "qty": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fuel_cells",
+    "name": "Fuel Cells",
+    "category": "energy",
+    "unit": "crate",
+    "base_price_krm": 92,
+    "perishability": 0.002,
+    "weight": 0.9,
+    "strategic": true,
+    "demand_per_cap": 0.11,
+    "recipe_inputs": [
+      {
+        "commodity_id": "coal",
+        "qty": 0.9
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.08
+      }
+    ]
+  },
+  {
+    "id": "medicine",
+    "name": "Medical Rations",
+    "category": "industrial",
+    "unit": "crate",
+    "base_price_krm": 84,
+    "perishability": 0.006,
+    "weight": 0.5,
+    "strategic": false,
+    "demand_per_cap": 0.07
+  },
+  {
+    "id": "rations",
+    "name": "Preserved Rations",
+    "category": "food",
+    "unit": "crate",
+    "base_price_krm": 42,
+    "perishability": 0.001,
+    "weight": 0.8,
+    "strategic": false,
+    "demand_per_cap": 0.15,
+    "recipe_inputs": [
+      {
+        "commodity_id": "grain",
+        "qty": 0.8
+      },
+      {
+        "commodity_id": "fish",
+        "qty": 0.3
+      }
+    ]
+  },
+  {
+    "id": "optics",
+    "name": "Leyline Optics",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 190,
+    "perishability": 0,
+    "weight": 0.4,
+    "strategic": false,
+    "demand_per_cap": 0.02,
+    "recipe_inputs": [
+      {
+        "commodity_id": "copper_ore",
+        "qty": 0.6
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.25
+      }
+    ]
+  },
+  {
+    "id": "textiles",
+    "name": "Weave Textiles",
+    "category": "industrial",
+    "unit": "bale",
+    "base_price_krm": 34,
+    "perishability": 0.002,
+    "weight": 0.6,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "lumber",
+    "name": "Structural Lumber",
+    "category": "timber",
+    "unit": "m3",
+    "base_price_krm": 30,
+    "perishability": 0.001,
+    "weight": 1.1,
+    "strategic": false,
+    "demand_per_cap": 0.09,
+    "recipe_inputs": [
+      {
+        "commodity_id": "timber",
+        "qty": 1.2
+      }
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Mineral Salt",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 15,
+    "perishability": 0,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.08
+  },
+  {
+    "id": "oil",
+    "name": "Refined Oil",
+    "category": "energy",
+    "unit": "bbl",
+    "base_price_krm": 58,
+    "perishability": 0.001,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "alloy",
+    "name": "Crystal Alloy",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 145,
+    "perishability": 0,
+    "weight": 1.5,
+    "strategic": true,
+    "demand_per_cap": 0.03,
+    "recipe_inputs": [
+      {
+        "commodity_id": "steel",
+        "qty": 0.8
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.2
+      }
+    ]
+  },
+  {
+    "id": "components",
+    "name": "Mech Components",
+    "category": "industrial",
+    "unit": "crate",
+    "base_price_krm": 210,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": true,
+    "demand_per_cap": 0.025,
+    "recipe_inputs": [
+      {
+        "commodity_id": "steel",
+        "qty": 0.7
+      },
+      {
+        "commodity_id": "copper_ore",
+        "qty": 0.5
+      }
+    ]
+  },
+  {
+    "id": "resonator",
+    "name": "Relay Resonator",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 320,
+    "perishability": 0,
+    "weight": 0.5,
+    "strategic": true,
+    "demand_per_cap": 0.01,
+    "recipe_inputs": [
+      {
+        "commodity_id": "aetherium",
+        "qty": 0.2
+      },
+      {
+        "commodity_id": "optics",
+        "qty": 0.5
+      }
+    ]
+  },
+  {
+    "id": "cmd_21",
+    "name": "Draft metal Good 21",
+    "category": "metal",
+    "unit": "unit",
+    "base_price_krm": 93,
+    "perishability": 0,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_22",
+    "name": "Draft industrial Good 22",
+    "category": "industrial",
+    "unit": "unit",
+    "base_price_krm": 97,
+    "perishability": 0,
+    "weight": 0.7,
+    "strategic": false,
+    "demand_per_cap": 0.04
+  },
+  {
+    "id": "cmd_23",
+    "name": "Draft timber Good 23",
+    "category": "timber",
+    "unit": "unit",
+    "base_price_krm": 98,
+    "perishability": 0,
+    "weight": 1.1,
+    "strategic": false,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "cmd_24",
+    "name": "Draft lore Good 24",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 172,
+    "perishability": 0,
+    "weight": 1.9,
+    "strategic": true,
+    "demand_per_cap": 0.06
+  },
+  {
+    "id": "cmd_25",
+    "name": "Draft food Good 25",
+    "category": "food",
+    "unit": "unit",
+    "base_price_krm": 113,
+    "perishability": 0.004,
+    "weight": 1.7,
+    "strategic": false,
+    "demand_per_cap": 0.04
+  },
+  {
+    "id": "cmd_26",
+    "name": "Draft energy Good 26",
+    "category": "energy",
+    "unit": "unit",
+    "base_price_krm": 124,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "cmd_27",
+    "name": "Draft metal Good 27",
+    "category": "metal",
+    "unit": "unit",
+    "base_price_krm": 51,
+    "perishability": 0,
+    "weight": 2,
+    "strategic": false,
+    "demand_per_cap": 0.06
+  },
+  {
+    "id": "cmd_28",
+    "name": "Draft industrial Good 28",
+    "category": "industrial",
+    "unit": "unit",
+    "base_price_krm": 76,
+    "perishability": 0,
+    "weight": 0.8,
+    "strategic": false,
+    "demand_per_cap": 0.08
+  },
+  {
+    "id": "cmd_29",
+    "name": "Draft timber Good 29",
+    "category": "timber",
+    "unit": "unit",
+    "base_price_krm": 91,
+    "perishability": 0,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.06
+  },
+  {
+    "id": "cmd_30",
+    "name": "Draft lore Good 30",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 142,
+    "perishability": 0,
+    "weight": 1.3,
+    "strategic": true,
+    "demand_per_cap": 0.08
+  },
+  {
+    "id": "cmd_31",
+    "name": "Draft food Good 31",
+    "category": "food",
+    "unit": "unit",
+    "base_price_krm": 45,
+    "perishability": 0.01,
+    "weight": 1.7,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "cmd_32",
+    "name": "Draft energy Good 32",
+    "category": "energy",
+    "unit": "unit",
+    "base_price_krm": 144,
+    "perishability": 0,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.04
+  },
+  {
+    "id": "cmd_33",
+    "name": "Draft metal Good 33",
+    "category": "metal",
+    "unit": "unit",
+    "base_price_krm": 98,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "cmd_34",
+    "name": "Draft industrial Good 34",
+    "category": "industrial",
+    "unit": "unit",
+    "base_price_krm": 92,
+    "perishability": 0,
+    "weight": 1.3,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "cmd_35",
+    "name": "Draft timber Good 35",
+    "category": "timber",
+    "unit": "unit",
+    "base_price_krm": 52,
+    "perishability": 0,
+    "weight": 0.7,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "cmd_36",
+    "name": "Draft lore Good 36",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 53,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": true,
+    "demand_per_cap": 0.07
+  },
+  {
+    "id": "cmd_37",
+    "name": "Draft food Good 37",
+    "category": "food",
+    "unit": "unit",
+    "base_price_krm": 164,
+    "perishability": 0.012,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_38",
+    "name": "Draft energy Good 38",
+    "category": "energy",
+    "unit": "unit",
+    "base_price_krm": 40,
+    "perishability": 0,
+    "weight": 0.5,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_39",
+    "name": "Draft metal Good 39",
+    "category": "metal",
+    "unit": "unit",
+    "base_price_krm": 174,
+    "perishability": 0,
+    "weight": 0.6,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "cmd_40",
+    "name": "Draft industrial Good 40",
+    "category": "industrial",
+    "unit": "unit",
+    "base_price_krm": 92,
+    "perishability": 0,
+    "weight": 1.1,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_41",
+    "name": "Draft timber Good 41",
+    "category": "timber",
+    "unit": "unit",
+    "base_price_krm": 136,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": false,
+    "demand_per_cap": 0.02
+  },
+  {
+    "id": "cmd_42",
+    "name": "Draft lore Good 42",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 56,
+    "perishability": 0,
+    "weight": 1.5,
+    "strategic": true,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "cmd_43",
+    "name": "Draft food Good 43",
+    "category": "food",
+    "unit": "unit",
+    "base_price_krm": 105,
+    "perishability": 0.011,
+    "weight": 2,
+    "strategic": false,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "cmd_44",
+    "name": "Draft energy Good 44",
+    "category": "energy",
+    "unit": "unit",
+    "base_price_krm": 130,
+    "perishability": 0,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_45",
+    "name": "Draft metal Good 45",
+    "category": "metal",
+    "unit": "unit",
+    "base_price_krm": 71,
+    "perishability": 0,
+    "weight": 1.1,
+    "strategic": false,
+    "demand_per_cap": 0.09000000000000001
+  },
+  {
+    "id": "cmd_46",
+    "name": "Draft industrial Good 46",
+    "category": "industrial",
+    "unit": "unit",
+    "base_price_krm": 161,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.06
+  },
+  {
+    "id": "cmd_47",
+    "name": "Draft timber Good 47",
+    "category": "timber",
+    "unit": "unit",
+    "base_price_krm": 113,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.04
+  },
+  {
+    "id": "cmd_48",
+    "name": "Draft lore Good 48",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 63,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": true,
+    "demand_per_cap": 0.06
+  },
+  {
+    "id": "cmd_49",
+    "name": "Draft food Good 49",
+    "category": "food",
+    "unit": "unit",
+    "base_price_krm": 158,
+    "perishability": 0.012,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "cmd_50",
+    "name": "Draft energy Good 50",
+    "category": "energy",
+    "unit": "unit",
+    "base_price_krm": 118,
+    "perishability": 0,
+    "weight": 1.5,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  }
+]

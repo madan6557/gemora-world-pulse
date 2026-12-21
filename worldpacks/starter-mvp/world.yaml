@@ -1,0 +1,65 @@
+schema_version: 1
+id: gemora-starter-mvp
+name: Gemora Starter MVP (Draft Fixture)
+status: draft-fixture
+description: Synthetic fixture using Gemora single currency Kron (KRM), decoupled from placeholder website map.
+currency:
+    code: KRM
+    name: Gemora Kron
+    initial_supply_krm: 5.645895e+06
+    initial_reserve_krm: 4.690246e+06
+    base_interest_rate: 0.045
+    base_idr_per_krm: 1200
+    floor_idr_per_krm: 100
+default_seed: 281301
+calendar:
+    months_per_year: 13
+    days_per_month: 28
+    festival_days: 1
+    leap_every_years: 4
+    start_year: 1
+    month_names:
+        - Aurelia
+        - Vireon
+        - Solstice
+        - Thalassa
+        - Pyra
+        - Echelon
+        - Zenith
+        - Cinder
+        - Vesper
+        - Noctis
+        - Obsidia
+        - Borealis
+        - Astral
+    season_by_month:
+        - Dawn-Bloom
+        - Dawn-Bloom
+        - Dawn-Bloom
+        - High-Sun
+        - High-Sun
+        - High-Sun
+        - Monsoon
+        - Monsoon
+        - Monsoon
+        - Monsoon
+        - Ash-Frost
+        - Ash-Frost
+        - Ash-Frost
+    festival_day_name: Violet Concord Day
+tuning:
+    price_damping: 0.08
+    max_daily_price_move_pct: 0.06
+    min_price_ratio: 0.35
+    max_price_ratio: 4.5
+    trade_arbitrage_rate: 0.18
+    monetary_damping: 0.03
+    base_birth_rate_monthly: 0.0022
+    base_death_rate_monthly: 0.0014
+    migration_rate_monthly: 0.012
+    shock_daily_prob: 0.025
+    shock_cooldown_days: 18
+    strike_threshold: 38
+    looting_threshold: 24
+    unrest_threshold: 15
+    war_demand_multiplier: 1.45

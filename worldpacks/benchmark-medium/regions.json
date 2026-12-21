@@ -1,0 +1,3094 @@
+[
+  {
+    "id": "reg_01",
+    "name": "Draft Sector 01",
+    "faction_id": "fac_01",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 783.3,
+      "y": 500
+    },
+    "elevation_m": 331,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 1,
+    "comm_quality": 0.74,
+    "base_population": 33912,
+    "initial_sentiment": 70.2,
+    "food_focus": 1.07,
+    "industry_focus": 0.91,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 16308,
+        "initial": 11393,
+        "renewable": true,
+        "regen_per_day": 31.86,
+        "extract_rate": 36.04
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19708,
+        "initial": 14168.6,
+        "renewable": true,
+        "regen_per_day": 21.33,
+        "extract_rate": 19.26
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 40170,
+        "initial": 30767,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 8.16
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 13934,
+        "initial": 9486.3,
+        "renewable": true,
+        "regen_per_day": 39.72,
+        "extract_rate": 15.35
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 35197,
+        "initial": 30888.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 15.78
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 12351,
+        "initial": 10915.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.94
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 7654,
+        "initial": 5868.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.66
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 3671,
+        "initial": 2519.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 3.24
+      }
+    ]
+  },
+  {
+    "id": "reg_02",
+    "name": "Draft Sector 02",
+    "faction_id": "fac_02",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 779.9,
+      "y": 535.4
+    },
+    "elevation_m": 526,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 1,
+    "comm_quality": 0.88,
+    "base_population": 20747,
+    "initial_sentiment": 56.3,
+    "food_focus": 1.07,
+    "industry_focus": 0.89,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 21770,
+        "initial": 18625.4,
+        "renewable": true,
+        "regen_per_day": 56.35,
+        "extract_rate": 39.41
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 18507,
+        "initial": 16325.5,
+        "renewable": true,
+        "regen_per_day": 28.99,
+        "extract_rate": 11.26
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 42645,
+        "initial": 35432.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 21.73
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 14694,
+        "initial": 13614.1,
+        "renewable": true,
+        "regen_per_day": 21.26,
+        "extract_rate": 27.33
+      }
+    ]
+  },
+  {
+    "id": "reg_03",
+    "name": "Draft Sector 03",
+    "faction_id": "fac_03",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 779.7,
+      "y": 571.8
+    },
+    "elevation_m": 887,
+    "coastal": false,
+    "gec_tier": "Metamorphic",
+    "danger_level": 4,
+    "comm_quality": 0.43,
+    "base_population": 60426,
+    "initial_sentiment": 67.5,
+    "food_focus": 0.56,
+    "industry_focus": 0.94,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 18377,
+        "initial": 12929.1,
+        "renewable": true,
+        "regen_per_day": 27.36,
+        "extract_rate": 33.32
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11570,
+        "initial": 10102.8,
+        "renewable": true,
+        "regen_per_day": 22.51,
+        "extract_rate": 21.37
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 44835,
+        "initial": 35020.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.98
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 25007,
+        "initial": 20306.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.94
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 5055,
+        "initial": 4304.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 3.57
+      }
+    ]
+  },
+  {
+    "id": "reg_04",
+    "name": "Draft Sector 04",
+    "faction_id": "fac_04",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 870,
+      "y": 646.5
+    },
+    "elevation_m": 79,
+    "coastal": true,
+    "gec_tier": "Zero-State",
+    "danger_level": 3,
+    "comm_quality": 0.54,
+    "base_population": 36724,
+    "initial_sentiment": 61.8,
+    "food_focus": 0.59,
+    "industry_focus": 0.86,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 27004,
+        "initial": 18398.6,
+        "renewable": true,
+        "regen_per_day": 28.13,
+        "extract_rate": 29.27
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9888,
+        "initial": 8965.8,
+        "renewable": true,
+        "regen_per_day": 24.3,
+        "extract_rate": 15.24
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 38028,
+        "initial": 31893.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.31
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 10072,
+        "initial": 7613.2,
+        "renewable": true,
+        "regen_per_day": 34.78,
+        "extract_rate": 13.04
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 16233,
+        "initial": 12951.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 15.37
+      }
+    ]
+  },
+  {
+    "id": "reg_05",
+    "name": "Draft Sector 05",
+    "faction_id": "fac_05",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 687.1,
+      "y": 602.9
+    },
+    "elevation_m": 722,
+    "coastal": false,
+    "gec_tier": "Zero-State",
+    "danger_level": 3,
+    "comm_quality": 0.9,
+    "base_population": 60550,
+    "initial_sentiment": 67.1,
+    "food_focus": 1.18,
+    "industry_focus": 0.75,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 27013,
+        "initial": 25118.4,
+        "renewable": true,
+        "regen_per_day": 45.44,
+        "extract_rate": 33.3
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19268,
+        "initial": 13936,
+        "renewable": true,
+        "regen_per_day": 26.71,
+        "extract_rate": 23.21
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 33480,
+        "initial": 24303.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.24
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 33779,
+        "initial": 28089.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 14.99
+      }
+    ]
+  },
+  {
+    "id": "reg_06",
+    "name": "Draft Sector 06",
+    "faction_id": "fac_06",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 810,
+      "y": 725.2
+    },
+    "elevation_m": 291,
+    "coastal": false,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.56,
+    "base_population": 32133,
+    "initial_sentiment": 71.8,
+    "food_focus": 0.92,
+    "industry_focus": 0.99,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12181,
+        "initial": 8394.9,
+        "renewable": true,
+        "regen_per_day": 39.86,
+        "extract_rate": 40.51
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 12854,
+        "initial": 11537.7,
+        "renewable": true,
+        "regen_per_day": 29.16,
+        "extract_rate": 11.64
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 32505,
+        "initial": 28078.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.21
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 4633,
+        "initial": 3665.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 4.03
+      }
+    ]
+  },
+  {
+    "id": "reg_07",
+    "name": "Draft Sector 07",
+    "faction_id": "fac_07",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 771.7,
+      "y": 755.1
+    },
+    "elevation_m": 267,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.5,
+    "base_population": 79203,
+    "initial_sentiment": 70,
+    "food_focus": 0.95,
+    "industry_focus": 0.5,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 17194,
+        "initial": 12038.8,
+        "renewable": true,
+        "regen_per_day": 48.44,
+        "extract_rate": 32.29
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 20213,
+        "initial": 15946.3,
+        "renewable": true,
+        "regen_per_day": 25.94,
+        "extract_rate": 14.08
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 36044,
+        "initial": 32955.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 19.53
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 10791,
+        "initial": 8022.5,
+        "renewable": true,
+        "regen_per_day": 41.25,
+        "extract_rate": 16.69
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 31546,
+        "initial": 22890.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 21.21
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 29988,
+        "initial": 24361.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.94
+      }
+    ]
+  },
+  {
+    "id": "reg_08",
+    "name": "Draft Sector 08",
+    "faction_id": "fac_08",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 716.5,
+      "y": 761.7
+    },
+    "elevation_m": 569,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.73,
+    "base_population": 71292,
+    "initial_sentiment": 59.8,
+    "food_focus": 0.64,
+    "industry_focus": 0.81,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 24727,
+        "initial": 16977.9,
+        "renewable": true,
+        "regen_per_day": 50.21,
+        "extract_rate": 24.53
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 17776,
+        "initial": 13785.5,
+        "renewable": true,
+        "regen_per_day": 19.59,
+        "extract_rate": 29.29
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 36722,
+        "initial": 28697.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.67
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 8587,
+        "initial": 7358.8,
+        "renewable": true,
+        "regen_per_day": 36.58,
+        "extract_rate": 16.16
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 5660,
+        "initial": 4294,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.96
+      }
+    ]
+  },
+  {
+    "id": "reg_09",
+    "name": "Draft Sector 09",
+    "faction_id": "fac_09",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 724.4,
+      "y": 853.6
+    },
+    "elevation_m": 672,
+    "coastal": false,
+    "gec_tier": "Zero-State",
+    "danger_level": 1,
+    "comm_quality": 0.63,
+    "base_population": 57374,
+    "initial_sentiment": 75.4,
+    "food_focus": 1.08,
+    "industry_focus": 1.22,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 19034,
+        "initial": 15213.9,
+        "renewable": true,
+        "regen_per_day": 23.27,
+        "extract_rate": 24.47
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11195,
+        "initial": 9583.5,
+        "renewable": true,
+        "regen_per_day": 24.93,
+        "extract_rate": 23.95
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 22737,
+        "initial": 17528.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.79
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 35316,
+        "initial": 24178.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.66
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 7275,
+        "initial": 4973.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 3.57
+      }
+    ]
+  },
+  {
+    "id": "reg_10",
+    "name": "Draft Sector 10",
+    "faction_id": "fac_10",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 615.2,
+      "y": 744.9
+    },
+    "elevation_m": 308,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.46,
+    "base_population": 24088,
+    "initial_sentiment": 66.5,
+    "food_focus": 0.76,
+    "industry_focus": 0.78,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15751,
+        "initial": 14017,
+        "renewable": true,
+        "regen_per_day": 24.79,
+        "extract_rate": 23.92
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 18263,
+        "initial": 14486.2,
+        "renewable": true,
+        "regen_per_day": 23.49,
+        "extract_rate": 10.71
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 31927,
+        "initial": 25067.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.97
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 12888,
+        "initial": 9526.2,
+        "renewable": true,
+        "regen_per_day": 18.32,
+        "extract_rate": 26.64
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 31128,
+        "initial": 25790.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 13.28
+      }
+    ]
+  },
+  {
+    "id": "reg_11",
+    "name": "Draft Sector 11",
+    "faction_id": "fac_11",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 608.4,
+      "y": 833.6
+    },
+    "elevation_m": 508,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.9,
+    "base_population": 88667,
+    "initial_sentiment": 77.5,
+    "food_focus": 0.74,
+    "industry_focus": 0.6,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 16505,
+        "initial": 14085.2,
+        "renewable": true,
+        "regen_per_day": 38.09,
+        "extract_rate": 33.57
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 13665,
+        "initial": 9586.6,
+        "renewable": true,
+        "regen_per_day": 21.64,
+        "extract_rate": 20
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 22234,
+        "initial": 18173.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.14
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 38556,
+        "initial": 26567.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 15.52
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 4589,
+        "initial": 3148.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.59
+      }
+    ]
+  },
+  {
+    "id": "reg_12",
+    "name": "Draft Sector 12",
+    "faction_id": "fac_12",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 538.2,
+      "y": 700.3
+    },
+    "elevation_m": 472,
+    "coastal": false,
+    "gec_tier": "Metamorphic",
+    "danger_level": 3,
+    "comm_quality": 0.52,
+    "base_population": 88050,
+    "initial_sentiment": 80.4,
+    "food_focus": 0.98,
+    "industry_focus": 1.24,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 24503,
+        "initial": 18312.8,
+        "renewable": true,
+        "regen_per_day": 38.57,
+        "extract_rate": 36.64
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16625,
+        "initial": 13586.3,
+        "renewable": true,
+        "regen_per_day": 33.87,
+        "extract_rate": 23.64
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 22734,
+        "initial": 16005.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.43
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 7752,
+        "initial": 6694.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.66
+      }
+    ]
+  },
+  {
+    "id": "reg_13",
+    "name": "Draft Sector 13",
+    "faction_id": "fac_13",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 526.2,
+      "y": 916.4
+    },
+    "elevation_m": 792,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.69,
+    "base_population": 33690,
+    "initial_sentiment": 71.4,
+    "food_focus": 0.82,
+    "industry_focus": 0.7,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15798,
+        "initial": 13813.3,
+        "renewable": true,
+        "regen_per_day": 26.29,
+        "extract_rate": 30.2
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 10994,
+        "initial": 8604.6,
+        "renewable": true,
+        "regen_per_day": 24.51,
+        "extract_rate": 21.66
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 31866,
+        "initial": 23442,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.08
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 14463,
+        "initial": 12417.4,
+        "renewable": true,
+        "regen_per_day": 30.9,
+        "extract_rate": 27.27
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 34738,
+        "initial": 26599.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 14.8
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 22356,
+        "initial": 18675.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 7.82
+      }
+    ]
+  },
+  {
+    "id": "reg_14",
+    "name": "Draft Sector 14",
+    "faction_id": "fac_14",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 485.1,
+      "y": 736.8
+    },
+    "elevation_m": 380,
+    "coastal": true,
+    "gec_tier": "Zero-State",
+    "danger_level": 3,
+    "comm_quality": 0.95,
+    "base_population": 74633,
+    "initial_sentiment": 83.8,
+    "food_focus": 1.07,
+    "industry_focus": 0.77,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 17230,
+        "initial": 12149.5,
+        "renewable": true,
+        "regen_per_day": 31.17,
+        "extract_rate": 33.41
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 14029,
+        "initial": 12518.8,
+        "renewable": true,
+        "regen_per_day": 25.52,
+        "extract_rate": 11.66
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 29961,
+        "initial": 23044.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 21.53
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 14720,
+        "initial": 13243.7,
+        "renewable": true,
+        "regen_per_day": 29.41,
+        "extract_rate": 23.51
+      }
+    ]
+  },
+  {
+    "id": "reg_15",
+    "name": "Draft Sector 15",
+    "faction_id": "fac_15",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 458.6,
+      "y": 717.1
+    },
+    "elevation_m": 484,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.47,
+    "base_population": 20422,
+    "initial_sentiment": 71.4,
+    "food_focus": 0.97,
+    "industry_focus": 1.08,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 19940,
+        "initial": 17160,
+        "renewable": true,
+        "regen_per_day": 43.87,
+        "extract_rate": 43.31
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 17435,
+        "initial": 12707.2,
+        "renewable": true,
+        "regen_per_day": 25.96,
+        "extract_rate": 29.37
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 26895,
+        "initial": 20483,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 19.72
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 34030,
+        "initial": 25517.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.83
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 4932,
+        "initial": 3683.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 4.41
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 5530,
+        "initial": 5082.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 1.27
+      }
+    ]
+  },
+  {
+    "id": "reg_16",
+    "name": "Draft Sector 16",
+    "faction_id": "fac_01",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 413,
+      "y": 767.7
+    },
+    "elevation_m": 523,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.73,
+    "base_population": 84267,
+    "initial_sentiment": 70.7,
+    "food_focus": 1.1,
+    "industry_focus": 0.75,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 16408,
+        "initial": 11575.1,
+        "renewable": true,
+        "regen_per_day": 31.72,
+        "extract_rate": 30.64
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11661,
+        "initial": 10150,
+        "renewable": true,
+        "regen_per_day": 23.57,
+        "extract_rate": 22.35
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 31325,
+        "initial": 27326.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 13.72
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 11465,
+        "initial": 8147.8,
+        "renewable": true,
+        "regen_per_day": 28.42,
+        "extract_rate": 24.85
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 23767,
+        "initial": 19757.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.45
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 11231,
+        "initial": 9205.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.41
+      }
+    ]
+  },
+  {
+    "id": "reg_17",
+    "name": "Draft Sector 17",
+    "faction_id": "fac_02",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 404.1,
+      "y": 703.7
+    },
+    "elevation_m": 667,
+    "coastal": false,
+    "gec_tier": "Metamorphic",
+    "danger_level": 4,
+    "comm_quality": 0.8,
+    "base_population": 86613,
+    "initial_sentiment": 80.3,
+    "food_focus": 1.13,
+    "industry_focus": 1.19,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 21986,
+        "initial": 19755.7,
+        "renewable": true,
+        "regen_per_day": 41.26,
+        "extract_rate": 38.18
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 15129,
+        "initial": 11259.5,
+        "renewable": true,
+        "regen_per_day": 25.36,
+        "extract_rate": 23.25
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 49790,
+        "initial": 36956,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.19
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 32370,
+        "initial": 27939.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.61
+      }
+    ]
+  },
+  {
+    "id": "reg_18",
+    "name": "Draft Sector 18",
+    "faction_id": "fac_03",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 254.5,
+      "y": 886.9
+    },
+    "elevation_m": 887,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.51,
+    "base_population": 27315,
+    "initial_sentiment": 67.7,
+    "food_focus": 0.87,
+    "industry_focus": 0.66,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 27081,
+        "initial": 19016.5,
+        "renewable": true,
+        "regen_per_day": 26.47,
+        "extract_rate": 37.35
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9747,
+        "initial": 8845.1,
+        "renewable": true,
+        "regen_per_day": 35.7,
+        "extract_rate": 19.5
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 35224,
+        "initial": 26520.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.51
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 9086,
+        "initial": 6367.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 3.25
+      }
+    ]
+  },
+  {
+    "id": "reg_19",
+    "name": "Draft Sector 19",
+    "faction_id": "fac_04",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 216.3,
+      "y": 843
+    },
+    "elevation_m": 401,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 2,
+    "comm_quality": 0.71,
+    "base_population": 75713,
+    "initial_sentiment": 83.1,
+    "food_focus": 1.07,
+    "industry_focus": 0.59,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 23790,
+        "initial": 18565,
+        "renewable": true,
+        "regen_per_day": 32.09,
+        "extract_rate": 40.34
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11258,
+        "initial": 10107.2,
+        "renewable": true,
+        "regen_per_day": 19.17,
+        "extract_rate": 18.7
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 49359,
+        "initial": 40953.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.38
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 8956,
+        "initial": 6716.9,
+        "renewable": true,
+        "regen_per_day": 18.2,
+        "extract_rate": 29.26
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 28530,
+        "initial": 24761.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.84
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 19295,
+        "initial": 17706.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.48
+      }
+    ]
+  },
+  {
+    "id": "reg_20",
+    "name": "Draft Sector 20",
+    "faction_id": "fac_05",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 309.2,
+      "y": 679.2
+    },
+    "elevation_m": 846,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 1,
+    "comm_quality": 0.84,
+    "base_population": 53742,
+    "initial_sentiment": 58.4,
+    "food_focus": 0.69,
+    "industry_focus": 1.29,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 16459,
+        "initial": 13061.6,
+        "renewable": true,
+        "regen_per_day": 39.4,
+        "extract_rate": 40.18
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11721,
+        "initial": 10734.3,
+        "renewable": true,
+        "regen_per_day": 35.49,
+        "extract_rate": 26.24
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 48171,
+        "initial": 35602.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 13.62
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 12753,
+        "initial": 10999.5,
+        "renewable": true,
+        "regen_per_day": 24.05,
+        "extract_rate": 17.28
+      }
+    ]
+  },
+  {
+    "id": "reg_21",
+    "name": "Draft Sector 21",
+    "faction_id": "fac_06",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 148,
+      "y": 755.7
+    },
+    "elevation_m": 540,
+    "coastal": false,
+    "gec_tier": "Catalyst",
+    "danger_level": 2,
+    "comm_quality": 0.4,
+    "base_population": 35966,
+    "initial_sentiment": 67.5,
+    "food_focus": 0.57,
+    "industry_focus": 0.63,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 26996,
+        "initial": 21754.7,
+        "renewable": true,
+        "regen_per_day": 50.46,
+        "extract_rate": 20.37
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16244,
+        "initial": 12760,
+        "renewable": true,
+        "regen_per_day": 17.73,
+        "extract_rate": 21.65
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 35668,
+        "initial": 31460.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.49
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 20142,
+        "initial": 15935.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.27
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 5915,
+        "initial": 4077.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.65
+      }
+    ]
+  },
+  {
+    "id": "reg_22",
+    "name": "Draft Sector 22",
+    "faction_id": "fac_07",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 243.3,
+      "y": 641.1
+    },
+    "elevation_m": 367,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.69,
+    "base_population": 87826,
+    "initial_sentiment": 80.8,
+    "food_focus": 0.82,
+    "industry_focus": 1.17,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 27431,
+        "initial": 21167.2,
+        "renewable": true,
+        "regen_per_day": 54.62,
+        "extract_rate": 22.86
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 15770,
+        "initial": 12358.6,
+        "renewable": true,
+        "regen_per_day": 24,
+        "extract_rate": 28.72
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 30982,
+        "initial": 22368.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 19.76
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 10192,
+        "initial": 7597.8,
+        "renewable": true,
+        "regen_per_day": 36.96,
+        "extract_rate": 25.72
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 23666,
+        "initial": 20765.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.82
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 4911,
+        "initial": 3509,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.7
+      }
+    ]
+  },
+  {
+    "id": "reg_23",
+    "name": "Draft Sector 23",
+    "faction_id": "fac_08",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 150.5,
+      "y": 638.4
+    },
+    "elevation_m": 890,
+    "coastal": false,
+    "gec_tier": "Zero-State",
+    "danger_level": 1,
+    "comm_quality": 0.9,
+    "base_population": 64806,
+    "initial_sentiment": 75.9,
+    "food_focus": 0.98,
+    "industry_focus": 0.69,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 21195,
+        "initial": 14887.6,
+        "renewable": true,
+        "regen_per_day": 29.91,
+        "extract_rate": 24.25
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 13886,
+        "initial": 11079.6,
+        "renewable": true,
+        "regen_per_day": 18.87,
+        "extract_rate": 19.15
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 24805,
+        "initial": 17169.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.97
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 20010,
+        "initial": 16911.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.57
+      }
+    ]
+  },
+  {
+    "id": "reg_24",
+    "name": "Draft Sector 24",
+    "faction_id": "fac_09",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 324.4,
+      "y": 545.1
+    },
+    "elevation_m": 248,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.42,
+    "base_population": 47927,
+    "initial_sentiment": 67.3,
+    "food_focus": 1.29,
+    "industry_focus": 0.58,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12822,
+        "initial": 11804,
+        "renewable": true,
+        "regen_per_day": 51.6,
+        "extract_rate": 31.67
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9649,
+        "initial": 8022.4,
+        "renewable": true,
+        "regen_per_day": 24.5,
+        "extract_rate": 23.06
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 26649,
+        "initial": 18774.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.59
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 9635,
+        "initial": 6889.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.26
+      }
+    ]
+  },
+  {
+    "id": "reg_25",
+    "name": "Draft Sector 25",
+    "faction_id": "fac_10",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 95.4,
+      "y": 551.1
+    },
+    "elevation_m": 759,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 1,
+    "comm_quality": 0.82,
+    "base_population": 44374,
+    "initial_sentiment": 65.7,
+    "food_focus": 1.1,
+    "industry_focus": 1.1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 18151,
+        "initial": 15937.3,
+        "renewable": true,
+        "regen_per_day": 44.24,
+        "extract_rate": 40.51
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9672,
+        "initial": 7013,
+        "renewable": true,
+        "regen_per_day": 33.11,
+        "extract_rate": 28.24
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 45398,
+        "initial": 31658,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.45
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 12521,
+        "initial": 9983.3,
+        "renewable": true,
+        "regen_per_day": 19.24,
+        "extract_rate": 15.68
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 36445,
+        "initial": 29140.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.56
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 31743,
+        "initial": 24792.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.22
+      }
+    ]
+  },
+  {
+    "id": "reg_26",
+    "name": "Draft Sector 26",
+    "faction_id": "fac_11",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 239.4,
+      "y": 500
+    },
+    "elevation_m": 892,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 1,
+    "comm_quality": 0.59,
+    "base_population": 62281,
+    "initial_sentiment": 56.5,
+    "food_focus": 0.72,
+    "industry_focus": 0.99,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 26295,
+        "initial": 21065.2,
+        "renewable": true,
+        "regen_per_day": 42.12,
+        "extract_rate": 44.67
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16071,
+        "initial": 13208.3,
+        "renewable": true,
+        "regen_per_day": 27.42,
+        "extract_rate": 20.65
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 46919,
+        "initial": 38984.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.22
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 10281,
+        "initial": 8620.1,
+        "renewable": true,
+        "regen_per_day": 19.35,
+        "extract_rate": 27.38
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 10380,
+        "initial": 7773.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.95
+      }
+    ]
+  },
+  {
+    "id": "reg_27",
+    "name": "Draft Sector 27",
+    "faction_id": "fac_12",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 58.6,
+      "y": 444.2
+    },
+    "elevation_m": 686,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.66,
+    "base_population": 64193,
+    "initial_sentiment": 68.9,
+    "food_focus": 1.25,
+    "industry_focus": 0.75,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15439,
+        "initial": 11895.5,
+        "renewable": true,
+        "regen_per_day": 53.67,
+        "extract_rate": 34.39
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9838,
+        "initial": 7491.9,
+        "renewable": true,
+        "regen_per_day": 25.31,
+        "extract_rate": 25.57
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 36848,
+        "initial": 33327.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.23
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 35460,
+        "initial": 30138.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.33
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 5820,
+        "initial": 4101.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.07
+      }
+    ]
+  },
+  {
+    "id": "reg_28",
+    "name": "Draft Sector 28",
+    "faction_id": "fac_13",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 94.5,
+      "y": 395.9
+    },
+    "elevation_m": 675,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.42,
+    "base_population": 42884,
+    "initial_sentiment": 67.2,
+    "food_focus": 0.97,
+    "industry_focus": 0.82,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15907,
+        "initial": 12092.4,
+        "renewable": true,
+        "regen_per_day": 50.5,
+        "extract_rate": 34.75
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19581,
+        "initial": 13643.9,
+        "renewable": true,
+        "regen_per_day": 23.49,
+        "extract_rate": 27.66
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 37957,
+        "initial": 27197.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.55
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 11782,
+        "initial": 9986.4,
+        "renewable": true,
+        "regen_per_day": 39.15,
+        "extract_rate": 21.94
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 14928,
+        "initial": 11935.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.22
+      }
+    ]
+  },
+  {
+    "id": "reg_29",
+    "name": "Draft Sector 29",
+    "faction_id": "fac_14",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 165.8,
+      "y": 367.7
+    },
+    "elevation_m": 429,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.75,
+    "base_population": 19094,
+    "initial_sentiment": 68.8,
+    "food_focus": 1.12,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 22000,
+        "initial": 16833.2,
+        "renewable": true,
+        "regen_per_day": 32.22,
+        "extract_rate": 34.59
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 10218,
+        "initial": 8312.2,
+        "renewable": true,
+        "regen_per_day": 17.65,
+        "extract_rate": 22.57
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 24207,
+        "initial": 18815,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.85
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 19396,
+        "initial": 14505.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.92
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 6264,
+        "initial": 4588.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.6
+      }
+    ]
+  },
+  {
+    "id": "reg_30",
+    "name": "Draft Sector 30",
+    "faction_id": "fac_15",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 161.7,
+      "y": 314
+    },
+    "elevation_m": 320,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.54,
+    "base_population": 56082,
+    "initial_sentiment": 79,
+    "food_focus": 1.1,
+    "industry_focus": 1.2,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 13010,
+        "initial": 9839.9,
+        "renewable": true,
+        "regen_per_day": 43.85,
+        "extract_rate": 34.71
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 15322,
+        "initial": 12806.8,
+        "renewable": true,
+        "regen_per_day": 35.03,
+        "extract_rate": 24.84
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 30362,
+        "initial": 24508.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 16.54
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 4763,
+        "initial": 4212,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.68
+      }
+    ]
+  },
+  {
+    "id": "reg_31",
+    "name": "Draft Sector 31",
+    "faction_id": "fac_01",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 340.1,
+      "y": 383.9
+    },
+    "elevation_m": 576,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 1,
+    "comm_quality": 0.49,
+    "base_population": 44027,
+    "initial_sentiment": 81.4,
+    "food_focus": 0.69,
+    "industry_focus": 0.79,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 24725,
+        "initial": 18629,
+        "renewable": true,
+        "regen_per_day": 50.54,
+        "extract_rate": 29.04
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11917,
+        "initial": 10804.2,
+        "renewable": true,
+        "regen_per_day": 23.4,
+        "extract_rate": 17.27
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 23776,
+        "initial": 17793.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.89
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 14097,
+        "initial": 10002.7,
+        "renewable": true,
+        "regen_per_day": 28.91,
+        "extract_rate": 26.46
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 32500,
+        "initial": 26773,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.62
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 13654,
+        "initial": 10347.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.59
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 7293,
+        "initial": 6020,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.4
+      }
+    ]
+  },
+  {
+    "id": "reg_32",
+    "name": "Draft Sector 32",
+    "faction_id": "fac_02",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 248.5,
+      "y": 263.8
+    },
+    "elevation_m": 544,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.41,
+    "base_population": 87006,
+    "initial_sentiment": 74,
+    "food_focus": 1.22,
+    "industry_focus": 1.21,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 23497,
+        "initial": 19646.9,
+        "renewable": true,
+        "regen_per_day": 48.46,
+        "extract_rate": 33.42
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11288,
+        "initial": 8307.4,
+        "renewable": true,
+        "regen_per_day": 14.54,
+        "extract_rate": 29.56
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 44955,
+        "initial": 35416.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.88
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 11466,
+        "initial": 10248.5,
+        "renewable": true,
+        "regen_per_day": 28.24,
+        "extract_rate": 25.22
+      }
+    ]
+  },
+  {
+    "id": "reg_33",
+    "name": "Draft Sector 33",
+    "faction_id": "fac_03",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 268,
+      "y": 219.6
+    },
+    "elevation_m": 383,
+    "coastal": false,
+    "gec_tier": "Zero-State",
+    "danger_level": 3,
+    "comm_quality": 0.55,
+    "base_population": 74291,
+    "initial_sentiment": 65.7,
+    "food_focus": 0.6,
+    "industry_focus": 1.21,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 17948,
+        "initial": 15152.5,
+        "renewable": true,
+        "regen_per_day": 35.11,
+        "extract_rate": 25.11
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 13640,
+        "initial": 10767.8,
+        "renewable": true,
+        "regen_per_day": 16.85,
+        "extract_rate": 24.61
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 30188,
+        "initial": 21397.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.28
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 21052,
+        "initial": 18389.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.29
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 7920,
+        "initial": 6878,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.88
+      }
+    ]
+  },
+  {
+    "id": "reg_34",
+    "name": "Draft Sector 34",
+    "faction_id": "fac_04",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 358,
+      "y": 276.2
+    },
+    "elevation_m": 540,
+    "coastal": true,
+    "gec_tier": "Metamorphic",
+    "danger_level": 4,
+    "comm_quality": 0.4,
+    "base_population": 58705,
+    "initial_sentiment": 64.4,
+    "food_focus": 0.73,
+    "industry_focus": 0.67,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 26118,
+        "initial": 18108,
+        "renewable": true,
+        "regen_per_day": 38.04,
+        "extract_rate": 39.76
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19489,
+        "initial": 15343.6,
+        "renewable": true,
+        "regen_per_day": 17.75,
+        "extract_rate": 11.43
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 21253,
+        "initial": 16444.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.02
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 14058,
+        "initial": 10683.3,
+        "renewable": true,
+        "regen_per_day": 31.31,
+        "extract_rate": 29.46
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 29404,
+        "initial": 25279,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.98
+      }
+    ]
+  },
+  {
+    "id": "reg_35",
+    "name": "Draft Sector 35",
+    "faction_id": "fac_05",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 360.4,
+      "y": 203.3
+    },
+    "elevation_m": 62,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 1,
+    "comm_quality": 0.84,
+    "base_population": 18555,
+    "initial_sentiment": 75.7,
+    "food_focus": 0.64,
+    "industry_focus": 1.23,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15393,
+        "initial": 12618,
+        "renewable": true,
+        "regen_per_day": 51.85,
+        "extract_rate": 43.63
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 20880,
+        "initial": 14723.3,
+        "renewable": true,
+        "regen_per_day": 33.45,
+        "extract_rate": 16.24
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 44512,
+        "initial": 38461.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.51
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 33281,
+        "initial": 24112.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 17.24
+      }
+    ]
+  },
+  {
+    "id": "reg_36",
+    "name": "Draft Sector 36",
+    "faction_id": "fac_06",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 442,
+      "y": 321.5
+    },
+    "elevation_m": 443,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.61,
+    "base_population": 57345,
+    "initial_sentiment": 59.7,
+    "food_focus": 0.72,
+    "industry_focus": 0.68,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 13261,
+        "initial": 10318.5,
+        "renewable": true,
+        "regen_per_day": 31.64,
+        "extract_rate": 20.4
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 13877,
+        "initial": 10345.4,
+        "renewable": true,
+        "regen_per_day": 14.51,
+        "extract_rate": 23.95
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 23232,
+        "initial": 20868.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.57
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 8281,
+        "initial": 6132.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.5
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 4694,
+        "initial": 4169.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 1.19
+      }
+    ]
+  },
+  {
+    "id": "reg_37",
+    "name": "Draft Sector 37",
+    "faction_id": "fac_07",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 446.7,
+      "y": 220.4
+    },
+    "elevation_m": 579,
+    "coastal": true,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.58,
+    "base_population": 87585,
+    "initial_sentiment": 76.2,
+    "food_focus": 0.65,
+    "industry_focus": 0.66,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 20167,
+        "initial": 18456.4,
+        "renewable": true,
+        "regen_per_day": 36.04,
+        "extract_rate": 22.81
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16839,
+        "initial": 14460.2,
+        "renewable": true,
+        "regen_per_day": 27.05,
+        "extract_rate": 17.92
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 45294,
+        "initial": 31074.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.44
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 12956,
+        "initial": 9041.7,
+        "renewable": true,
+        "regen_per_day": 22.79,
+        "extract_rate": 16.62
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 16343,
+        "initial": 12942,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 7.1
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 23555,
+        "initial": 16275.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 7.91
+      }
+    ]
+  },
+  {
+    "id": "reg_38",
+    "name": "Draft Sector 38",
+    "faction_id": "fac_08",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 471.7,
+      "y": 50.1
+    },
+    "elevation_m": 429,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.94,
+    "base_population": 42561,
+    "initial_sentiment": 69,
+    "food_focus": 1.03,
+    "industry_focus": 0.96,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12395,
+        "initial": 8515.2,
+        "renewable": true,
+        "regen_per_day": 51.32,
+        "extract_rate": 24.15
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19466,
+        "initial": 15969.4,
+        "renewable": true,
+        "regen_per_day": 33.95,
+        "extract_rate": 11.85
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 46647,
+        "initial": 42922.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.57
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 11775,
+        "initial": 10632.4,
+        "renewable": true,
+        "regen_per_day": 32.69,
+        "extract_rate": 12.44
+      }
+    ]
+  },
+  {
+    "id": "reg_39",
+    "name": "Draft Sector 39",
+    "faction_id": "fac_09",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 520.5,
+      "y": 173.8
+    },
+    "elevation_m": 241,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.76,
+    "base_population": 85957,
+    "initial_sentiment": 64.5,
+    "food_focus": 1.11,
+    "industry_focus": 0.97,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 18034,
+        "initial": 12515.5,
+        "renewable": true,
+        "regen_per_day": 22.29,
+        "extract_rate": 20.34
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 20161,
+        "initial": 15483,
+        "renewable": true,
+        "regen_per_day": 28.86,
+        "extract_rate": 28.05
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 47460,
+        "initial": 38171.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.75
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 25607,
+        "initial": 23721.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.05
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 5602,
+        "initial": 4316,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 3.95
+      }
+    ]
+  },
+  {
+    "id": "reg_40",
+    "name": "Draft Sector 40",
+    "faction_id": "fac_10",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 577.6,
+      "y": 93.4
+    },
+    "elevation_m": 274,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 1,
+    "comm_quality": 0.57,
+    "base_population": 31243,
+    "initial_sentiment": 74.8,
+    "food_focus": 0.59,
+    "industry_focus": 0.72,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15332,
+        "initial": 11819.3,
+        "renewable": true,
+        "regen_per_day": 32.7,
+        "extract_rate": 34.1
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 12157,
+        "initial": 10423.7,
+        "renewable": true,
+        "regen_per_day": 16.58,
+        "extract_rate": 27.72
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 28023,
+        "initial": 22180.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.92
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 12278,
+        "initial": 9306.5,
+        "renewable": true,
+        "regen_per_day": 41.97,
+        "extract_rate": 18.99
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 29763,
+        "initial": 22636.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 8.37
+      }
+    ]
+  },
+  {
+    "id": "reg_41",
+    "name": "Draft Sector 41",
+    "faction_id": "fac_11",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 574.1,
+      "y": 271.9
+    },
+    "elevation_m": 708,
+    "coastal": false,
+    "gec_tier": "Catalyst",
+    "danger_level": 1,
+    "comm_quality": 0.79,
+    "base_population": 30821,
+    "initial_sentiment": 62,
+    "food_focus": 0.98,
+    "industry_focus": 1.17,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 16923,
+        "initial": 14410.9,
+        "renewable": true,
+        "regen_per_day": 26.87,
+        "extract_rate": 39.3
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16678,
+        "initial": 12278.7,
+        "renewable": true,
+        "regen_per_day": 19.14,
+        "extract_rate": 22.86
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 27161,
+        "initial": 19205.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 20.24
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 28963,
+        "initial": 22679.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 18.59
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 6747,
+        "initial": 4929.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 4.06
+      }
+    ]
+  },
+  {
+    "id": "reg_42",
+    "name": "Draft Sector 42",
+    "faction_id": "fac_12",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 681.7,
+      "y": 114
+    },
+    "elevation_m": 695,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.67,
+    "base_population": 39128,
+    "initial_sentiment": 65.1,
+    "food_focus": 0.87,
+    "industry_focus": 0.57,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12292,
+        "initial": 9261.3,
+        "renewable": true,
+        "regen_per_day": 40.59,
+        "extract_rate": 26.15
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 16943,
+        "initial": 13499.3,
+        "renewable": true,
+        "regen_per_day": 32.81,
+        "extract_rate": 24.72
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 27504,
+        "initial": 20314.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.71
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 9598,
+        "initial": 8173.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 6.06
+      }
+    ]
+  },
+  {
+    "id": "reg_43",
+    "name": "Draft Sector 43",
+    "faction_id": "fac_13",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 699,
+      "y": 186.5
+    },
+    "elevation_m": 619,
+    "coastal": true,
+    "gec_tier": "Zero-State",
+    "danger_level": 3,
+    "comm_quality": 0.76,
+    "base_population": 38764,
+    "initial_sentiment": 58.7,
+    "food_focus": 1.15,
+    "industry_focus": 0.76,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 25788,
+        "initial": 19601.3,
+        "renewable": true,
+        "regen_per_day": 51.49,
+        "extract_rate": 33.98
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 19489,
+        "initial": 16479,
+        "renewable": true,
+        "regen_per_day": 27.95,
+        "extract_rate": 25.89
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 35225,
+        "initial": 26418.6,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 15.74
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 15392,
+        "initial": 12011.9,
+        "renewable": true,
+        "regen_per_day": 26.82,
+        "extract_rate": 15.18
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 39213,
+        "initial": 34136.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 19.1
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 26261,
+        "initial": 22051.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.79
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 6127,
+        "initial": 4692.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.47
+      }
+    ]
+  },
+  {
+    "id": "reg_44",
+    "name": "Draft Sector 44",
+    "faction_id": "fac_14",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 696.6,
+      "y": 262.3
+    },
+    "elevation_m": 382,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.44,
+    "base_population": 89922,
+    "initial_sentiment": 80.3,
+    "food_focus": 0.61,
+    "industry_focus": 0.63,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 13611,
+        "initial": 9825.6,
+        "renewable": true,
+        "regen_per_day": 29.36,
+        "extract_rate": 18.89
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9042,
+        "initial": 7980.5,
+        "renewable": true,
+        "regen_per_day": 15.35,
+        "extract_rate": 29.59
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 26698,
+        "initial": 22013.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 19.3
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 13959,
+        "initial": 11323.4,
+        "renewable": true,
+        "regen_per_day": 41.88,
+        "extract_rate": 12.83
+      }
+    ]
+  },
+  {
+    "id": "reg_45",
+    "name": "Draft Sector 45",
+    "faction_id": "fac_15",
+    "climate_zone_id": "arid_crystalline",
+    "biome": "Coast",
+    "coords": {
+      "x": 807.2,
+      "y": 211.5
+    },
+    "elevation_m": 120,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 30934,
+    "initial_sentiment": 65.2,
+    "food_focus": 0.67,
+    "industry_focus": 1.09,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 23197,
+        "initial": 17532.2,
+        "renewable": true,
+        "regen_per_day": 54.11,
+        "extract_rate": 30.98
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 9829,
+        "initial": 8132.8,
+        "renewable": true,
+        "regen_per_day": 22.46,
+        "extract_rate": 26.04
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 20374,
+        "initial": 16408.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.56
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 30376,
+        "initial": 21177.7,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.02
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 11062,
+        "initial": 7690.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 5.3
+      }
+    ]
+  },
+  {
+    "id": "reg_46",
+    "name": "Draft Sector 46",
+    "faction_id": "fac_01",
+    "climate_zone_id": "highland_frost",
+    "biome": "Highlands",
+    "coords": {
+      "x": 777.5,
+      "y": 298.4
+    },
+    "elevation_m": 82,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 1,
+    "comm_quality": 0.92,
+    "base_population": 75009,
+    "initial_sentiment": 59.5,
+    "food_focus": 0.55,
+    "industry_focus": 0.67,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15579,
+        "initial": 11942.8,
+        "renewable": true,
+        "regen_per_day": 46.61,
+        "extract_rate": 24.01
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 20587,
+        "initial": 15009.7,
+        "renewable": true,
+        "regen_per_day": 18.07,
+        "extract_rate": 28.21
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 23552,
+        "initial": 20583.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 8.79
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 9070,
+        "initial": 7445.5,
+        "renewable": true,
+        "regen_per_day": 31.5,
+        "extract_rate": 25.19
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 28717,
+        "initial": 25417.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 9.33
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 5052,
+        "initial": 4389.5,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.5
+      }
+    ]
+  },
+  {
+    "id": "reg_47",
+    "name": "Draft Sector 47",
+    "faction_id": "fac_02",
+    "climate_zone_id": "canopy_leyline",
+    "biome": "Badlands",
+    "coords": {
+      "x": 750.8,
+      "y": 362.1
+    },
+    "elevation_m": 585,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.78,
+    "base_population": 84192,
+    "initial_sentiment": 83.2,
+    "food_focus": 0.62,
+    "industry_focus": 0.99,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 22190,
+        "initial": 18747.3,
+        "renewable": true,
+        "regen_per_day": 44.43,
+        "extract_rate": 41.86
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 11524,
+        "initial": 8745.2,
+        "renewable": true,
+        "regen_per_day": 15.2,
+        "extract_rate": 11.15
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 26953,
+        "initial": 20992.9,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 13.22
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 31670,
+        "initial": 26410,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 11.03
+      }
+    ]
+  },
+  {
+    "id": "reg_48",
+    "name": "Draft Sector 48",
+    "faction_id": "fac_03",
+    "climate_zone_id": "rift_badlands",
+    "biome": "Delta",
+    "coords": {
+      "x": 911,
+      "y": 337.3
+    },
+    "elevation_m": 417,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.63,
+    "base_population": 64838,
+    "initial_sentiment": 56.1,
+    "food_focus": 0.84,
+    "industry_focus": 0.62,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 27692,
+        "initial": 19086.8,
+        "renewable": true,
+        "regen_per_day": 29.58,
+        "extract_rate": 28.62
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 12880,
+        "initial": 10760.9,
+        "renewable": true,
+        "regen_per_day": 22.71,
+        "extract_rate": 21.45
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 24850,
+        "initial": 18255.3,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.27
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 11584,
+        "initial": 10223.2,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2.36
+      }
+    ]
+  },
+  {
+    "id": "reg_49",
+    "name": "Draft Sector 49",
+    "faction_id": "fac_04",
+    "climate_zone_id": "temperate_basin",
+    "biome": "Plains",
+    "coords": {
+      "x": 791.9,
+      "y": 425.1
+    },
+    "elevation_m": 424,
+    "coastal": true,
+    "gec_tier": "Crystalline",
+    "danger_level": 1,
+    "comm_quality": 0.93,
+    "base_population": 64600,
+    "initial_sentiment": 68.6,
+    "food_focus": 0.93,
+    "industry_focus": 0.87,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 14234,
+        "initial": 10054.6,
+        "renewable": true,
+        "regen_per_day": 41.83,
+        "extract_rate": 32.12
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 15039,
+        "initial": 10864.4,
+        "renewable": true,
+        "regen_per_day": 25.42,
+        "extract_rate": 21.26
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 29956,
+        "initial": 24877.4,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 21.44
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 9839,
+        "initial": 7209.7,
+        "renewable": true,
+        "regen_per_day": 26.51,
+        "extract_rate": 12.99
+      },
+      {
+        "commodity_id": "iron_ore",
+        "capacity": 30302,
+        "initial": 24924.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 12.44
+      },
+      {
+        "commodity_id": "copper_ore",
+        "capacity": 13246,
+        "initial": 10518.1,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 10.97
+      }
+    ]
+  },
+  {
+    "id": "reg_50",
+    "name": "Draft Sector 50",
+    "faction_id": "fac_05",
+    "climate_zone_id": "coastal_monsoon",
+    "biome": "Forest",
+    "coords": {
+      "x": 902.3,
+      "y": 449.2
+    },
+    "elevation_m": 549,
+    "coastal": true,
+    "gec_tier": "Zero-State",
+    "danger_level": 1,
+    "comm_quality": 0.69,
+    "base_population": 84606,
+    "initial_sentiment": 79.9,
+    "food_focus": 1.15,
+    "industry_focus": 1.17,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12920,
+        "initial": 10955.9,
+        "renewable": true,
+        "regen_per_day": 41.39,
+        "extract_rate": 37.3
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 13688,
+        "initial": 11408,
+        "renewable": true,
+        "regen_per_day": 26.52,
+        "extract_rate": 16.18
+      },
+      {
+        "commodity_id": "coal",
+        "capacity": 44497,
+        "initial": 40112.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 13.46
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 15586,
+        "initial": 13654.2,
+        "renewable": true,
+        "regen_per_day": 36.07,
+        "extract_rate": 14.27
+      },
+      {
+        "commodity_id": "aetherium",
+        "capacity": 6259,
+        "initial": 4670.8,
+        "renewable": false,
+        "regen_per_day": 0,
+        "extract_rate": 2
+      }
+    ]
+  }
+]

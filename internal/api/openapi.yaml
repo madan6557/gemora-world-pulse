@@ -1,0 +1,265 @@
+openapi: 3.1.0
+info:
+  title: Gemora World Pulse API
+  version: 1.0.0
+  description: >
+    Deterministic 4-layer world simulation API for Gemora (single currency: Kron / KRM,
+    calendar 28/13, pre-serialized immutable snapshot cache, dual-tier SQLite WAL + Zstd Parquet).
+    Draft fixture world packs are decoupled in declarative YAML/JSON.
+servers:
+  - url: http://127.0.0.1:8190
+    description: Local development server
+security:
+  - ApiKeyHeader: []
+  - BearerAuth: []
+components:
+  securitySchemes:
+    ApiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    GemoraDate:
+      type: object
+      properties:
+        tick: { type: integer }
+        year: { type: integer }
+        month: { type: integer }
+        month_name: { type: string }
+        day_of_month: { type: integer }
+        day_of_year: { type: integer }
+        season: { type: string }
+        is_festival_day: { type: boolean }
+        is_leap_day: { type: boolean }
+        moon_phase: { type: number }
+        moon_phase_name: { type: string }
+        tide_factor: { type: number }
+        violet_dawn_index: { type: number }
+        gemosphere_level: { type: number }
+        formatted: { type: string }
+    ShockRequest:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [drought, plague, quake, mine_discovery, tech_breakthrough, gemosphere_bloom, embargo]
+        target_region: { type: string }
+        target_faction: { type: string }
+        duration_days: { type: integer, minimum: 1, default: 14 }
+        severity: { type: string, enum: [low, medium, high, critical] }
+    TickRequest:
+      type: object
+      properties:
+        days: { type: integer, minimum: 1, maximum: 3640, default: 1 }
+paths:
+  /v1/atlas:
+    get:
+      summary: Atlas snapshot with UTC anchor, regional conditions and local observances
+      responses:
+        '200': { description: Live Gemora world }
+        '409': { description: No live clock for this pack }
+  /v1/admin/proposals:
+    get:
+      summary: Pending changes requiring author review
+      responses:
+        '200': { description: Pending faction pairs and originating ticks }
+    post:
+      summary: Resolve a pending proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, tick, approve]
+              properties:
+                id: { type: string }
+                tick: { type: integer }
+                approve: { type: boolean }
+      responses:
+        '200': { description: Resolution recorded }
+        '409': { description: Proposal expired }
+  /healthz:
+    get:
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: Service healthy
+  /openapi.yaml:
+    get:
+      summary: OpenAPI 3.1 specification
+      security: []
+      responses:
+        "200":
+          description: YAML specification
+  /v1/pulse:
+    get:
+      summary: Compact global pulse snapshot (ETag cached)
+      responses:
+        "200": { description: Global snapshot summary (single currency KRM with IDR reference rate, baseline 1 KRM = Rp 1.200) }
+        "304": { description: Not Modified }
+  /v1/calendar:
+    get:
+      summary: Gemora 28/13 calendar definition and current date
+      responses:
+        "200": { description: Calendar and astronomical cycle telemetry }
+        "304": { description: Not Modified }
+  /v1/regions:
+    get:
+      summary: All regions current state
+      responses:
+        "200": { description: Region list }
+        "304": { description: Not Modified }
+  /v1/regions/{id}:
+    get:
+      summary: Single region state and local market book
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Region detail }
+        "404": { description: Region not found }
+  /v1/markets:
+    get:
+      summary: Current commodity prices (KRM + IDR reference), stock, and demand across regions
+      responses:
+        "200": { description: Market quotes with price_krm and price_idr }
+        "304": { description: Not Modified }
+  /v1/markets/{region}/{commodity}/history:
+    get:
+      summary: Commodity price history (daily <=364d or 28-day monthly OHLC)
+      parameters:
+        - name: region
+          in: path
+          required: true
+          schema: { type: string }
+        - name: commodity
+          in: path
+          required: true
+          schema: { type: string }
+        - name: granularity
+          in: query
+          schema: { type: string, enum: [auto, daily, monthly], default: auto }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 5000 }
+      responses:
+        "200": { description: Time series points or OHLC candles }
+  /v1/routes:
+    get:
+      summary: Logistics corridors status, travel time, and last load
+      responses:
+        "200": { description: Route status list }
+  /v1/currency:
+    get:
+      summary: Single-currency Kron (KRM) index, IDR reference rate (KRON baseline 1 KRM = Rp 1.200, floor Rp 100), and per-faction fiscal breakdown
+      responses:
+        "200": { description: KRM monetary snapshot with IDR reference valuation }
+  /v1/currency/history:
+    get:
+      summary: Historical single-currency KRM telemetry including idr_per_krm and local_idr_per_krm (global or by faction_id)
+      parameters:
+        - name: faction_id
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 5000, default: 364 }
+      responses:
+        "200": { description: Monetary history rows }
+  /v1/factions:
+    get:
+      summary: Faction fiscal health in KRM
+      responses:
+        "200": { description: Factions list }
+  /v1/diplomacy:
+    get:
+      summary: Bilateral diplomacy matrix
+      responses:
+        "200": { description: Diplomacy pairs }
+  /v1/events:
+    get:
+      summary: World events log
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+      responses:
+        "200": { description: Events list }
+  /v1/news:
+    get:
+      summary: Region-filtered delayed news deliveries via Violet Veil Comm Mesh
+      parameters:
+        - name: region_id
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 100 }
+      responses:
+        "200": { description: Delivered news items }
+  /v1/lore:
+    get:
+      summary: Lore cycle parameters (Violet Dawn, Gemosphere, climate zones)
+      responses:
+        "200": { description: Lore telemetry }
+  /v1/stream:
+    get:
+      summary: Server-Sent Events live stream (tick, shock, news)
+      parameters:
+        - name: region_id
+          in: query
+          schema: { type: string }
+        - name: topics
+          in: query
+          schema: { type: string, example: "tick,shock,news" }
+      responses:
+        "200":
+          description: text/event-stream
+  /v1/admin/tick:
+    post:
+      summary: Advance simulation by 1 or N days (admin key required)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TickRequest" }
+      responses:
+        "200": { description: Updated world pulse summary }
+        "401": { description: Missing admin key }
+        "403": { description: Invalid admin key }
+  /v1/admin/fast-forward:
+    post:
+      summary: Advance simulation by N days (alias of tick, admin key required)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TickRequest" }
+      responses:
+        "200": { description: Fast-forward summary }
+  /v1/admin/shocks:
+    post:
+      summary: Inject a localized or global world shock (admin key required)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShockRequest" }
+      responses:
+        "200": { description: Emitted shock events }
+  /v1/admin/world/reload:
+    post:
+      summary: Reload WorldPack from disk and optionally re-seed (admin key required)
+      responses:
+        "200": { description: Reloaded world state }
+  /v1/admin/compact:
+    post:
+      summary: Roll daily market history into 28-day OHLC candles and optional Parquet archive
+      responses:
+        "200": { description: Compaction report }

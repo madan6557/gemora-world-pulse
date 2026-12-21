@@ -1,0 +1,241 @@
+package api
+
+import (
+	"encoding/json"
+	"fmt"
+	"sync/atomic"
+
+	"morneven.com/gemora-world-pulse/internal/sim"
+	"morneven.com/gemora-world-pulse/internal/worldpack"
+)
+
+// CachedView holds an immutable world snapshot and pre-serialized JSON payloads for zero-alloc reads.
+type CachedView struct {
+	AnchorMS     int64
+	ETag         string
+	Tick         int64
+	Snapshot     sim.WorldSnapshot
+	PulseJSON    []byte
+	CalJSON      []byte
+	RegionsJSON  []byte
+	RegionByID   map[string][]byte
+	MarketsJSON  []byte
+	RoutesJSON   []byte
+	CurrJSON     []byte
+	FactionsJSON []byte
+	DiploJSON    []byte
+	EventsJSON   []byte
+	NewsJSON     []byte
+	LoreJSON     []byte
+}
+
+// SnapshotCache provides lock-free atomic reads of the latest pre-serialized API responses.
+type SnapshotCache struct {
+	current atomic.Pointer[CachedView]
+}
+
+// NewSnapshotCache builds an initial cache from the given engine.
+func NewSnapshotCache(eng *sim.Engine) (*SnapshotCache, error) {
+	c := &SnapshotCache{}
+	if err := c.Refresh(eng); err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+// Get returns the current immutable CachedView.
+func (c *SnapshotCache) Get() *CachedView {
+	return c.current.Load()
+}
+
+// Refresh rebuilds all pre-serialized JSON views atomically from the engine snapshot.
+func (c *SnapshotCache) Refresh(eng *sim.Engine) error {
+	snap := eng.Snapshot()
+	pack := eng.Pack()
+	view, err := buildCachedView(snap, pack)
+	if err != nil {
+		return err
+	}
+	view.AnchorMS = eng.Anchor()
+	c.current.Store(view)
+	return nil
+}
+
+func buildCachedView(snap sim.WorldSnapshot, pack *worldpack.WorldPack) (*CachedView, error) {
+	v := &CachedView{
+		ETag:       fmt.Sprintf(`W/"tick-%d"`, snap.Date.Tick),
+		Tick:       snap.Date.Tick,
+		Snapshot:   snap,
+		RegionByID: make(map[string][]byte, len(snap.Regions)),
+	}
+
+	var err error
+	pulsePayload := map[string]any{
+		"world_id":                snap.WorldID,
+		"world_name":              snap.WorldName,
+		"world_status":            snap.WorldStatus,
+		"currency_code":           snap.CurrencyCode,
+		"currency_name":           snap.CurrencyName,
+		"reference_fiat":          snap.ReferenceFiat,
+		"base_idr_per_krm":        snap.BaseIDRPerKRM,
+		"idr_per_krm":             snap.IDRPerKRM,
+		"krm_per_idr":             snap.KRMPerIDR,
+		"idr_change_vs_base_pct":  snap.IDRChangeVsBasePct,
+		"seed":                    snap.Seed,
+		"date":                    snap.Date,
+		"global_cpi":              snap.GlobalCPI,
+		"global_purchasing_power": snap.GlobalPurchasingPower,
+		"total_supply_krm":        snap.TotalSupplyKRM,
+		"total_reserve_krm":       snap.TotalReserveKRM,
+		"reserve_backing_ratio":   snap.ReserveBackingRatio,
+		"base_interest_rate":      snap.BaseInterestRate,
+		"total_population":        snap.TotalPopulation,
+		"avg_sentiment":           snap.AvgSentiment,
+		"active_routes":           snap.ActiveRoutes,
+		"total_routes":            snap.TotalRoutes,
+		"region_count":            len(snap.Regions),
+		"faction_count":           len(snap.Factions),
+		"recent_event_count":      len(snap.RecentEvents),
+	}
+	if v.PulseJSON, err = json.Marshal(pulsePayload); err != nil {
+		return nil, err
+	}
+	if v.CalJSON, err = json.Marshal(map[string]any{
+		"world_id": snap.WorldID,
+		"calendar": pack.World.Calendar,
+		"date":     snap.Date,
+	}); err != nil {
+		return nil, err
+	}
+	if v.RegionsJSON, err = json.Marshal(map[string]any{
+		"world_id": snap.WorldID,
+		"tick":     snap.Date.Tick,
+		"regions":  snap.Regions,
+	}); err != nil {
+		return nil, err
+	}
+	// Pre-index region market rows for O(1) detail serialization.
+	mktsByReg := make(map[string][]sim.MarketSnapshot, len(snap.Regions))
+	for _, m := range snap.Markets {
+		mktsByReg[m.RegionID] = append(mktsByReg[m.RegionID], m)
+	}
+	for _, r := range snap.Regions {
+		b, mErr := json.Marshal(map[string]any{
+			"world_id": snap.WorldID,
+			"tick":     snap.Date.Tick,
+			"region":   r,
+			"markets":  mktsByReg[r.ID],
+		})
+		if mErr != nil {
+			return nil, mErr
+		}
+		v.RegionByID[r.ID] = b
+	}
+	if v.MarketsJSON, err = json.Marshal(map[string]any{
+		"world_id":       snap.WorldID,
+		"tick":           snap.Date.Tick,
+		"currency_code":  snap.CurrencyCode,
+		"reference_fiat": snap.ReferenceFiat,
+		"idr_per_krm":    snap.IDRPerKRM,
+		"markets":        snap.Markets,
+	}); err != nil {
+		return nil, err
+	}
+	if v.RoutesJSON, err = json.Marshal(map[string]any{
+		"world_id": snap.WorldID,
+		"tick":     snap.Date.Tick,
+		"routes":   snap.Routes,
+	}); err != nil {
+		return nil, err
+	}
+	if v.CurrJSON, err = json.Marshal(map[string]any{
+		"world_id":                snap.WorldID,
+		"tick":                    snap.Date.Tick,
+		"currency_code":           snap.CurrencyCode,
+		"currency_name":           snap.CurrencyName,
+		"single_currency":         true,
+		"reference_fiat":          snap.ReferenceFiat,
+		"base_idr_per_krm":        snap.BaseIDRPerKRM,
+		"floor_idr_per_krm":       snap.FloorIDRPerKRM,
+		"idr_per_krm":             snap.IDRPerKRM,
+		"krm_per_idr":             snap.KRMPerIDR,
+		"idr_change_vs_base_pct":  snap.IDRChangeVsBasePct,
+		"global_cpi":              snap.GlobalCPI,
+		"global_purchasing_power": snap.GlobalPurchasingPower,
+		"total_supply_krm":        snap.TotalSupplyKRM,
+		"total_reserve_krm":       snap.TotalReserveKRM,
+		"total_supply_idr":        snap.TotalSupplyIDR,
+		"total_reserve_idr":       snap.TotalReserveIDR,
+		"reserve_backing_ratio":   snap.ReserveBackingRatio,
+		"base_interest_rate":      snap.BaseInterestRate,
+		"factions":                snap.Factions,
+	}); err != nil {
+		return nil, err
+	}
+	if v.FactionsJSON, err = json.Marshal(map[string]any{
+		"world_id":       snap.WorldID,
+		"tick":           snap.Date.Tick,
+		"currency_code":  snap.CurrencyCode,
+		"reference_fiat": snap.ReferenceFiat,
+		"idr_per_krm":    snap.IDRPerKRM,
+		"factions":       snap.Factions,
+	}); err != nil {
+		return nil, err
+	}
+	if v.DiploJSON, err = json.Marshal(map[string]any{
+		"world_id":  snap.WorldID,
+		"tick":      snap.Date.Tick,
+		"diplomacy": snap.Diplomacy,
+	}); err != nil {
+		return nil, err
+	}
+	if v.EventsJSON, err = json.Marshal(map[string]any{
+		"world_id": snap.WorldID,
+		"tick":     snap.Date.Tick,
+		"events":   snap.RecentEvents,
+	}); err != nil {
+		return nil, err
+	}
+	if v.NewsJSON, err = json.Marshal(map[string]any{
+		"world_id": snap.WorldID,
+		"tick":     snap.Date.Tick,
+		"news":     snap.RecentNews,
+	}); err != nil {
+		return nil, err
+	}
+	if v.LoreJSON, err = json.Marshal(map[string]any{
+		"world_id":        snap.WorldID,
+		"tick":            snap.Date.Tick,
+		"lore_cycles":     pack.LoreCycles,
+		"violet_dawn":     snap.Date.VioletDawnIndex,
+		"gemosphere":      snap.Date.GemosphereLevel,
+		"moon_phase":      snap.Date.MoonPhase,
+		"moon_phase_name": moonPhaseName(snap.Date.MoonPhase),
+		"tide_factor":     snap.Date.TideFactor,
+		"climate_zones":   pack.ClimateZones,
+	}); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+func moonPhaseName(p float64) string {
+	switch {
+	case p < 0.06 || p > 0.94:
+		return "New Moon"
+	case p < 0.22:
+		return "Waxing Crescent"
+	case p < 0.28:
+		return "First Quarter"
+	case p < 0.44:
+		return "Waxing Gibbous"
+	case p < 0.56:
+		return "Full Moon"
+	case p < 0.72:
+		return "Waning Gibbous"
+	case p < 0.78:
+		return "Last Quarter"
+	default:
+		return "Waning Crescent"
+	}
+}

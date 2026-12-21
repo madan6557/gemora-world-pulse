@@ -1,0 +1,298 @@
+[
+  {
+    "id": "grain",
+    "name": "Grain",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 18,
+    "perishability": 0.004,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.42
+  },
+  {
+    "id": "fish",
+    "name": "Salt Fish",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 24,
+    "perishability": 0.012,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.18
+  },
+  {
+    "id": "timber",
+    "name": "Timber",
+    "category": "timber",
+    "unit": "m3",
+    "base_price_krm": 16,
+    "perishability": 0.001,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.14
+  },
+  {
+    "id": "coal",
+    "name": "Thermal Coal",
+    "category": "energy",
+    "unit": "ton",
+    "base_price_krm": 22,
+    "perishability": 0,
+    "weight": 1.4,
+    "strategic": false,
+    "demand_per_cap": 0.22
+  },
+  {
+    "id": "iron_ore",
+    "name": "Iron Ore",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 28,
+    "perishability": 0,
+    "weight": 2,
+    "strategic": false,
+    "demand_per_cap": 0.05
+  },
+  {
+    "id": "copper_ore",
+    "name": "Copper Ore",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 36,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": false,
+    "demand_per_cap": 0.03
+  },
+  {
+    "id": "worldshard",
+    "name": "Worldshard Crystal",
+    "category": "lore",
+    "unit": "kg",
+    "base_price_krm": 240,
+    "perishability": 0,
+    "weight": 0.4,
+    "strategic": true,
+    "demand_per_cap": 0.015
+  },
+  {
+    "id": "aetherium",
+    "name": "Aetherium Core Dust",
+    "category": "lore",
+    "unit": "kg",
+    "base_price_krm": 380,
+    "perishability": 0,
+    "weight": 0.3,
+    "strategic": true,
+    "demand_per_cap": 0.008
+  },
+  {
+    "id": "steel",
+    "name": "Refined Steel",
+    "category": "industrial",
+    "unit": "ton",
+    "base_price_krm": 68,
+    "perishability": 0,
+    "weight": 1.8,
+    "strategic": true,
+    "demand_per_cap": 0.08,
+    "recipe_inputs": [
+      {
+        "commodity_id": "iron_ore",
+        "qty": 1.4
+      },
+      {
+        "commodity_id": "coal",
+        "qty": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fuel_cells",
+    "name": "Fuel Cells",
+    "category": "energy",
+    "unit": "crate",
+    "base_price_krm": 92,
+    "perishability": 0.002,
+    "weight": 0.9,
+    "strategic": true,
+    "demand_per_cap": 0.11,
+    "recipe_inputs": [
+      {
+        "commodity_id": "coal",
+        "qty": 0.9
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.08
+      }
+    ]
+  },
+  {
+    "id": "medicine",
+    "name": "Medical Rations",
+    "category": "industrial",
+    "unit": "crate",
+    "base_price_krm": 84,
+    "perishability": 0.006,
+    "weight": 0.5,
+    "strategic": false,
+    "demand_per_cap": 0.07
+  },
+  {
+    "id": "rations",
+    "name": "Preserved Rations",
+    "category": "food",
+    "unit": "crate",
+    "base_price_krm": 42,
+    "perishability": 0.001,
+    "weight": 0.8,
+    "strategic": false,
+    "demand_per_cap": 0.15,
+    "recipe_inputs": [
+      {
+        "commodity_id": "grain",
+        "qty": 0.8
+      },
+      {
+        "commodity_id": "fish",
+        "qty": 0.3
+      }
+    ]
+  },
+  {
+    "id": "optics",
+    "name": "Leyline Optics",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 190,
+    "perishability": 0,
+    "weight": 0.4,
+    "strategic": false,
+    "demand_per_cap": 0.02,
+    "recipe_inputs": [
+      {
+        "commodity_id": "copper_ore",
+        "qty": 0.6
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.25
+      }
+    ]
+  },
+  {
+    "id": "textiles",
+    "name": "Weave Textiles",
+    "category": "industrial",
+    "unit": "bale",
+    "base_price_krm": 34,
+    "perishability": 0.002,
+    "weight": 0.6,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "lumber",
+    "name": "Structural Lumber",
+    "category": "timber",
+    "unit": "m3",
+    "base_price_krm": 30,
+    "perishability": 0.001,
+    "weight": 1.1,
+    "strategic": false,
+    "demand_per_cap": 0.09,
+    "recipe_inputs": [
+      {
+        "commodity_id": "timber",
+        "qty": 1.2
+      }
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Mineral Salt",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 15,
+    "perishability": 0,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.08
+  },
+  {
+    "id": "oil",
+    "name": "Refined Oil",
+    "category": "energy",
+    "unit": "bbl",
+    "base_price_krm": 58,
+    "perishability": 0.001,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "alloy",
+    "name": "Crystal Alloy",
+    "category": "metal",
+    "unit": "ton",
+    "base_price_krm": 145,
+    "perishability": 0,
+    "weight": 1.5,
+    "strategic": true,
+    "demand_per_cap": 0.03,
+    "recipe_inputs": [
+      {
+        "commodity_id": "steel",
+        "qty": 0.8
+      },
+      {
+        "commodity_id": "worldshard",
+        "qty": 0.2
+      }
+    ]
+  },
+  {
+    "id": "components",
+    "name": "Mech Components",
+    "category": "industrial",
+    "unit": "crate",
+    "base_price_krm": 210,
+    "perishability": 0,
+    "weight": 1.2,
+    "strategic": true,
+    "demand_per_cap": 0.025,
+    "recipe_inputs": [
+      {
+        "commodity_id": "steel",
+        "qty": 0.7
+      },
+      {
+        "commodity_id": "copper_ore",
+        "qty": 0.5
+      }
+    ]
+  },
+  {
+    "id": "resonator",
+    "name": "Relay Resonator",
+    "category": "lore",
+    "unit": "unit",
+    "base_price_krm": 320,
+    "perishability": 0,
+    "weight": 0.5,
+    "strategic": true,
+    "demand_per_cap": 0.01,
+    "recipe_inputs": [
+      {
+        "commodity_id": "aetherium",
+        "qty": 0.2
+      },
+      {
+        "commodity_id": "optics",
+        "qty": 0.5
+      }
+    ]
+  }
+]

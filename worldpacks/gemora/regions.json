@@ -1,0 +1,2030 @@
+[
+  {
+    "id": "lira",
+    "name": "Lirang Isle",
+    "faction_id": "central",
+    "climate_zone_id": "monsoon",
+    "biome": "Brackish mangrove",
+    "coords": {
+      "x": 114.835,
+      "y": -3.445
+    },
+    "elevation_m": 39,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.9,
+    "base_population": 14820,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 4801.68,
+        "initial": 4321.51,
+        "renewable": true,
+        "regen_per_day": 72.025,
+        "extract_rate": 4.2415
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2000.7,
+        "initial": 1800.63,
+        "renewable": true,
+        "regen_per_day": 30.01,
+        "extract_rate": 5.5019
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1244.88,
+        "initial": 1120.39,
+        "renewable": true,
+        "regen_per_day": 18.673,
+        "extract_rate": 2.4732
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 133.38,
+        "initial": 120.04,
+        "renewable": true,
+        "regen_per_day": 2.001,
+        "extract_rate": 0.4293
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 622.44,
+        "initial": 560.2,
+        "renewable": true,
+        "regen_per_day": 9.337,
+        "extract_rate": 1.3113
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 889.2,
+        "initial": 800.28,
+        "renewable": true,
+        "regen_per_day": 13.338,
+        "extract_rate": 1.98
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1067.04,
+        "initial": 960.34,
+        "renewable": true,
+        "regen_per_day": 16.006,
+        "extract_rate": 2.2052
+      }
+    ]
+  },
+  {
+    "id": "meratus",
+    "name": "Meratus Steps",
+    "faction_id": "grove",
+    "climate_zone_id": "rain",
+    "biome": "Cloud forest",
+    "coords": {
+      "x": 115.61,
+      "y": -2.4
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Metamorphic",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 26300,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 8521.2,
+        "initial": 7669.08,
+        "renewable": true,
+        "regen_per_day": 127.818,
+        "extract_rate": 23.8594
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3550.5,
+        "initial": 3195.45,
+        "renewable": true,
+        "regen_per_day": 53.257,
+        "extract_rate": 6.7459
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2209.2,
+        "initial": 1988.28,
+        "renewable": true,
+        "regen_per_day": 33.138,
+        "extract_rate": 4.2122
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 236.7,
+        "initial": 213.03,
+        "renewable": true,
+        "regen_per_day": 3.55,
+        "extract_rate": 0.735
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1104.6,
+        "initial": 994.14,
+        "renewable": true,
+        "regen_per_day": 16.569,
+        "extract_rate": 2.2387
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1578.0,
+        "initial": 1420.2,
+        "renewable": true,
+        "regen_per_day": 23.67,
+        "extract_rate": 3.3874
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1893.6,
+        "initial": 1704.24,
+        "renewable": true,
+        "regen_per_day": 28.404,
+        "extract_rate": 3.762
+      }
+    ]
+  },
+  {
+    "id": "sambas",
+    "name": "Glass Delta",
+    "faction_id": "tide",
+    "climate_zone_id": "rain",
+    "biome": "Peat swamp",
+    "coords": {
+      "x": 109.35,
+      "y": 1.25
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Metamorphic",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 19200,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 6220.8,
+        "initial": 5598.72,
+        "renewable": true,
+        "regen_per_day": 93.312,
+        "extract_rate": 13.354
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2592.0,
+        "initial": 2332.8,
+        "renewable": true,
+        "regen_per_day": 38.88,
+        "extract_rate": 7.128
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1612.8,
+        "initial": 1451.52,
+        "renewable": true,
+        "regen_per_day": 24.192,
+        "extract_rate": 3.6557
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 172.8,
+        "initial": 155.52,
+        "renewable": true,
+        "regen_per_day": 2.592,
+        "extract_rate": 0.5169
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 806.4,
+        "initial": 725.76,
+        "renewable": true,
+        "regen_per_day": 12.096,
+        "extract_rate": 1.5698
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1152.0,
+        "initial": 1036.8,
+        "renewable": true,
+        "regen_per_day": 17.28,
+        "extract_rate": 2.3808
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1382.4,
+        "initial": 1244.16,
+        "renewable": true,
+        "regen_per_day": 20.736,
+        "extract_rate": 2.6358
+      }
+    ]
+  },
+  {
+    "id": "iron",
+    "name": "The Iron Citadel",
+    "faction_id": "central",
+    "climate_zone_id": "mild",
+    "biome": "Terraced basin",
+    "coords": {
+      "x": 104.32,
+      "y": 30.65
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 1,
+    "comm_quality": 0.9,
+    "base_population": 72300,
+    "initial_sentiment": 71,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 23425.2,
+        "initial": 21082.68,
+        "renewable": true,
+        "regen_per_day": 351.378,
+        "extract_rate": 48.4121
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 9760.5,
+        "initial": 8784.45,
+        "renewable": true,
+        "regen_per_day": 146.407,
+        "extract_rate": 18.5449
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 6073.2,
+        "initial": 5465.88,
+        "renewable": true,
+        "regen_per_day": 91.098,
+        "extract_rate": 13.2801
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 650.7,
+        "initial": 585.63,
+        "renewable": true,
+        "regen_per_day": 9.761,
+        "extract_rate": 1.8727
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 3036.6,
+        "initial": 2732.94,
+        "renewable": true,
+        "regen_per_day": 45.549,
+        "extract_rate": 5.6683
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 4338.0,
+        "initial": 3904.2,
+        "renewable": true,
+        "regen_per_day": 65.07,
+        "extract_rate": 8.6182
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 5205.6,
+        "initial": 4685.04,
+        "renewable": true,
+        "regen_per_day": 78.084,
+        "extract_rate": 11.7994
+      }
+    ]
+  },
+  {
+    "id": "hollows",
+    "name": "Verdant Hollows",
+    "faction_id": "grove",
+    "climate_zone_id": "monsoon",
+    "biome": "Fae forest",
+    "coords": {
+      "x": 100.4,
+      "y": 19.55
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 33600,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 10886.4,
+        "initial": 9797.76,
+        "renewable": true,
+        "regen_per_day": 163.296,
+        "extract_rate": 21.6276
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 4536.0,
+        "initial": 4082.4,
+        "renewable": true,
+        "regen_per_day": 68.04,
+        "extract_rate": 8.6184
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2822.4,
+        "initial": 2540.16,
+        "renewable": true,
+        "regen_per_day": 42.336,
+        "extract_rate": 5.9459
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 302.4,
+        "initial": 272.16,
+        "renewable": true,
+        "regen_per_day": 4.536,
+        "extract_rate": 0.836
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1411.2,
+        "initial": 1270.08,
+        "renewable": true,
+        "regen_per_day": 21.168,
+        "extract_rate": 3.1423
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 2016.0,
+        "initial": 1814.4,
+        "renewable": true,
+        "regen_per_day": 30.24,
+        "extract_rate": 3.8438
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2419.2,
+        "initial": 2177.28,
+        "renewable": true,
+        "regen_per_day": 36.288,
+        "extract_rate": 5.29
+      }
+    ]
+  },
+  {
+    "id": "kuro",
+    "name": "Kuro Reach",
+    "faction_id": "relay",
+    "climate_zone_id": "mild",
+    "biome": "Cedar upland",
+    "coords": {
+      "x": 139.0,
+      "y": 36.8
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 27800,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 9007.2,
+        "initial": 8106.48,
+        "renewable": true,
+        "regen_per_day": 135.108,
+        "extract_rate": 17.1737
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3753.0,
+        "initial": 3377.7,
+        "renewable": true,
+        "regen_per_day": 56.295,
+        "extract_rate": 10.3207
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2335.2,
+        "initial": 2101.68,
+        "renewable": true,
+        "regen_per_day": 35.028,
+        "extract_rate": 4.7327
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 250.2,
+        "initial": 225.18,
+        "renewable": true,
+        "regen_per_day": 3.753,
+        "extract_rate": 0.6631
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1167.6,
+        "initial": 1050.84,
+        "renewable": true,
+        "regen_per_day": 17.514,
+        "extract_rate": 2.5064
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1668.0,
+        "initial": 1501.2,
+        "renewable": true,
+        "regen_per_day": 25.02,
+        "extract_rate": 3.7808
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2001.6,
+        "initial": 1801.44,
+        "renewable": true,
+        "regen_per_day": 30.024,
+        "extract_rate": 4.2167
+      }
+    ]
+  },
+  {
+    "id": "bayan",
+    "name": "Bayan Mirror",
+    "faction_id": "relay",
+    "climate_zone_id": "rift",
+    "biome": "Alpine steppe",
+    "coords": {
+      "x": 107.8,
+      "y": 49.1
+    },
+    "elevation_m": 860,
+    "coastal": false,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 17500,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 5670.0,
+        "initial": 5103.0,
+        "renewable": true,
+        "regen_per_day": 85.05,
+        "extract_rate": 12.852
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2362.5,
+        "initial": 2126.25,
+        "renewable": true,
+        "regen_per_day": 35.437,
+        "extract_rate": 4.4887
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1470.0,
+        "initial": 1323.0,
+        "renewable": true,
+        "regen_per_day": 22.05,
+        "extract_rate": 2.8616
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 157.5,
+        "initial": 141.75,
+        "renewable": true,
+        "regen_per_day": 2.363,
+        "extract_rate": 0.498
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 735.0,
+        "initial": 661.5,
+        "renewable": true,
+        "regen_per_day": 11.025,
+        "extract_rate": 1.519
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1050.0,
+        "initial": 945.0,
+        "renewable": true,
+        "regen_per_day": 15.75,
+        "extract_rate": 2.296
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1260.0,
+        "initial": 1134.0,
+        "renewable": true,
+        "regen_per_day": 18.9,
+        "extract_rate": 2.5536
+      }
+    ]
+  },
+  {
+    "id": "isle",
+    "name": "Saltspire Haven",
+    "faction_id": "tide",
+    "climate_zone_id": "monsoon",
+    "biome": "Reef shelf",
+    "coords": {
+      "x": 121.1,
+      "y": 15.6
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 21400,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 6933.6,
+        "initial": 6240.24,
+        "renewable": true,
+        "regen_per_day": 104.004,
+        "extract_rate": 15.1615
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2889.0,
+        "initial": 2600.1,
+        "renewable": true,
+        "regen_per_day": 43.335,
+        "extract_rate": 7.9447
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1797.6,
+        "initial": 1617.84,
+        "renewable": true,
+        "regen_per_day": 26.964,
+        "extract_rate": 3.3555
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 192.6,
+        "initial": 173.34,
+        "renewable": true,
+        "regen_per_day": 2.889,
+        "extract_rate": 0.587
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 898.8,
+        "initial": 808.92,
+        "renewable": true,
+        "regen_per_day": 13.482,
+        "extract_rate": 1.7856
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1284.0,
+        "initial": 1155.6,
+        "renewable": true,
+        "regen_per_day": 19.26,
+        "extract_rate": 2.705
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1540.8,
+        "initial": 1386.72,
+        "renewable": true,
+        "regen_per_day": 23.112,
+        "extract_rate": 2.9994
+      }
+    ]
+  },
+  {
+    "id": "kaia",
+    "name": "Kaia Narrows",
+    "faction_id": "grove",
+    "climate_zone_id": "rain",
+    "biome": "Montane forest",
+    "coords": {
+      "x": 145.0,
+      "y": -6.15
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Metamorphic",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 24000,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 7776.0,
+        "initial": 6998.4,
+        "renewable": true,
+        "regen_per_day": 116.64,
+        "extract_rate": 16.3814
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3240.0,
+        "initial": 2916.0,
+        "renewable": true,
+        "regen_per_day": 48.6,
+        "extract_rate": 8.91
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2016.0,
+        "initial": 1814.4,
+        "renewable": true,
+        "regen_per_day": 30.24,
+        "extract_rate": 4.489
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 216.0,
+        "initial": 194.4,
+        "renewable": true,
+        "regen_per_day": 3.24,
+        "extract_rate": 0.6339
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1008.0,
+        "initial": 907.2,
+        "renewable": true,
+        "regen_per_day": 15.12,
+        "extract_rate": 1.9219
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1440.0,
+        "initial": 1296.0,
+        "renewable": true,
+        "regen_per_day": 21.6,
+        "extract_rate": 2.9184
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1728.0,
+        "initial": 1555.2,
+        "renewable": true,
+        "regen_per_day": 25.92,
+        "extract_rate": 3.2256
+      }
+    ]
+  },
+  {
+    "id": "opal",
+    "name": "Opal Sound",
+    "faction_id": "tide",
+    "climate_zone_id": "south",
+    "biome": "Inland sea coast",
+    "coords": {
+      "x": 138.7,
+      "y": -34.4
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 32800,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 10627.2,
+        "initial": 9564.48,
+        "renewable": true,
+        "regen_per_day": 159.408,
+        "extract_rate": 21.5378
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 4428.0,
+        "initial": 3985.2,
+        "renewable": true,
+        "regen_per_day": 66.42,
+        "extract_rate": 12.177
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2755.2,
+        "initial": 2479.68,
+        "renewable": true,
+        "regen_per_day": 41.328,
+        "extract_rate": 5.9145
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 295.2,
+        "initial": 265.68,
+        "renewable": true,
+        "regen_per_day": 4.428,
+        "extract_rate": 0.8328
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1377.6,
+        "initial": 1239.84,
+        "renewable": true,
+        "regen_per_day": 20.664,
+        "extract_rate": 3.1226
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1968.0,
+        "initial": 1771.2,
+        "renewable": true,
+        "regen_per_day": 29.52,
+        "extract_rate": 3.831
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2361.6,
+        "initial": 2125.44,
+        "renewable": true,
+        "regen_per_day": 35.424,
+        "extract_rate": 5.2585
+      }
+    ]
+  },
+  {
+    "id": "weft",
+    "name": "Weft Cape",
+    "faction_id": "relay",
+    "climate_zone_id": "south",
+    "biome": "Braided river",
+    "coords": {
+      "x": 172.5,
+      "y": -43.2
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 12700,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 4114.8,
+        "initial": 3703.32,
+        "renewable": true,
+        "regen_per_day": 61.722,
+        "extract_rate": 8.0101
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 1714.5,
+        "initial": 1543.05,
+        "renewable": true,
+        "regen_per_day": 25.717,
+        "extract_rate": 4.7149
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1066.8,
+        "initial": 960.12,
+        "renewable": true,
+        "regen_per_day": 16.002,
+        "extract_rate": 2.2047
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 114.3,
+        "initial": 102.87,
+        "renewable": true,
+        "regen_per_day": 1.714,
+        "extract_rate": 0.3094
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 533.4,
+        "initial": 480.06,
+        "renewable": true,
+        "regen_per_day": 8.001,
+        "extract_rate": 1.1664
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 762.0,
+        "initial": 685.8,
+        "renewable": true,
+        "regen_per_day": 11.43,
+        "extract_rate": 1.4224
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 914.4,
+        "initial": 822.96,
+        "renewable": true,
+        "regen_per_day": 13.716,
+        "extract_rate": 1.9629
+      }
+    ]
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen Stair",
+    "faction_id": "central",
+    "climate_zone_id": "monsoon",
+    "biome": "Teak plateau",
+    "coords": {
+      "x": 78.6,
+      "y": 23.0
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.9,
+    "base_population": 47300,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 15325.2,
+        "initial": 13792.68,
+        "renewable": true,
+        "regen_per_day": 229.878,
+        "extract_rate": 28.607
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 6385.5,
+        "initial": 5746.95,
+        "renewable": true,
+        "regen_per_day": 95.782,
+        "extract_rate": 12.1324
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 3973.2,
+        "initial": 3575.88,
+        "renewable": true,
+        "regen_per_day": 59.598,
+        "extract_rate": 7.8934
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 425.7,
+        "initial": 383.13,
+        "renewable": true,
+        "regen_per_day": 6.385,
+        "extract_rate": 1.3702
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1986.6,
+        "initial": 1787.94,
+        "renewable": true,
+        "regen_per_day": 29.799,
+        "extract_rate": 4.1851
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 2838.0,
+        "initial": 2554.2,
+        "renewable": true,
+        "regen_per_day": 42.57,
+        "extract_rate": 6.3193
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 3405.6,
+        "initial": 3065.04,
+        "renewable": true,
+        "regen_per_day": 51.084,
+        "extract_rate": 7.0382
+      }
+    ]
+  },
+  {
+    "id": "mara",
+    "name": "Mara Sill",
+    "faction_id": "grove",
+    "climate_zone_id": "rift",
+    "biome": "Rift savanna",
+    "coords": {
+      "x": 36.75,
+      "y": -1.3
+    },
+    "elevation_m": 860,
+    "coastal": false,
+    "gec_tier": "Catalyst",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 31300,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 10141.2,
+        "initial": 9127.08,
+        "renewable": true,
+        "regen_per_day": 152.118,
+        "extract_rate": 22.5811
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 4225.5,
+        "initial": 3802.95,
+        "renewable": true,
+        "regen_per_day": 63.382,
+        "extract_rate": 8.0284
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2629.2,
+        "initial": 2366.28,
+        "renewable": true,
+        "regen_per_day": 39.438,
+        "extract_rate": 5.013
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 281.7,
+        "initial": 253.53,
+        "renewable": true,
+        "regen_per_day": 4.225,
+        "extract_rate": 0.8747
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1314.6,
+        "initial": 1183.14,
+        "renewable": true,
+        "regen_per_day": 19.719,
+        "extract_rate": 2.6643
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1878.0,
+        "initial": 1690.2,
+        "renewable": true,
+        "regen_per_day": 28.17,
+        "extract_rate": 4.0314
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2253.6,
+        "initial": 2028.24,
+        "renewable": true,
+        "regen_per_day": 33.804,
+        "extract_rate": 4.4772
+      }
+    ]
+  },
+  {
+    "id": "south",
+    "name": "Ember Cape",
+    "faction_id": "kiln",
+    "climate_zone_id": "south",
+    "biome": "Fire heath",
+    "coords": {
+      "x": 20.7,
+      "y": -33.5
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 24300,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 7873.2,
+        "initial": 7085.88,
+        "renewable": true,
+        "regen_per_day": 118.098,
+        "extract_rate": 16.9011
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3280.5,
+        "initial": 2952.45,
+        "renewable": true,
+        "regen_per_day": 49.207,
+        "extract_rate": 9.0214
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2041.2,
+        "initial": 1837.08,
+        "renewable": true,
+        "regen_per_day": 30.618,
+        "extract_rate": 4.6267
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 218.7,
+        "initial": 196.83,
+        "renewable": true,
+        "regen_per_day": 3.28,
+        "extract_rate": 0.6542
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1020.6,
+        "initial": 918.54,
+        "renewable": true,
+        "regen_per_day": 15.309,
+        "extract_rate": 1.9868
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1458.0,
+        "initial": 1312.2,
+        "renewable": true,
+        "regen_per_day": 21.87,
+        "extract_rate": 3.0132
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1749.6,
+        "initial": 1574.64,
+        "renewable": true,
+        "regen_per_day": 26.244,
+        "extract_rate": 3.3359
+      }
+    ]
+  },
+  {
+    "id": "dune",
+    "name": "Dune Choir",
+    "faction_id": "kiln",
+    "climate_zone_id": "salt",
+    "biome": "Dune oasis",
+    "coords": {
+      "x": -4.2,
+      "y": 30.8
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 16800,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 5443.2,
+        "initial": 4898.88,
+        "renewable": true,
+        "regen_per_day": 81.648,
+        "extract_rate": 11.2493
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2268.0,
+        "initial": 2041.2,
+        "renewable": true,
+        "regen_per_day": 34.02,
+        "extract_rate": 4.3092
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1411.2,
+        "initial": 1270.08,
+        "renewable": true,
+        "regen_per_day": 21.168,
+        "extract_rate": 3.0858
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 151.2,
+        "initial": 136.08,
+        "renewable": true,
+        "regen_per_day": 2.268,
+        "extract_rate": 0.4351
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 705.6,
+        "initial": 635.04,
+        "renewable": true,
+        "regen_per_day": 10.584,
+        "extract_rate": 1.3171
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1008.0,
+        "initial": 907.2,
+        "renewable": true,
+        "regen_per_day": 15.12,
+        "extract_rate": 2.0026
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1209.6,
+        "initial": 1088.64,
+        "renewable": true,
+        "regen_per_day": 18.144,
+        "extract_rate": 2.7418
+      }
+    ]
+  },
+  {
+    "id": "reed",
+    "name": "Reed Meridian",
+    "faction_id": "tide",
+    "climate_zone_id": "salt",
+    "biome": "Floodplain",
+    "coords": {
+      "x": 32.7,
+      "y": 19.0
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 31500,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 10206.0,
+        "initial": 9185.4,
+        "renewable": true,
+        "regen_per_day": 153.09,
+        "extract_rate": 20.2759
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 4252.5,
+        "initial": 3827.25,
+        "renewable": true,
+        "regen_per_day": 63.787,
+        "extract_rate": 8.0797
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2646.0,
+        "initial": 2381.4,
+        "renewable": true,
+        "regen_per_day": 39.69,
+        "extract_rate": 5.5742
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 283.5,
+        "initial": 255.15,
+        "renewable": true,
+        "regen_per_day": 4.252,
+        "extract_rate": 0.7837
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1323.0,
+        "initial": 1190.7,
+        "renewable": true,
+        "regen_per_day": 19.845,
+        "extract_rate": 2.9459
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1890.0,
+        "initial": 1701.0,
+        "renewable": true,
+        "regen_per_day": 28.35,
+        "extract_rate": 3.6036
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2268.0,
+        "initial": 2041.2,
+        "renewable": true,
+        "regen_per_day": 34.02,
+        "extract_rate": 4.9594
+      }
+    ]
+  },
+  {
+    "id": "briar",
+    "name": "Briar Crown",
+    "faction_id": "central",
+    "climate_zone_id": "mild",
+    "biome": "Mixed alpine forest",
+    "coords": {
+      "x": 12.6,
+      "y": 47.5
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.9,
+    "base_population": 38400,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 12441.6,
+        "initial": 11197.44,
+        "renewable": true,
+        "regen_per_day": 186.624,
+        "extract_rate": 23.722
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 5184.0,
+        "initial": 4665.6,
+        "renewable": true,
+        "regen_per_day": 77.76,
+        "extract_rate": 9.8496
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 3225.6,
+        "initial": 2903.04,
+        "renewable": true,
+        "regen_per_day": 48.384,
+        "extract_rate": 6.5372
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 345.6,
+        "initial": 311.04,
+        "renewable": true,
+        "regen_per_day": 5.184,
+        "extract_rate": 0.916
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1612.8,
+        "initial": 1451.52,
+        "renewable": true,
+        "regen_per_day": 24.192,
+        "extract_rate": 3.4621
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 2304.0,
+        "initial": 2073.6,
+        "renewable": true,
+        "regen_per_day": 34.56,
+        "extract_rate": 5.2224
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2764.8,
+        "initial": 2488.32,
+        "renewable": true,
+        "regen_per_day": 41.472,
+        "extract_rate": 5.8245
+      }
+    ]
+  },
+  {
+    "id": "rime",
+    "name": "Rime Relay",
+    "faction_id": "relay",
+    "climate_zone_id": "north",
+    "biome": "Lichen tundra",
+    "coords": {
+      "x": 23.4,
+      "y": 67.1
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 10200,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 3304.8,
+        "initial": 2974.32,
+        "renewable": true,
+        "regen_per_day": 49.572,
+        "extract_rate": 7.4909
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 1377.0,
+        "initial": 1239.3,
+        "renewable": true,
+        "regen_per_day": 20.655,
+        "extract_rate": 2.6163
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 856.8,
+        "initial": 771.12,
+        "renewable": true,
+        "regen_per_day": 12.852,
+        "extract_rate": 1.6679
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 91.8,
+        "initial": 82.62,
+        "renewable": true,
+        "regen_per_day": 1.377,
+        "extract_rate": 0.2902
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 428.4,
+        "initial": 385.56,
+        "renewable": true,
+        "regen_per_day": 6.426,
+        "extract_rate": 0.8854
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 612.0,
+        "initial": 550.8,
+        "renewable": true,
+        "regen_per_day": 9.18,
+        "extract_rate": 1.3382
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 734.4,
+        "initial": 660.96,
+        "renewable": true,
+        "regen_per_day": 11.016,
+        "extract_rate": 1.4884
+      }
+    ]
+  },
+  {
+    "id": "volga",
+    "name": "Volga Strand",
+    "faction_id": "tide",
+    "climate_zone_id": "mild",
+    "biome": "Inland marsh",
+    "coords": {
+      "x": 50.5,
+      "y": 54.5
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 25700,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 8326.8,
+        "initial": 7494.12,
+        "renewable": true,
+        "regen_per_day": 124.902,
+        "extract_rate": 18.2079
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3469.5,
+        "initial": 3122.55,
+        "renewable": true,
+        "regen_per_day": 52.042,
+        "extract_rate": 6.592
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2158.8,
+        "initial": 1942.92,
+        "renewable": true,
+        "regen_per_day": 32.382,
+        "extract_rate": 4.0298
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 231.3,
+        "initial": 208.17,
+        "renewable": true,
+        "regen_per_day": 3.469,
+        "extract_rate": 0.705
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1079.4,
+        "initial": 971.46,
+        "renewable": true,
+        "regen_per_day": 16.191,
+        "extract_rate": 2.1444
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1542.0,
+        "initial": 1387.8,
+        "renewable": true,
+        "regen_per_day": 23.13,
+        "extract_rate": 3.2485
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1850.4,
+        "initial": 1665.36,
+        "renewable": true,
+        "regen_per_day": 27.756,
+        "extract_rate": 3.6021
+      }
+    ]
+  },
+  {
+    "id": "sable",
+    "name": "Sable Shelf",
+    "faction_id": "relay",
+    "climate_zone_id": "north",
+    "biome": "Coastal taiga",
+    "coords": {
+      "x": -128.0,
+      "y": 54.0
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 18300,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 5929.2,
+        "initial": 5336.28,
+        "renewable": true,
+        "regen_per_day": 88.938,
+        "extract_rate": 12.4908
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2470.5,
+        "initial": 2223.45,
+        "renewable": true,
+        "regen_per_day": 37.057,
+        "extract_rate": 6.7939
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1537.2,
+        "initial": 1383.48,
+        "renewable": true,
+        "regen_per_day": 23.058,
+        "extract_rate": 3.4228
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 164.7,
+        "initial": 148.23,
+        "renewable": true,
+        "regen_per_day": 2.471,
+        "extract_rate": 0.4834
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 768.6,
+        "initial": 691.74,
+        "renewable": true,
+        "regen_per_day": 11.529,
+        "extract_rate": 1.4655
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1098.0,
+        "initial": 988.2,
+        "renewable": true,
+        "regen_per_day": 16.47,
+        "extract_rate": 2.2253
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1317.6,
+        "initial": 1185.84,
+        "renewable": true,
+        "regen_per_day": 19.764,
+        "extract_rate": 2.4595
+      }
+    ]
+  },
+  {
+    "id": "rose",
+    "name": "Cinderose",
+    "faction_id": "kiln",
+    "climate_zone_id": "salt",
+    "biome": "Basalt desert",
+    "coords": {
+      "x": -112.1,
+      "y": 35.5
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Crystalline",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 24600,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 7970.4,
+        "initial": 7173.36,
+        "renewable": true,
+        "regen_per_day": 119.556,
+        "extract_rate": 16.1533
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3321.0,
+        "initial": 2988.9,
+        "renewable": true,
+        "regen_per_day": 49.815,
+        "extract_rate": 6.3099
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2066.4,
+        "initial": 1859.76,
+        "renewable": true,
+        "regen_per_day": 30.996,
+        "extract_rate": 4.4359
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 221.4,
+        "initial": 199.26,
+        "renewable": true,
+        "regen_per_day": 3.321,
+        "extract_rate": 0.6245
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1033.2,
+        "initial": 929.88,
+        "renewable": true,
+        "regen_per_day": 15.498,
+        "extract_rate": 2.3419
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1476.0,
+        "initial": 1328.4,
+        "renewable": true,
+        "regen_per_day": 22.14,
+        "extract_rate": 2.8733
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1771.2,
+        "initial": 1594.08,
+        "renewable": true,
+        "regen_per_day": 26.568,
+        "extract_rate": 3.9439
+      }
+    ]
+  },
+  {
+    "id": "nine",
+    "name": "Nine Locks",
+    "faction_id": "central",
+    "climate_zone_id": "mild",
+    "biome": "Freshwater shelf",
+    "coords": {
+      "x": -76.7,
+      "y": 43.7
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.9,
+    "base_population": 42900,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 13899.6,
+        "initial": 12509.64,
+        "renewable": true,
+        "regen_per_day": 208.494,
+        "extract_rate": 27.0579
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 5791.5,
+        "initial": 5212.35,
+        "renewable": true,
+        "regen_per_day": 86.872,
+        "extract_rate": 15.9266
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 3603.6,
+        "initial": 3243.24,
+        "renewable": true,
+        "regen_per_day": 54.054,
+        "extract_rate": 7.4474
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 386.1,
+        "initial": 347.49,
+        "renewable": true,
+        "regen_per_day": 5.791,
+        "extract_rate": 1.0454
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1801.8,
+        "initial": 1621.62,
+        "renewable": true,
+        "regen_per_day": 27.027,
+        "extract_rate": 3.9399
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 2574.0,
+        "initial": 2316.6,
+        "renewable": true,
+        "regen_per_day": 38.61,
+        "extract_rate": 4.8048
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 3088.8,
+        "initial": 2779.92,
+        "renewable": true,
+        "regen_per_day": 46.332,
+        "extract_rate": 6.6306
+      }
+    ]
+  },
+  {
+    "id": "quetzal",
+    "name": "Quetzal Crown",
+    "faction_id": "grove",
+    "climate_zone_id": "monsoon",
+    "biome": "Cloud forest",
+    "coords": {
+      "x": -90.6,
+      "y": 15.0
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 20500,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 6642.0,
+        "initial": 5977.8,
+        "renewable": true,
+        "regen_per_day": 99.63,
+        "extract_rate": 12.3984
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 2767.5,
+        "initial": 2490.75,
+        "renewable": true,
+        "regen_per_day": 41.512,
+        "extract_rate": 5.2582
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 1722.0,
+        "initial": 1549.8,
+        "renewable": true,
+        "regen_per_day": 25.83,
+        "extract_rate": 3.421
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 184.5,
+        "initial": 166.05,
+        "renewable": true,
+        "regen_per_day": 2.768,
+        "extract_rate": 0.5938
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 861.0,
+        "initial": 774.9,
+        "renewable": true,
+        "regen_per_day": 12.915,
+        "extract_rate": 1.8138
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1230.0,
+        "initial": 1107.0,
+        "renewable": true,
+        "regen_per_day": 18.45,
+        "extract_rate": 2.7388
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 1476.0,
+        "initial": 1328.4,
+        "renewable": true,
+        "regen_per_day": 22.14,
+        "extract_rate": 3.0504
+      }
+    ]
+  },
+  {
+    "id": "alto",
+    "name": "Alto Verge",
+    "faction_id": "grove",
+    "climate_zone_id": "rain",
+    "biome": "Andean foothills",
+    "coords": {
+      "x": -74.0,
+      "y": -10.3
+    },
+    "elevation_m": 215,
+    "coastal": false,
+    "gec_tier": "Metamorphic",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 30200,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 9784.8,
+        "initial": 8806.32,
+        "renewable": true,
+        "regen_per_day": 146.772,
+        "extract_rate": 21.7875
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 4077.0,
+        "initial": 3669.3,
+        "renewable": true,
+        "regen_per_day": 61.155,
+        "extract_rate": 7.7463
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2536.8,
+        "initial": 2283.12,
+        "renewable": true,
+        "regen_per_day": 38.052,
+        "extract_rate": 4.8368
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 271.8,
+        "initial": 244.62,
+        "renewable": true,
+        "regen_per_day": 4.077,
+        "extract_rate": 0.8439
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1268.4,
+        "initial": 1141.56,
+        "renewable": true,
+        "regen_per_day": 19.026,
+        "extract_rate": 2.5706
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1812.0,
+        "initial": 1630.8,
+        "renewable": true,
+        "regen_per_day": 27.18,
+        "extract_rate": 3.8898
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2174.4,
+        "initial": 1956.96,
+        "renewable": true,
+        "regen_per_day": 32.616,
+        "extract_rate": 4.3198
+      }
+    ]
+  },
+  {
+    "id": "pampa",
+    "name": "Pampa Lantern",
+    "faction_id": "kiln",
+    "climate_zone_id": "south",
+    "biome": "Wind grassland",
+    "coords": {
+      "x": -61.5,
+      "y": -36.4
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 2,
+    "comm_quality": 0.72,
+    "base_population": 29400,
+    "initial_sentiment": 66,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 9525.6,
+        "initial": 8573.04,
+        "renewable": true,
+        "regen_per_day": 142.884,
+        "extract_rate": 20.4483
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 3969.0,
+        "initial": 3572.1,
+        "renewable": true,
+        "regen_per_day": 59.535,
+        "extract_rate": 10.9147
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 2469.6,
+        "initial": 2222.64,
+        "renewable": true,
+        "regen_per_day": 37.044,
+        "extract_rate": 5.5978
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 264.6,
+        "initial": 238.14,
+        "renewable": true,
+        "regen_per_day": 3.969,
+        "extract_rate": 0.7915
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 1234.8,
+        "initial": 1111.32,
+        "renewable": true,
+        "regen_per_day": 18.522,
+        "extract_rate": 2.4037
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 1764.0,
+        "initial": 1587.6,
+        "renewable": true,
+        "regen_per_day": 26.46,
+        "extract_rate": 3.6456
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 2116.8,
+        "initial": 1905.12,
+        "renewable": true,
+        "regen_per_day": 31.752,
+        "extract_rate": 4.036
+      }
+    ]
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora Pier",
+    "faction_id": "relay",
+    "climate_zone_id": "south",
+    "biome": "Subpolar fjord",
+    "coords": {
+      "x": -67.9,
+      "y": -54.4
+    },
+    "elevation_m": 20,
+    "coastal": true,
+    "gec_tier": "Amorphous",
+    "danger_level": 3,
+    "comm_quality": 0.72,
+    "base_population": 9200,
+    "initial_sentiment": 61,
+    "food_focus": 1,
+    "industry_focus": 1,
+    "resources": [
+      {
+        "commodity_id": "grain",
+        "capacity": 2980.8,
+        "initial": 2682.72,
+        "renewable": true,
+        "regen_per_day": 44.712,
+        "extract_rate": 6.1603
+      },
+      {
+        "commodity_id": "fish",
+        "capacity": 1242.0,
+        "initial": 1117.8,
+        "renewable": true,
+        "regen_per_day": 18.63,
+        "extract_rate": 3.4155
+      },
+      {
+        "commodity_id": "timber",
+        "capacity": 772.8,
+        "initial": 695.52,
+        "renewable": true,
+        "regen_per_day": 11.592,
+        "extract_rate": 1.6899
+      },
+      {
+        "commodity_id": "worldshard",
+        "capacity": 82.8,
+        "initial": 74.52,
+        "renewable": true,
+        "regen_per_day": 1.242,
+        "extract_rate": 0.2383
+      },
+      {
+        "commodity_id": "medicine",
+        "capacity": 386.4,
+        "initial": 347.76,
+        "renewable": true,
+        "regen_per_day": 5.796,
+        "extract_rate": 0.7213
+      },
+      {
+        "commodity_id": "textiles",
+        "capacity": 552.0,
+        "initial": 496.8,
+        "renewable": true,
+        "regen_per_day": 8.28,
+        "extract_rate": 1.0966
+      },
+      {
+        "commodity_id": "tidal_cell",
+        "capacity": 662.4,
+        "initial": 596.16,
+        "renewable": true,
+        "regen_per_day": 9.936,
+        "extract_rate": 1.5014
+      }
+    ]
+  }
+]

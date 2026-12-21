@@ -1,0 +1,11 @@
+bin/
+data/
+colab/bin/
+colab/*.tar.gz
+docs/*.pdf
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+*.key

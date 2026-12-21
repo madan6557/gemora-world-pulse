@@ -1,0 +1,99 @@
+[
+  {
+    "id": "grain",
+    "name": "Grain",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 18,
+    "perishability": 0.004,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.42
+  },
+  {
+    "id": "fish",
+    "name": "Salt Fish",
+    "category": "food",
+    "unit": "ton",
+    "base_price_krm": 24,
+    "perishability": 0.012,
+    "weight": 1,
+    "strategic": false,
+    "demand_per_cap": 0.18
+  },
+  {
+    "id": "timber",
+    "name": "Timber",
+    "category": "timber",
+    "unit": "m3",
+    "base_price_krm": 16,
+    "perishability": 0.001,
+    "weight": 1.2,
+    "strategic": false,
+    "demand_per_cap": 0.14
+  },
+  {
+    "id": "worldshard",
+    "name": "Worldshard Crystal",
+    "category": "lore",
+    "unit": "kg",
+    "base_price_krm": 240,
+    "perishability": 0,
+    "weight": 0.4,
+    "strategic": true,
+    "demand_per_cap": 0.015
+  },
+  {
+    "id": "medicine",
+    "name": "Medical Rations",
+    "category": "industrial",
+    "unit": "crate",
+    "base_price_krm": 84,
+    "perishability": 0.006,
+    "weight": 0.5,
+    "strategic": false,
+    "demand_per_cap": 0.07
+  },
+  {
+    "id": "rations",
+    "name": "Preserved Rations",
+    "category": "food",
+    "unit": "crate",
+    "base_price_krm": 42,
+    "perishability": 0.001,
+    "weight": 0.8,
+    "strategic": false,
+    "demand_per_cap": 0.15,
+    "recipe_inputs": [
+      {
+        "commodity_id": "grain",
+        "qty": 0.8
+      },
+      {
+        "commodity_id": "fish",
+        "qty": 0.3
+      }
+    ]
+  },
+  {
+    "id": "textiles",
+    "name": "Weave Textiles",
+    "category": "industrial",
+    "unit": "bale",
+    "base_price_krm": 34,
+    "perishability": 0.002,
+    "weight": 0.6,
+    "strategic": false,
+    "demand_per_cap": 0.1
+  },
+  {
+    "id": "tidal_cell",
+    "name": "Tidal Cell",
+    "category": "energy",
+    "unit": "cell",
+    "base_price_krm": 26,
+    "perishability": 0.001,
+    "weight": 1,
+    "demand_per_cap": 0.12
+  }
+]

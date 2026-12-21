@@ -1,0 +1,44 @@
+gemosphere_base_level: 0.72
+gemosphere_amplitude: 0.18
+violet_dawn_cycle_days: 28
+violet_dawn_comm_bonus: 0.3
+full_moon_tide_amp: 0.25
+monthly_resonance_mod:
+    - 1.05
+    - 1.08
+    - 1.12
+    - 1.15
+    - 1.1
+    - 1.02
+    - 0.96
+    - 0.92
+    - 0.95
+    - 1
+    - 1.04
+    - 1.1
+    - 1.18
+gec_multipliers:
+    Amorphous:
+        anomaly_risk: 0.05
+        lore_yield_mod: 1
+        security_penalty: 0
+    Catalyst:
+        anomaly_risk: 0.25
+        lore_yield_mod: 1.45
+        security_penalty: 5
+    Crystalline:
+        anomaly_risk: 0.18
+        lore_yield_mod: 1.18
+        security_penalty: 4
+    Metamorphic:
+        anomaly_risk: 0.34
+        lore_yield_mod: 1.28
+        security_penalty: 9
+    Singularity:
+        anomaly_risk: 0.6
+        lore_yield_mod: 1.8
+        security_penalty: 22
+    Zero-State:
+        anomaly_risk: 0.02
+        lore_yield_mod: 0.8
+        security_penalty: 1

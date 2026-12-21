@@ -1,0 +1,217 @@
+zones:
+    - id: temperate_basin
+      name: Temperate Basin
+      description: Balanced rainfall and mild seasons suitable for staple agriculture.
+      monthly_temp_c:
+        - 17
+        - 19
+        - 22
+        - 25
+        - 27
+        - 26
+        - 23
+        - 21
+        - 20
+        - 18
+        - 15
+        - 13
+        - 15
+      monthly_rainfall:
+        - 0.45
+        - 0.5
+        - 0.55
+        - 0.38
+        - 0.3
+        - 0.35
+        - 0.72
+        - 0.8
+        - 0.7
+        - 0.58
+        - 0.4
+        - 0.35
+        - 0.42
+      drought_prob: 0.04
+      storm_prob: 0.05
+      surge_prob: 0.02
+      harvest_mod: 1.15
+      fuel_demand_mod: 0.95
+    - id: coastal_monsoon
+      name: Coastal Monsoon
+      description: Humid maritime belt with strong seasonal winds and tidal currents.
+      monthly_temp_c:
+        - 24
+        - 25
+        - 26
+        - 28
+        - 29
+        - 28
+        - 27
+        - 26
+        - 25
+        - 25
+        - 24
+        - 23
+        - 23
+      monthly_rainfall:
+        - 0.6
+        - 0.58
+        - 0.52
+        - 0.45
+        - 0.42
+        - 0.65
+        - 0.88
+        - 0.92
+        - 0.86
+        - 0.78
+        - 0.65
+        - 0.55
+        - 0.58
+      drought_prob: 0.02
+      storm_prob: 0.11
+      surge_prob: 0.03
+      harvest_mod: 1.05
+      fuel_demand_mod: 0.9
+    - id: arid_crystalline
+      name: Arid Crystalline Plains
+      description: Dry, thin-air expanses prone to drought yet rich in mineral shards.
+      monthly_temp_c:
+        - 26
+        - 29
+        - 32
+        - 36
+        - 39
+        - 38
+        - 35
+        - 33
+        - 30
+        - 27
+        - 22
+        - 19
+        - 22
+      monthly_rainfall:
+        - 0.1
+        - 0.08
+        - 0.06
+        - 0.04
+        - 0.04
+        - 0.07
+        - 0.16
+        - 0.18
+        - 0.12
+        - 0.08
+        - 0.06
+        - 0.07
+        - 0.09
+      drought_prob: 0.16
+      storm_prob: 0.03
+      surge_prob: 0.07
+      harvest_mod: 0.55
+      fuel_demand_mod: 1.15
+    - id: highland_frost
+      name: Highland Ash-Frost
+      description: Cold elevated ridges requiring elevated heating fuel consumption.
+      monthly_temp_c:
+        - 3
+        - 5
+        - 8
+        - 12
+        - 14
+        - 13
+        - 9
+        - 6
+        - 4
+        - 1
+        - -3
+        - -6
+        - -2
+      monthly_rainfall:
+        - 0.4
+        - 0.42
+        - 0.48
+        - 0.45
+        - 0.42
+        - 0.5
+        - 0.62
+        - 0.58
+        - 0.52
+        - 0.46
+        - 0.42
+        - 0.38
+        - 0.39
+      drought_prob: 0.03
+      storm_prob: 0.08
+      surge_prob: 0.04
+      harvest_mod: 0.72
+      fuel_demand_mod: 1.45
+    - id: canopy_leyline
+      name: Canopy Leyline Forest
+      description: Old-growth forest buffered by natural resonance and dense flora.
+      monthly_temp_c:
+        - 19
+        - 20
+        - 22
+        - 24
+        - 25
+        - 24
+        - 23
+        - 22
+        - 21
+        - 20
+        - 18
+        - 17
+        - 18
+      monthly_rainfall:
+        - 0.68
+        - 0.7
+        - 0.72
+        - 0.64
+        - 0.6
+        - 0.66
+        - 0.82
+        - 0.84
+        - 0.78
+        - 0.72
+        - 0.66
+        - 0.64
+        - 0.67
+      drought_prob: 0.02
+      storm_prob: 0.04
+      surge_prob: 0.06
+      harvest_mod: 1.25
+      fuel_demand_mod: 0.85
+    - id: rift_badlands
+      name: Rift Badlands
+      description: Volatile geological zone with frequent Gemosphere surge events.
+      monthly_temp_c:
+        - 21
+        - 23
+        - 26
+        - 29
+        - 31
+        - 30
+        - 28
+        - 26
+        - 24
+        - 22
+        - 18
+        - 16
+        - 19
+      monthly_rainfall:
+        - 0.22
+        - 0.2
+        - 0.18
+        - 0.15
+        - 0.14
+        - 0.2
+        - 0.36
+        - 0.38
+        - 0.3
+        - 0.24
+        - 0.18
+        - 0.18
+        - 0.2
+      drought_prob: 0.1
+      storm_prob: 0.07
+      surge_prob: 0.12
+      harvest_mod: 0.68
+      fuel_demand_mod: 1.25

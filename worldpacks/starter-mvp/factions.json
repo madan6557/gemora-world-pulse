@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fac_01",
+    "name": "Central Concord (Draft)",
+    "reserve_assets_krm": 1224286,
+    "liquidity_krm": 1204260,
+    "tax_rate": 0.16,
+    "interest_spread": 0.006,
+    "trade_tariff": 0.064,
+    "military_posture": 0.53,
+    "diplomacy_initial": [
+      {
+        "target_faction_id": "fac_02",
+        "status": "trade_pact"
+      }
+    ]
+  },
+  {
+    "id": "fac_02",
+    "name": "Draft Bloc 02",
+    "reserve_assets_krm": 923447,
+    "liquidity_krm": 1254068,
+    "tax_rate": 0.228,
+    "interest_spread": 0.014,
+    "trade_tariff": 0.028,
+    "military_posture": 0.41,
+    "diplomacy_initial": [
+      {
+        "target_faction_id": "fac_03",
+        "status": "trade_pact"
+      }
+    ]
+  },
+  {
+    "id": "fac_03",
+    "name": "Draft Bloc 03",
+    "reserve_assets_krm": 623651,
+    "liquidity_krm": 738634,
+    "tax_rate": 0.205,
+    "interest_spread": 0,
+    "trade_tariff": 0.118,
+    "military_posture": 0.27,
+    "diplomacy_initial": [
+      {
+        "target_faction_id": "fac_04",
+        "status": "tension"
+      }
+    ]
+  },
+  {
+    "id": "fac_04",
+    "name": "Draft Bloc 04",
+    "reserve_assets_krm": 1293362,
+    "liquidity_krm": 1625388,
+    "tax_rate": 0.122,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.041,
+    "military_posture": 0.44,
+    "diplomacy_initial": [
+      {
+        "target_faction_id": "fac_05",
+        "status": "trade_pact"
+      }
+    ]
+  },
+  {
+    "id": "fac_05",
+    "name": "Draft Bloc 05",
+    "reserve_assets_krm": 625500,
+    "liquidity_krm": 823545,
+    "tax_rate": 0.093,
+    "interest_spread": 0.019,
+    "trade_tariff": 0.056,
+    "military_posture": 0.53,
+    "diplomacy_initial": [
+      {
+        "target_faction_id": "fac_01",
+        "status": "trade_pact"
+      }
+    ]
+  }
+]

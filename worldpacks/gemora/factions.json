@@ -1,0 +1,57 @@
+[
+  {
+    "id": "central",
+    "name": "Charter Settlements",
+    "reserve_assets_krm": 850000,
+    "liquidity_krm": 1000000,
+    "tax_rate": 0.11,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.032,
+    "military_posture": 0.12,
+    "diplomacy_initial": []
+  },
+  {
+    "id": "tide",
+    "name": "Tideway Compact",
+    "reserve_assets_krm": 850000,
+    "liquidity_krm": 1000000,
+    "tax_rate": 0.11,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.032,
+    "military_posture": 0.12,
+    "diplomacy_initial": []
+  },
+  {
+    "id": "grove",
+    "name": "Canopy Councils",
+    "reserve_assets_krm": 850000,
+    "liquidity_krm": 1000000,
+    "tax_rate": 0.11,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.032,
+    "military_posture": 0.12,
+    "diplomacy_initial": []
+  },
+  {
+    "id": "relay",
+    "name": "Long Relay",
+    "reserve_assets_krm": 850000,
+    "liquidity_krm": 1000000,
+    "tax_rate": 0.11,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.032,
+    "military_posture": 0.12,
+    "diplomacy_initial": []
+  },
+  {
+    "id": "kiln",
+    "name": "Kiln Assemblies",
+    "reserve_assets_krm": 850000,
+    "liquidity_krm": 1000000,
+    "tax_rate": 0.11,
+    "interest_spread": 0.011,
+    "trade_tariff": 0.032,
+    "military_posture": 0.12,
+    "diplomacy_initial": []
+  }
+]

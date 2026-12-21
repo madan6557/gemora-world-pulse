@@ -1,0 +1,40 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict'), path=require('path')
+const {pathToFileURL}=require('url')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try{
+  for(const [width,height] of [[1280,800],[390,844]]){
+   const p=await browser.newPage({viewport:{width,height}})
+   const errs=[]
+   p.on('pageerror',err=>{errs.push(err.message);console.error(err.message)})
+   p.setDefaultTimeout(3500)
+   await p.goto(pathToFileURL(path.resolve('docs/Gemora-Atlas-64.html')).href)
+   await p.waitForSelector('aside h2')
+   const snap=async(n)=>{await p.waitForTimeout(180);if(process.env.ATLAS_SHOTS)await p.screenshot({path:path.join(process.env.ATLAS_SHOTS,n+width+'.png')})}
+   const button=name=>p.getByRole('button',{name,exact:true}).click()
+   await snap('atlas')
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await button('Banjarbaru')
+   await snap('branch')
+   await button('Fit world')
+   await p.getByRole('combobox').selectOption('routes')
+   await snap('routes')
+   const input=p.getByRole('textbox')
+   await input.fill('Iron Citadel');await input.press('Enter')
+   await p.getByText('The Iron Citadel',{exact:true}).last().waitFor()
+   assert((await p.locator('aside h2').textContent()).includes("Citadel"))
+   await button('Previous year')
+   assert((await p.locator('aside h2').textContent()).includes('last blank'))
+   await button('14')
+   await button('Calendar')
+   assert(!(await p.locator('aside').innerText()).includes("Day of Light"))
+   await button('64')
+   assert((await p.locator('aside').innerText()).includes("Day of Light"))
+   await snap("cal")
+   await button('Return to present')
+   assert.equal(errs.length,0)
+   console.log('OK',width)
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
