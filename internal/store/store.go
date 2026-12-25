@@ -49,6 +49,19 @@ type MonetaryPoint struct {
 	LocalIDRPerKRM        float64 `json:"local_idr_per_krm" parquet:"local_idr_per_krm"`
 }
 
+// IntradayPoint stores a permanent 30-minute Gemora Kron (KRM) observation.
+type IntradayPoint struct {
+	DayTick      int64   `json:"day_tick" parquet:"day_tick"`
+	Slot         int     `json:"slot" parquet:"slot"`
+	TimestampMS  int64   `json:"ts_ms" parquet:"ts_ms"`
+	GlobalCPI    float64 `json:"global_cpi" parquet:"global_cpi"`
+	IDRPerKRM    float64 `json:"idr_per_krm" parquet:"idr_per_krm"`
+	KRMPerIDR    float64 `json:"krm_per_idr" parquet:"krm_per_idr"`
+	TradeUnits   float64 `json:"trade_units" parquet:"trade_units"`
+	ActiveRoutes int     `json:"active_routes" parquet:"active_routes"`
+	Storms       int     `json:"storms" parquet:"storms"`
+}
+
 // DemographyPoint stores monthly region population & social metrics.
 type DemographyPoint struct {
 	Tick         int64   `json:"tick" parquet:"tick"`
@@ -85,6 +98,8 @@ type Store interface {
 	Close() error
 	SaveTickBatch(worldID string, results []sim.TickResult) error
 	CommitPulse(worldID string, results []sim.TickResult, tick int64, payload []byte) error
+	CommitIntraday(worldID string, step sim.IntradayStepResult, tick int64, payload []byte) error
+	CommitIntradayBatch(worldID string, steps []sim.IntradayStepResult, tick int64, payload []byte) error
 	SaveCheckpoint(worldID string, tick int64, payload []byte) error
 	LoadLatestCheckpoint(worldID string) (tick int64, payload []byte, found bool, err error)
 	CompactHistory(worldID string, currentTick int64, keepDailyDays int, archiveDir string) (CompactReport, error)
@@ -92,8 +107,12 @@ type Store interface {
 	GetMarketHistory(worldID, regionID, commodityID string, limit int) ([]MarketPoint, error)
 	GetMarketOHLC(worldID, regionID, commodityID string, limit int) ([]OHLCRecord, error)
 	GetMonetaryHistory(worldID, factionID string, limit int) ([]MonetaryPoint, error)
+	GetCurrencyIntraday(worldID string, sinceMS int64, limit int) ([]IntradayPoint, error)
 	GetEvents(worldID string, limit int) ([]sim.WorldEvent, error)
 	GetNewsForRegion(worldID, regionID string, limit int) ([]sim.NewsDelivery, error)
 	GetDeltas(worldID, entityType string, limit int) ([]sim.StateDelta, error)
+	GetMeta(worldID, key string) (string, bool, error)
+	SetMeta(worldID, key, value string) error
+	ResetWorld(worldID string) error
 	Stats(worldID string) (map[string]int64, error)
 }

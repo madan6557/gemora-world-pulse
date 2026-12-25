@@ -6,13 +6,15 @@ import (
 )
 
 const (
-	DaysPerYear       = 364
-	DayLength         = 26 * time.Hour
-	CoverDay          = 3*28 + 22 // zero-based
-	OarsDay           = 5*28 + 18
-	VictoryDay        = 10*28 + 15 // zero-based, 16th of month eleven (Halwen)
-	WarTick     int64 = 14*DaysPerYear + VictoryDay
-	PresentTick int64 = WarTick + 50*DaysPerYear
+	DaysPerYear            = 364
+	DayLength              = 26 * time.Hour
+	IntervalsPerDay        = 52
+	SlotLength             = 30 * time.Minute
+	CoverDay               = 3*28 + 22 // zero-based
+	OarsDay                = 5*28 + 18
+	VictoryDay             = 10*28 + 15 // zero-based, 16th of month eleven (Halwen)
+	WarTick          int64 = 14*DaysPerYear + VictoryDay
+	PresentTick      int64 = WarTick + 50*DaysPerYear
 )
 
 // Coordinates are east-positive. Offset is in Gemora hours, not terrestrial time zones.
@@ -25,6 +27,16 @@ func LocalClock(elapsed time.Duration, offset int) (int64, int, int, int) {
 	const day = 26 * 3600
 	within := (seconds%day + day) % day
 	return PresentTick + (seconds-within)/day, int(within / 3600), int(within / 60 % 60), int(within % 60)
+}
+
+// LocalClockSlot maps elapsed UTC duration to a Gemora day tick, 30-minute slot (0..51), and civil time.
+func LocalClockSlot(elapsed time.Duration, offset int) (day int64, slot, hour, minute, second int) {
+	day, hour, minute, second = LocalClock(elapsed, offset)
+	slot = (hour*60 + minute) / 30
+	if slot >= IntervalsPerDay {
+		slot = IntervalsPerDay - 1
+	}
+	return day, slot, hour, minute, second
 }
 
 type Observance struct {
@@ -49,7 +61,7 @@ var Celebrations = []Observance{
 	{"drifters", "Mossback Crossing", 122, 18, 1, 7, "Handlers open a shaded migration lane and leave the forest paths quiet."},
 	{"light", "Day of Light", VictoryDay + 1, 15, 1, 14, "One minute of silence at 14:00 local time. A procession follows at violet dusk."},
 	{"veil", "Day of First Cover", CoverDay + 1, 22, 1, 8, "Mechanics test the Violet Veil while field teams maintain the cordon."},
-	{"tide", "Returning Oars", OarsDay + 1, 24, 1, 19, "At the Banjarbaru branch, boat crews light the inlet for the last returning ferry."},
+	{"tide", "Returning Oars", OarsDay + 1, 24, 1, 19, "At Morneven headquarters on Lirang Isle, boat crews light the inlet for the last returning ferry."},
 	{"winter", "Night of Embers", 358, 16, 1, 20, "Relay keepers open communal kitchens and replenish the winter reserves."},
 }
 

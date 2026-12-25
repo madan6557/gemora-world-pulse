@@ -176,6 +176,7 @@ func cmdServe(args []string) error {
 	readKeys := fs.String("read-keys", os.Getenv("WORLDPULSE_READ_KEYS"), "comma-separated service=key pairs")
 	devOpenRead := fs.Bool("dev-open-read", envBool("WORLDPULSE_DEV_OPEN_READ", false), "allow unauthenticated read endpoints")
 	rpm := fs.Int("rate-limit-rpm", envInt("WORLDPULSE_RATE_LIMIT_RPM", 120), "requests per minute per read service key")
+	resetEpoch := fs.String("reset-epoch", envStr("WORLDPULSE_RESET_EPOCH", ""), "idempotent world reset marker")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -203,6 +204,21 @@ func cmdServe(args []string) error {
 		}
 		defer opened.Close()
 		st = opened
+		if *resetEpoch != "" {
+			curEpoch, _, err := st.GetMeta(pack.World.ID, "reset_epoch")
+			if err != nil {
+				return fmt.Errorf("failed reading reset_epoch: %w", err)
+			}
+			if curEpoch != *resetEpoch {
+				log.Printf("resetting world=%s for epoch=%q (previous=%q)", pack.World.ID, *resetEpoch, curEpoch)
+				if err := st.ResetWorld(pack.World.ID); err != nil {
+					return fmt.Errorf("reset world failed: %w", err)
+				}
+				if err := st.SetMeta(pack.World.ID, "reset_epoch", *resetEpoch); err != nil {
+					return fmt.Errorf("set reset_epoch failed: %w", err)
+				}
+			}
+		}
 		tick, payload, found, err := st.LoadLatestCheckpoint(pack.World.ID)
 		if err != nil {
 			return err
@@ -214,7 +230,13 @@ func cmdServe(args []string) error {
 			if eng.Tick() != tick || (pack.World.ID == worldpack.CanonID && (eng.Anchor() <= 0 || tick <= sim.PresentTick)) {
 				return fmt.Errorf("inconsistent live clock checkpoint")
 			}
-			log.Printf("restored checkpoint world=%s tick=%d", pack.World.ID, tick)
+			log.Printf("restored checkpoint world=%s tick=%d slot=%d", pack.World.ID, tick, eng.Slot())
+			if pts, err := st.GetCurrencyIntraday(pack.World.ID, 0, 1); err == nil && len(pts) == 0 {
+				seedStep := sim.IntradayStepResult{Intraday: eng.CurrentIntradayRecord(time.Now().UnixMilli())}
+				if err := st.CommitIntraday(pack.World.ID, seedStep, eng.Tick(), nil); err != nil {
+					log.Printf("warning: initial intraday seed failed: %v", err)
+				}
+			}
 		}
 	}
 	if pack.World.ID == worldpack.CanonID && eng.Anchor() == 0 {
@@ -237,7 +259,8 @@ func cmdServe(args []string) error {
 			if err != nil {
 				return err
 			}
-			if err = st.CommitPulse(pack.World.ID, nil, eng.Tick(), cp); err != nil {
+			seedStep := sim.IntradayStepResult{Intraday: eng.CurrentIntradayRecord(eng.Anchor())}
+			if err = st.CommitIntraday(pack.World.ID, seedStep, eng.Tick(), cp); err != nil {
 				return err
 			}
 		}

@@ -182,6 +182,27 @@ func initPostgresSchema(db *sql.DB) error {
 			headline TEXT NOT NULL
 		);`,
 		`CREATE INDEX IF NOT EXISTS idx_pg_news_region ON news_deliveries(world_id, target_region, arrived_tick DESC);`,
+		`CREATE TABLE IF NOT EXISTS world_meta (
+			world_id TEXT NOT NULL,
+			key TEXT NOT NULL,
+			value TEXT NOT NULL,
+			updated_at TEXT NOT NULL,
+			PRIMARY KEY (world_id, key)
+		);`,
+		`CREATE TABLE IF NOT EXISTS currency_intraday (
+			world_id TEXT NOT NULL,
+			day_tick BIGINT NOT NULL,
+			slot INTEGER NOT NULL,
+			ts_ms BIGINT NOT NULL,
+			global_cpi DOUBLE PRECISION NOT NULL,
+			idr_per_krm DOUBLE PRECISION NOT NULL,
+			krm_per_idr DOUBLE PRECISION NOT NULL,
+			trade_units DOUBLE PRECISION NOT NULL,
+			active_routes INTEGER NOT NULL,
+			storms INTEGER NOT NULL,
+			PRIMARY KEY (world_id, day_tick, slot)
+		);`,
+		`CREATE INDEX IF NOT EXISTS idx_pg_currency_intraday_ts ON currency_intraday(world_id, ts_ms DESC);`,
 	}
 	for _, s := range stmts {
 		if _, err := db.Exec(s); err != nil {
@@ -206,6 +227,170 @@ func (s *PostgresStore) SaveTickBatch(worldID string, results []sim.TickResult) 
 }
 func (s *PostgresStore) CommitPulse(worldID string, results []sim.TickResult, tick int64, payload []byte) error {
 	return s.save(worldID, results, tick, payload, nil)
+}
+
+func (s *PostgresStore) CommitIntraday(worldID string, step sim.IntradayStepResult, tick int64, payload []byte) error {
+	return s.CommitIntradayBatch(worldID, []sim.IntradayStepResult{step}, tick, payload)
+}
+
+func (s *PostgresStore) CommitIntradayBatch(worldID string, steps []sim.IntradayStepResult, tick int64, payload []byte) error {
+	if len(steps) == 0 && payload == nil {
+		return nil
+	}
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	stmtID, err := tx.Prepare(`INSERT INTO currency_intraday(world_id,day_tick,slot,ts_ms,global_cpi,idr_per_krm,krm_per_idr,trade_units,active_routes,storms)
+		VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+		ON CONFLICT (world_id,day_tick,slot) DO UPDATE SET ts_ms=EXCLUDED.ts_ms,global_cpi=EXCLUDED.global_cpi,idr_per_krm=EXCLUDED.idr_per_krm,krm_per_idr=EXCLUDED.krm_per_idr,trade_units=EXCLUDED.trade_units,active_routes=EXCLUDED.active_routes,storms=EXCLUDED.storms`)
+	if err != nil {
+		return err
+	}
+	defer stmtID.Close()
+	stmtMkt, err := tx.Prepare(`INSERT INTO market_daily(world_id,tick,region_id,commodity_id,price_krm,stock,demand,volume)
+		VALUES($1,$2,$3,$4,$5,$6,$7,$8)
+		ON CONFLICT (world_id,region_id,commodity_id,tick) DO UPDATE SET price_krm=EXCLUDED.price_krm,stock=EXCLUDED.stock,demand=EXCLUDED.demand,volume=EXCLUDED.volume`)
+	if err != nil {
+		return err
+	}
+	defer stmtMkt.Close()
+	stmtWth, err := tx.Prepare(`INSERT INTO weather_daily(world_id,tick,region_id,weather,temp_c,rainfall,harvest_mult)
+		VALUES($1,$2,$3,$4,$5,$6,$7)
+		ON CONFLICT (world_id,region_id,tick) DO UPDATE SET weather=EXCLUDED.weather,temp_c=EXCLUDED.temp_c,rainfall=EXCLUDED.rainfall,harvest_mult=EXCLUDED.harvest_mult`)
+	if err != nil {
+		return err
+	}
+	defer stmtWth.Close()
+	stmtMon, err := tx.Prepare(`INSERT INTO monetary_daily(world_id,tick,faction_id,global_cpi,global_pp,total_supply_krm,total_reserve_krm,reserve_backing_ratio,faction_reserve_krm,faction_liquidity_krm,trade_balance_krm,local_cpi,purchasing_power,sovereign_spread,idr_per_krm,local_idr_per_krm)
+		VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+		ON CONFLICT (world_id,faction_id,tick) DO UPDATE SET global_cpi=EXCLUDED.global_cpi,global_pp=EXCLUDED.global_pp,total_supply_krm=EXCLUDED.total_supply_krm,total_reserve_krm=EXCLUDED.total_reserve_krm,reserve_backing_ratio=EXCLUDED.reserve_backing_ratio,faction_reserve_krm=EXCLUDED.faction_reserve_krm,faction_liquidity_krm=EXCLUDED.faction_liquidity_krm,trade_balance_krm=EXCLUDED.trade_balance_krm,local_cpi=EXCLUDED.local_cpi,purchasing_power=EXCLUDED.purchasing_power,sovereign_spread=EXCLUDED.sovereign_spread,idr_per_krm=EXCLUDED.idr_per_krm,local_idr_per_krm=EXCLUDED.local_idr_per_krm`)
+	if err != nil {
+		return err
+	}
+	defer stmtMon.Close()
+	stmtRt, err := tx.Prepare(`INSERT INTO route_daily(world_id,tick,route_id,active,status,travel_days,load_qty)
+		VALUES($1,$2,$3,$4,$5,$6,$7)
+		ON CONFLICT (world_id,route_id,tick) DO UPDATE SET active=EXCLUDED.active,status=EXCLUDED.status,travel_days=EXCLUDED.travel_days,load_qty=EXCLUDED.load_qty`)
+	if err != nil {
+		return err
+	}
+	defer stmtRt.Close()
+	stmtRes, err := tx.Prepare(`INSERT INTO resource_weekly(world_id,tick,region_id,commodity_id,remaining,capacity)
+		VALUES($1,$2,$3,$4,$5,$6)
+		ON CONFLICT (world_id,region_id,commodity_id,tick) DO UPDATE SET remaining=EXCLUDED.remaining,capacity=EXCLUDED.capacity`)
+	if err != nil {
+		return err
+	}
+	defer stmtRes.Close()
+	stmtDem, err := tx.Prepare(`INSERT INTO demography_monthly(world_id,tick,region_id,population,net_migration,sentiment,food_security)
+		VALUES($1,$2,$3,$4,$5,$6,$7)
+		ON CONFLICT (world_id,region_id,tick) DO UPDATE SET population=EXCLUDED.population,net_migration=EXCLUDED.net_migration,sentiment=EXCLUDED.sentiment,food_security=EXCLUDED.food_security`)
+	if err != nil {
+		return err
+	}
+	defer stmtDem.Close()
+	stmtEv, err := tx.Prepare(`INSERT INTO world_events(world_id,id,tick,date,kind,scope,target,cause_event_id,severity,message,metrics_json)
+		VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+		ON CONFLICT (world_id,id) DO UPDATE SET message=EXCLUDED.message,metrics_json=EXCLUDED.metrics_json`)
+	if err != nil {
+		return err
+	}
+	defer stmtEv.Close()
+	stmtNews, err := tx.Prepare(`INSERT INTO news_deliveries(world_id,event_id,origin_region,target_region,published_tick,arrived_tick,latency_days,headline)
+		VALUES($1,$2,$3,$4,$5,$6,$7,$8)`)
+	if err != nil {
+		return err
+	}
+	defer stmtNews.Close()
+	stmtCloseDelta, err := tx.Prepare(`UPDATE state_deltas SET valid_to_tick=$1 WHERE world_id=$2 AND entity_type=$3 AND entity_id=$4 AND field=$5 AND valid_to_tick IS NULL`)
+	if err != nil {
+		return err
+	}
+	defer stmtCloseDelta.Close()
+	stmtOpenDelta, err := tx.Prepare(`INSERT INTO state_deltas(world_id,entity_type,entity_id,field,value,valid_from_tick,valid_to_tick) VALUES($1,$2,$3,$4,$5,$6,NULL)`)
+	if err != nil {
+		return err
+	}
+	defer stmtOpenDelta.Close()
+
+	for _, step := range steps {
+		p := step.Intraday
+		if _, err := stmtID.Exec(worldID, p.DayTick, p.Slot, p.TimestampMS, p.GlobalCPI, p.IDRPerKRM, p.KRMPerIDR, p.TradeUnits, p.ActiveRoutes, p.Storms); err != nil {
+			return err
+		}
+		for _, ev := range step.Events {
+			mj := "{}"
+			if len(ev.Metrics) > 0 {
+				if b, mErr := json.Marshal(ev.Metrics); mErr == nil {
+					mj = string(b)
+				}
+			}
+			if _, err := stmtEv.Exec(worldID, ev.ID, ev.Tick, ev.Date, ev.Kind, ev.Scope, ev.Target, ev.CauseEventID, ev.Severity, ev.Message, mj); err != nil {
+				return err
+			}
+		}
+		for _, nd := range step.DeliveredNews {
+			if _, err := stmtNews.Exec(worldID, nd.EventID, nd.OriginRegion, nd.TargetRegion, nd.PublishedTick, nd.ArrivedTick, nd.LatencyDays, nd.Headline); err != nil {
+				return err
+			}
+		}
+		for _, d := range step.Deltas {
+			if _, err := stmtCloseDelta.Exec(d.FromTick, worldID, d.EntityType, d.EntityID, d.Field); err != nil {
+				return err
+			}
+			if _, err := stmtOpenDelta.Exec(worldID, d.EntityType, d.EntityID, d.Field, d.Value, d.FromTick); err != nil {
+				return err
+			}
+		}
+		if res := step.DailyResult; res != nil {
+			for _, m := range res.MarketRows {
+				if _, err := stmtMkt.Exec(worldID, m.Tick, m.RegionID, m.CommodityID, m.PriceKRM, m.Stock, m.Demand, m.Volume); err != nil {
+					return err
+				}
+			}
+			for _, w := range res.WeatherRows {
+				if _, err := stmtWth.Exec(worldID, w.Tick, w.RegionID, w.Weather, w.TempC, w.Rainfall, w.HarvestMult); err != nil {
+					return err
+				}
+			}
+			for _, m := range res.MonetaryRows {
+				if _, err := stmtMon.Exec(worldID, m.Tick, m.FactionID, m.GlobalCPI, m.GlobalPurchasingPower, m.TotalSupplyKRM, m.TotalReserveKRM, m.ReserveBackingRatio, m.FactionReserveKRM, m.FactionLiquidityKRM, m.TradeBalanceKRM, m.LocalCPI, m.PurchasingPower, m.SovereignSpread, m.IDRPerKRM, m.LocalIDRPerKRM); err != nil {
+					return err
+				}
+			}
+			for _, rt := range res.RouteRows {
+				act := 0
+				if rt.Active {
+					act = 1
+				}
+				if _, err := stmtRt.Exec(worldID, rt.Tick, rt.RouteID, act, rt.Status, rt.TravelDays, rt.Load); err != nil {
+					return err
+				}
+			}
+			for _, rr := range res.ResourceRows {
+				if _, err := stmtRes.Exec(worldID, rr.Tick, rr.RegionID, rr.CommodityID, rr.Remaining, rr.Capacity); err != nil {
+					return err
+				}
+			}
+			for _, dm := range res.DemographyRows {
+				if _, err := stmtDem.Exec(worldID, dm.Tick, dm.RegionID, dm.Population, dm.NetMigration, dm.Sentiment, dm.FoodSecurity); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if payload != nil {
+		if _, err := tx.Exec(`INSERT INTO world_checkpoints(world_id,tick,created_at,payload) VALUES($1,$2,$3,$4) ON CONFLICT(world_id,tick) DO UPDATE SET created_at=excluded.created_at,payload=excluded.payload`, worldID, tick, time.Now().UTC().Format(time.RFC3339), payload); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(`DELETE FROM world_checkpoints WHERE world_id=$1 AND tick < $2`, worldID, tick-1); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }
 func (s *PostgresStore) save(worldID string, results []sim.TickResult, tick int64, payload []byte, monthly []OHLCRecord) error {
 	if len(results) == 0 && payload == nil {
@@ -453,11 +638,6 @@ func (s *PostgresStore) CompactHistory(worldID string, currentTick int64, keepDa
 			}
 			rep.CreatedOHLCCandles++
 		}
-		res, err := tx.Exec(`DELETE FROM market_daily WHERE world_id=$1 AND tick < $2`, worldID, cutoff)
-		if err != nil {
-			return rep, err
-		}
-		rep.PrunedDailyRows, _ = res.RowsAffected()
 		if err := tx.Commit(); err != nil {
 			return rep, err
 		}
@@ -469,6 +649,39 @@ func (s *PostgresStore) CompactHistory(worldID string, currentTick int64, keepDa
 			return rep, err
 		}
 		rep.ArchivedFiles = len(files)
+	}
+
+	txPrune, err := s.db.Begin()
+	if err != nil {
+		return rep, err
+	}
+	defer func() { _ = txPrune.Rollback() }()
+	pruneStmts := []struct {
+		query string
+		args  []any
+	}{
+		{`DELETE FROM market_daily WHERE world_id=$1 AND tick < $2`, []any{worldID, cutoff}},
+		{`DELETE FROM weather_daily WHERE world_id=$1 AND tick < $2`, []any{worldID, cutoff}},
+		{`DELETE FROM route_daily WHERE world_id=$1 AND tick < $2`, []any{worldID, cutoff}},
+		{`DELETE FROM resource_weekly WHERE world_id=$1 AND tick < $2`, []any{worldID, cutoff}},
+		{`DELETE FROM monetary_daily WHERE world_id=$1 AND faction_id != '' AND tick < $2`, []any{worldID, cutoff}},
+	}
+	if currentTick > 90 {
+		pruneStmts = append(pruneStmts, struct {
+			query string
+			args  []any
+		}{`DELETE FROM news_deliveries WHERE world_id=$1 AND arrived_tick < $2`, []any{worldID, currentTick - 90}})
+	}
+	for _, ps := range pruneStmts {
+		res, err := txPrune.Exec(ps.query, ps.args...)
+		if err != nil {
+			return rep, err
+		}
+		pruned, _ := res.RowsAffected()
+		rep.PrunedDailyRows += pruned
+	}
+	if err := txPrune.Commit(); err != nil {
+		return rep, err
 	}
 	return rep, nil
 }
@@ -554,6 +767,81 @@ func (s *PostgresStore) GetMonetaryHistory(worldID, factionID string, limit int)
 	}
 	reverse(out)
 	return out, nil
+}
+
+func (s *PostgresStore) GetCurrencyIntraday(worldID string, sinceMS int64, limit int) ([]IntradayPoint, error) {
+	if limit <= 0 {
+		limit = 2000
+	}
+	var rows *sql.Rows
+	var err error
+	if sinceMS > 0 {
+		rows, err = s.db.Query(`
+			SELECT day_tick, slot, ts_ms, global_cpi, idr_per_krm, krm_per_idr, trade_units, active_routes, storms
+			FROM currency_intraday WHERE world_id=$1 AND ts_ms >= $2
+			ORDER BY ts_ms DESC LIMIT $3
+		`, worldID, sinceMS, limit)
+	} else {
+		rows, err = s.db.Query(`
+			SELECT day_tick, slot, ts_ms, global_cpi, idr_per_krm, krm_per_idr, trade_units, active_routes, storms
+			FROM currency_intraday WHERE world_id=$1
+			ORDER BY ts_ms DESC LIMIT $2
+		`, worldID, limit)
+	}
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []IntradayPoint
+	for rows.Next() {
+		var p IntradayPoint
+		if err := rows.Scan(&p.DayTick, &p.Slot, &p.TimestampMS, &p.GlobalCPI, &p.IDRPerKRM, &p.KRMPerIDR, &p.TradeUnits, &p.ActiveRoutes, &p.Storms); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	reverse(out)
+	return out, nil
+}
+
+func (s *PostgresStore) GetMeta(worldID, key string) (string, bool, error) {
+	var val string
+	err := s.db.QueryRow(`SELECT value FROM world_meta WHERE world_id=$1 AND key=$2`, worldID, key).Scan(&val)
+	if err == sql.ErrNoRows {
+		return "", false, nil
+	}
+	if err != nil {
+		return "", false, err
+	}
+	return val, true, nil
+}
+
+func (s *PostgresStore) SetMeta(worldID, key, value string) error {
+	_, err := s.db.Exec(
+		`INSERT INTO world_meta(world_id,key,value,updated_at) VALUES($1,$2,$3,$4)
+		 ON CONFLICT (world_id,key) DO UPDATE SET value=EXCLUDED.value,updated_at=EXCLUDED.updated_at`,
+		worldID, key, value, time.Now().UTC().Format(time.RFC3339),
+	)
+	return err
+}
+
+func (s *PostgresStore) ResetWorld(worldID string) error {
+	tables := []string{
+		"world_checkpoints", "market_daily", "market_ohlc", "weather_daily",
+		"monetary_daily", "route_daily", "resource_weekly", "demography_monthly",
+		"state_deltas", "world_events", "news_deliveries", "currency_intraday",
+	}
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+	for _, tbl := range tables {
+		if _, err := tx.Exec("DELETE FROM "+tbl+" WHERE world_id=$1", worldID); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }
 
 func (s *PostgresStore) GetEvents(worldID string, limit int) ([]sim.WorldEvent, error) {
@@ -653,7 +941,7 @@ func (s *PostgresStore) GetDeltas(worldID, entityType string, limit int) ([]sim.
 }
 
 func (s *PostgresStore) Stats(worldID string) (map[string]int64, error) {
-	tables := []string{"market_daily", "market_ohlc", "weather_daily", "monetary_daily", "route_daily", "resource_weekly", "demography_monthly", "state_deltas", "world_events", "news_deliveries"}
+	tables := []string{"market_daily", "market_ohlc", "weather_daily", "monetary_daily", "currency_intraday", "route_daily", "resource_weekly", "demography_monthly", "state_deltas", "world_events", "news_deliveries"}
 	res := make(map[string]int64, len(tables))
 	for _, tbl := range tables {
 		var n int64

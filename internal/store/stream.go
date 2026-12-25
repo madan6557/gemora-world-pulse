@@ -73,6 +73,9 @@ func exportTables(db *sql.DB, id, dir, param string) ([]string, error) {
 		{"monetary_daily", `SELECT tick, faction_id, global_cpi, global_pp, total_supply_krm, total_reserve_krm, reserve_backing_ratio, faction_reserve_krm, faction_liquidity_krm, trade_balance_krm, local_cpi, purchasing_power, sovereign_spread, idr_per_krm, local_idr_per_krm FROM monetary_daily WHERE world_id=? ORDER BY tick, faction_id`, columnBatch(func(rows *sql.Rows, p *MonetaryPoint) error {
 			return rows.Scan(&p.Tick, &p.FactionID, &p.GlobalCPI, &p.GlobalPurchasingPower, &p.TotalSupplyKRM, &p.TotalReserveKRM, &p.ReserveBackingRatio, &p.FactionReserveKRM, &p.FactionLiquidityKRM, &p.TradeBalanceKRM, &p.LocalCPI, &p.PurchasingPower, &p.SovereignSpread, &p.IDRPerKRM, &p.LocalIDRPerKRM)
 		})},
+		{"currency_intraday", `SELECT day_tick, slot, ts_ms, global_cpi, idr_per_krm, krm_per_idr, trade_units, active_routes, storms FROM currency_intraday WHERE world_id=? ORDER BY ts_ms, day_tick, slot`, columnBatch(func(rows *sql.Rows, p *IntradayPoint) error {
+			return rows.Scan(&p.DayTick, &p.Slot, &p.TimestampMS, &p.GlobalCPI, &p.IDRPerKRM, &p.KRMPerIDR, &p.TradeUnits, &p.ActiveRoutes, &p.Storms)
+		})},
 		{"demography_monthly", `SELECT tick, region_id, population, net_migration, sentiment, food_security FROM demography_monthly WHERE world_id=? ORDER BY tick, region_id`, columnBatch(func(rows *sql.Rows, p *DemographyPoint) error {
 			return rows.Scan(&p.Tick, &p.RegionID, &p.Population, &p.NetMigration, &p.Sentiment, &p.FoodSecurity)
 		})},

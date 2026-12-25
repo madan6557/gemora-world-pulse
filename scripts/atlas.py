@@ -71,10 +71,10 @@ for zid,name,temp,amp,rain,phase,storm,desc in [
       drought_prob=.07 if zid=='salt' else .013,storm_prob=storm,surge_prob=.045 if zid=='rift' else .006,harvest_mod=.97 if zid in ('north','rift','salt') else 1.05,fuel_demand_mod=1.04 if zid=='north' else 1))
 (out/'climate_zones.yaml').write_text(yaml.safe_dump(dict(zones=zones),sort_keys=False),encoding='utf8')
 # id | name | degrees E,N | zone | biome | council | people | danger | origin | ecology & present condition
-rows="""lira|Lirang Isle|114.835|-3.445|monsoon|Brackish mangrove|central|14820|2|Lirang is the ferrymen’s word for a ridge left above the tide.|The Banjarbaru branch keeps a seed vault above the salt line. Mudskippers shelter under its landing stairs.
+rows="""lira|Lirang Isle|114.835|-3.445|monsoon|Brackish mangrove|central|72300|1|Lirang is the ferrymen’s word for a ridge left above the tide.|Morneven Institute’s principal campus and headquarters stand above the salt line near Banjarbaru. Its seed vault and landing stairs are protected from the changing tide; mudskippers shelter below.
 meratus|Meratus Steps|115.61|-2.4|rain|Cloud forest|grove|26300|2|The inland escarpment preserves its old name.|Hornbills carry resin fruit across the upper catchment. Stilt granaries feed the island ferries.
 sambas|Glass Delta|109.35|1.25|rain|Peat swamp|tide|19200|3|Boat crews named the glittering silt at low water.|Peat roots trap shard dust. Pilots move the safe channel flags each flood.
-iron|The Iron Citadel|104.32|30.65|mild|Terraced basin|central|72300|1|The frame of a fallen megastructure still supports the walls.|Morneven headquarters. Roof gardens shelter mirrorwings above the foundries and the Spire of Echoes.
+iron|The Iron Citadel|104.32|30.65|mild|Terraced basin|central|42500|3|The frame of a fallen megastructure still supports the walls.|A fortified frontier region facing Forbidden Sector 7. Its walls and Spire of Echoes anchor the forward watch; roof gardens shelter mirrorwings above the foundries.
 hollows|Verdant Hollows|100.4|19.55|monsoon|Fae forest|grove|33600|2|The old forest survived inside a fold of the leyline network.|Fae elders guide Mossback Drifters along shaded caravan trails. Surveyors stay at the forest edge.
 kuro|Kuro Reach|139.0|36.8|mild|Cedar upland|relay|27800|2|Black cedar ridges mark the old island arc.|Windbreaks protect the eastern relays. Crane ponds return each thaw.
 bayan|Bayan Mirror|107.8|49.1|rift|Alpine steppe|relay|17500|3|The frozen upland reflects the violet dawn twice.|Heliograph spires root on bare slopes. Herders move before the second reflection.
@@ -111,7 +111,7 @@ for i,line in enumerate(rows.splitlines()):
         if cid=='rations': continue
         daily=pop/1000*(g['demand_per_cap']+{'grain':.15*.8,'fish':.15*.3}.get(cid,0))
         scale=1.24+((i*9+j*7)%11-5)*.024
-        if cid=='grain': scale=1.68 if rid=='meratus' else .53 if rid=='lira' else scale
+        if cid=='grain': scale=1.68 if rid=='meratus' else .85 if rid=='lira' else scale
         if cid=='fish': scale=1.65 if coastal else 1.14
         renewable=True
         cap=round(daily*600,2)
@@ -131,7 +131,7 @@ routes=[]
 for mode,edges in [('river','lira-meratus lira-sambas reed-mara volga-briar'),
     ('sea','lira-isle lira-opal lira-kaia sambas-lumen isle-kuro isle-kaia kaia-opal opal-weft south-opal south-aurora south-pampa nine-briar dune-quetzal sable-kuro weft-aurora'),
     ('land','iron-hollows hollows-lumen iron-bayan lumen-reed bayan-volga rime-volga briar-rime reed-dune mara-south sable-rose rose-nine rose-quetzal quetzal-alto alto-pampa pampa-aurora'),
-    ('relay','iron-lira hollows-meratus iron-kuro iron-lumen iron-briar sable-nine dune-briar iron-isle')]:
+    ('relay','lira-iron hollows-meratus lira-kuro lira-lumen iron-briar sable-nine dune-briar lira-hollows')]:
     for pair in edges.split():
         a,b=pair.split('-')
         x,y=pos[a]; u,v=pos[b]

@@ -121,8 +121,11 @@ func cmdChronicle(args []string) error {
 			z.Mood = r.Sentiment
 			z.Weather = r.Weather
 			z.Temp = r.TempC
-			if r.ID == "iron" && r.Population < 50000 {
-				return fmt.Errorf("Citadel population contradicts the archive at %d", year)
+			if r.ID == "lira" && r.Population < 50000 {
+				return fmt.Errorf("Lirang core population contradicts the archive at %d", year)
+			}
+			if r.ID == "iron" && r.Population < 25000 {
+				return fmt.Errorf("Iron Citadel frontline population contradicts the archive at %d", year)
 			}
 		}
 		history = append(history, a)

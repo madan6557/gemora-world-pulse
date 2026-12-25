@@ -2,6 +2,7 @@ package api
 
 import (
 	"crypto/subtle"
+	"net"
 	"net/http"
 	"strings"
 	"sync"
@@ -24,11 +25,13 @@ type tokenBucket struct {
 
 // AuthGuard enforces constant-time scoped key verification and rate limiting.
 type AuthGuard struct {
-	cfg     AuthConfig
-	mu      sync.Mutex
-	buckets map[string]*tokenBucket
-	rate    float64 // tokens per second
-	burst   float64
+	cfg       AuthConfig
+	mu        sync.Mutex
+	buckets   map[string]*tokenBucket
+	ipBuckets map[string]*tokenBucket
+	rate      float64 // tokens per second
+	burst     float64
+	lastSweep time.Time
 }
 
 func NewAuthGuard(cfg AuthConfig) *AuthGuard {
@@ -41,10 +44,12 @@ func NewAuthGuard(cfg AuthConfig) *AuthGuard {
 		burst = 30
 	}
 	return &AuthGuard{
-		cfg:     cfg,
-		buckets: make(map[string]*tokenBucket),
-		rate:    float64(rpm) / 60.0,
-		burst:   float64(burst),
+		cfg:       cfg,
+		buckets:   make(map[string]*tokenBucket),
+		ipBuckets: make(map[string]*tokenBucket),
+		rate:      float64(rpm) / 60.0,
+		burst:     float64(burst),
+		lastSweep: time.Now(),
 	}
 }
 
@@ -152,6 +157,96 @@ func (g *AuthGuard) RequireAdmin(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 		w.Header().Set("X-WorldPulse-Service", "admin")
+		next(w, r)
+	}
+}
+
+func allowedPublicOrigin(origin string) bool {
+	if origin == "" {
+		return false
+	}
+	o := strings.ToLower(strings.TrimSpace(origin))
+	switch {
+	case o == "https://morneven.com", o == "https://www.morneven.com":
+		return true
+	case strings.HasPrefix(o, "https://") && strings.HasSuffix(o, ".morneven.com"):
+		host := strings.TrimPrefix(o, "https://")
+		return !strings.ContainsAny(host, "/:@")
+	case strings.HasPrefix(o, "http://localhost:"), o == "http://localhost",
+		strings.HasPrefix(o, "http://127.0.0.1:"), o == "http://127.0.0.1":
+		return true
+	default:
+		return false
+	}
+}
+
+func clientIP(r *http.Request) string {
+	if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
+		if first, _, ok := strings.Cut(xff, ","); ok {
+			return strings.TrimSpace(first)
+		}
+		return xff
+	}
+	if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil && host != "" {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+func (g *AuthGuard) allowIPRate(ip string) bool {
+	const (
+		publicRate  = 60.0 / 60.0 // 60 requests/min per IP
+		publicBurst = 25.0
+	)
+	now := time.Now()
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if now.Sub(g.lastSweep) > 5*time.Minute {
+		for k, b := range g.ipBuckets {
+			if now.Sub(b.last) > 10*time.Minute {
+				delete(g.ipBuckets, k)
+			}
+		}
+		g.lastSweep = now
+	}
+	b, ok := g.ipBuckets[ip]
+	if !ok {
+		g.ipBuckets[ip] = &tokenBucket{tokens: publicBurst - 1.0, last: now}
+		return true
+	}
+	elapsed := now.Sub(b.last).Seconds()
+	b.last = now
+	b.tokens += elapsed * publicRate
+	if b.tokens > publicBurst {
+		b.tokens = publicBurst
+	}
+	if b.tokens < 1.0 {
+		return false
+	}
+	b.tokens -= 1.0
+	return true
+}
+
+// RequirePublic enforces safe CORS headers and per-IP rate limiting for anonymous public endpoints.
+func (g *AuthGuard) RequirePublic(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		origin := r.Header.Get("Origin")
+		if allowedPublicOrigin(origin) {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Add("Vary", "Origin")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Last-Event-ID")
+			w.Header().Set("Access-Control-Max-Age", "600")
+		}
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		if !g.allowIPRate(clientIP(r)) {
+			w.Header().Set("Retry-After", "5")
+			writeJSONError(w, http.StatusTooManyRequests, "public rate limit exceeded")
+			return
+		}
 		next(w, r)
 	}
 }

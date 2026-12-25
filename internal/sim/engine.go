@@ -11,6 +11,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"sync"
+	"time"
 
 	"morneven.com/gemora-world-pulse/internal/worldpack"
 )
@@ -113,6 +114,9 @@ type WorldSnapshot struct {
 	IDRChangeVsBasePct    float64           `json:"idr_change_vs_base_pct"`
 	Seed                  uint64            `json:"seed"`
 	Date                  GemoraDate        `json:"date"`
+	Slot                  int               `json:"slot"`
+	SlotTime              string            `json:"slot_time"`
+	IntervalMinutes       int               `json:"interval_minutes"`
 	GlobalCPI             float64           `json:"global_cpi"`
 	GlobalPurchasingPower float64           `json:"global_purchasing_power"`
 	TotalSupplyKRM        float64           `json:"total_supply_krm"`
@@ -210,6 +214,7 @@ type Engine struct {
 	life     LivingState
 	canon    bool
 	tick     int64
+	slot     int
 	seq      int64
 
 	nRegions     int
@@ -258,6 +263,10 @@ type Engine struct {
 	factionCPI             []float64
 	factionPurchasingPower []float64
 	factionSpread          []float64
+	intradayBasis          float64
+	slotTradeUnits         float64
+	slotTradeFlow          float64
+	slotFactionFlow        []float64
 
 	// Layer 3 state
 	population   []float64
@@ -356,6 +365,7 @@ func NewEngine(pack *worldpack.WorldPack, seed uint64) (*Engine, error) {
 	e.factionCPI = make([]float64, nF)
 	e.factionPurchasingPower = make([]float64, nF)
 	e.factionSpread = make([]float64, nF)
+	e.slotFactionFlow = make([]float64, nF)
 	e.diplomacy = make([]string, nF*nF)
 
 	e.deposits, e.regionDepositIdx = initDeposits(pack, e.regionMap, e.commodityMap)
@@ -495,7 +505,7 @@ func (e *Engine) collectTickResult(date GemoraDate) TickResult {
 			})
 		}
 	}
-	globalPP := round4(e.globalPurchasingPower)
+	globalPP := round4(e.livePP())
 	globalIDR := e.idrPerKRMForPP(globalPP)
 	res.MonetaryRows = append(res.MonetaryRows, MonetaryRecord{
 		Tick: date.Tick, FactionID: "",
@@ -562,7 +572,7 @@ func (e *Engine) Snapshot() WorldSnapshot {
 	}
 	baseIDR := e.pack.World.Currency.EffectiveBaseIDRPerKRM()
 	floorIDR := e.pack.World.Currency.EffectiveFloorIDRPerKRM()
-	globalPP := round4(e.globalPurchasingPower)
+	globalPP := round4(e.livePP())
 	globalIDR := e.idrPerKRMForPP(globalPP)
 	snap := WorldSnapshot{
 		WorldID: e.pack.World.ID, WorldName: e.pack.World.Name, WorldStatus: e.pack.World.Status,
@@ -574,6 +584,7 @@ func (e *Engine) Snapshot() WorldSnapshot {
 		KRMPerIDR:          round6(1.0 / globalIDR),
 		IDRChangeVsBasePct: round2((globalIDR/baseIDR - 1.0) * 100.0),
 		Seed:               e.seed, Date: date,
+		Slot: e.slot, SlotTime: SlotTimeString(e.slot), IntervalMinutes: int(SlotLength / time.Minute),
 		GlobalCPI: round2(e.globalCPI), GlobalPurchasingPower: globalPP,
 		TotalSupplyKRM: round2(e.totalSupplyKRM), TotalReserveKRM: round2(e.totalReserveKRM),
 		TotalSupplyIDR:      round2(e.totalSupplyKRM * globalIDR),
@@ -673,6 +684,17 @@ func (e *Engine) Tick() int64 {
 	return e.tick
 }
 
+// Slot returns the current completed 30-minute slot (0..51) for the displayed day.
+func (e *Engine) Slot() int {
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	return e.slot
+}
+
+func (e *Engine) livePP() float64 {
+	return clamp(e.globalPurchasingPower*(1.0+e.intradayBasis), 0.10, 4.0)
+}
+
 // TriggerShock acquires the engine lock, applies a shock, and returns newly emitted events.
 func (e *Engine) TriggerShock(req ShockRequest) ([]WorldEvent, error) {
 	e.mu.Lock()
@@ -741,6 +763,8 @@ type checkpointPayload struct {
 	Recent                 []WorldEvent
 	Delivered              []NewsDelivery
 	Tick                   int64          `json:"tick"`
+	Slot                   int            `json:"slot,omitempty"`
+	IntradayBasis          float64        `json:"intraday_basis,omitempty"`
 	Seed                   uint64         `json:"seed"`
 	Seq                    int64          `json:"seq"`
 	Weather                []WeatherState `json:"weather"`
@@ -781,10 +805,14 @@ type checkpointPayload struct {
 
 func (e *Engine) buildCheckpointPayload() checkpointPayload {
 	state, _ := e.pcg.MarshalBinary()
+	ver := 2
+	if e.slot != 0 || e.intradayBasis != 0 {
+		ver = 3
+	}
 	return checkpointPayload{
-		Version: 2, PackHash: e.packHash, RandomState: state, Life: e.life, RouteLoad: e.routeLoad,
+		Version: ver, PackHash: e.packHash, RandomState: state, Life: e.life, RouteLoad: e.routeLoad,
 		Recent: e.recentEvents[max(0, len(e.recentEvents)-50):], Delivered: e.deliveredNews[max(0, len(e.deliveredNews)-50):],
-		Tick: e.tick, Seed: e.seed, Seq: e.seq,
+		Tick: e.tick, Slot: e.slot, IntradayBasis: e.intradayBasis, Seed: e.seed, Seq: e.seq,
 		Weather: e.weather, TempC: e.temperatureC, Rainfall: e.rainfall, HarvestMult: e.harvestMult,
 		Deposits: e.deposits, RegionDroughtDays: e.regionDroughtDays, RegionLoreYieldMod: e.regionLoreYieldMod,
 		Stock: e.stock, Price: e.price, DailyDemand: e.dailyDemand, FoodSecurity: e.foodSecurity, RegionCPI: e.regionCPI,
@@ -830,8 +858,11 @@ func (e *Engine) LoadCheckpoint(data []byte) error {
 	if err := json.Unmarshal(raw, &cp); err != nil {
 		return err
 	}
-	if cp.Version != 2 || cp.PackHash != e.packHash {
+	if (cp.Version != 2 && cp.Version != 3) || cp.PackHash != e.packHash {
 		return fmt.Errorf("incompatible checkpoint version or world content; restore the corresponding pack or rebuild from archive")
+	}
+	if cp.Slot < 0 || cp.Slot >= IntervalsPerDay {
+		return fmt.Errorf("checkpoint slot out of range: %d", cp.Slot)
 	}
 	source := new(rand.PCG)
 	if err := source.UnmarshalBinary(cp.RandomState); err != nil {
@@ -842,7 +873,10 @@ func (e *Engine) LoadCheckpoint(data []byte) error {
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	e.tick, e.seed, e.seq = cp.Tick, cp.Seed, cp.Seq
+	e.tick, e.slot, e.intradayBasis, e.seed, e.seq = cp.Tick, cp.Slot, cp.IntradayBasis, cp.Seed, cp.Seq
+	e.slotTradeUnits = 0
+	e.slotTradeFlow = 0
+	e.slotFactionFlow = make([]float64, e.nFactions)
 	e.weather, e.temperatureC, e.rainfall, e.harvestMult = cp.Weather, cp.TempC, cp.Rainfall, cp.HarvestMult
 	e.deposits, e.regionDroughtDays, e.regionLoreYieldMod = cp.Deposits, cp.RegionDroughtDays, cp.RegionLoreYieldMod
 	e.stock, e.price, e.dailyDemand, e.foodSecurity, e.regionCPI = cp.Stock, cp.Price, cp.DailyDemand, cp.FoodSecurity, cp.RegionCPI
@@ -861,6 +895,9 @@ func (e *Engine) LoadCheckpoint(data []byte) error {
 	e.pcg = source
 	e.rng = rand.New(source)
 	e.life = cp.Life
+	if cp.Version == 3 || len(e.life.Cargo) > 1000 {
+		e.coalesceCargo()
+	}
 	e.routeLoad = cp.RouteLoad
 	e.recentEvents = cp.Recent
 	e.deliveredNews = cp.Delivered

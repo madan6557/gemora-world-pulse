@@ -3,6 +3,7 @@ package api
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync/atomic"
 
 	"morneven.com/gemora-world-pulse/internal/sim"
@@ -11,22 +12,25 @@ import (
 
 // CachedView holds an immutable world snapshot and pre-serialized JSON payloads for zero-alloc reads.
 type CachedView struct {
-	AnchorMS     int64
-	ETag         string
-	Tick         int64
-	Snapshot     sim.WorldSnapshot
-	PulseJSON    []byte
-	CalJSON      []byte
-	RegionsJSON  []byte
-	RegionByID   map[string][]byte
-	MarketsJSON  []byte
-	RoutesJSON   []byte
-	CurrJSON     []byte
-	FactionsJSON []byte
-	DiploJSON    []byte
-	EventsJSON   []byte
-	NewsJSON     []byte
-	LoreJSON     []byte
+	AnchorMS        int64
+	ETag            string
+	Tick            int64
+	Slot            int
+	Snapshot        sim.WorldSnapshot
+	PulseJSON       []byte
+	PublicPulseJSON []byte
+	PublicAtlasJSON []byte
+	CalJSON         []byte
+	RegionsJSON     []byte
+	RegionByID      map[string][]byte
+	MarketsJSON     []byte
+	RoutesJSON      []byte
+	CurrJSON        []byte
+	FactionsJSON    []byte
+	DiploJSON       []byte
+	EventsJSON      []byte
+	NewsJSON        []byte
+	LoreJSON        []byte
 }
 
 // SnapshotCache provides lock-free atomic reads of the latest pre-serialized API responses.
@@ -61,10 +65,31 @@ func (c *SnapshotCache) Refresh(eng *sim.Engine) error {
 	return nil
 }
 
+var publicBulletinKinds = map[string]bool{
+	"crossing_closed": true,
+	"crossing_open":   true,
+	"migration":       true,
+	"food_watch":      true,
+	"food_recovered":  true,
+	"planting":        true,
+}
+
+func filterPublicBulletins(events []sim.WorldEvent) []sim.WorldEvent {
+	out := make([]sim.WorldEvent, 0, min(len(events), 24))
+	for i := len(events) - 1; i >= 0 && len(out) < 24; i-- {
+		ev := events[i]
+		if publicBulletinKinds[ev.Kind] && !strings.Contains(ev.Message, "[L") {
+			out = append(out, ev)
+		}
+	}
+	return out
+}
+
 func buildCachedView(snap sim.WorldSnapshot, pack *worldpack.WorldPack) (*CachedView, error) {
 	v := &CachedView{
-		ETag:       fmt.Sprintf(`W/"tick-%d"`, snap.Date.Tick),
+		ETag:       fmt.Sprintf(`W/"tick-%d-s%d"`, snap.Date.Tick, snap.Slot),
 		Tick:       snap.Date.Tick,
+		Slot:       snap.Slot,
 		Snapshot:   snap,
 		RegionByID: make(map[string][]byte, len(snap.Regions)),
 	}
@@ -83,6 +108,9 @@ func buildCachedView(snap sim.WorldSnapshot, pack *worldpack.WorldPack) (*Cached
 		"idr_change_vs_base_pct":  snap.IDRChangeVsBasePct,
 		"seed":                    snap.Seed,
 		"date":                    snap.Date,
+		"slot":                    snap.Slot,
+		"slot_time":               snap.SlotTime,
+		"interval_minutes":        snap.IntervalMinutes,
 		"global_cpi":              snap.GlobalCPI,
 		"global_purchasing_power": snap.GlobalPurchasingPower,
 		"total_supply_krm":        snap.TotalSupplyKRM,
@@ -98,6 +126,92 @@ func buildCachedView(snap sim.WorldSnapshot, pack *worldpack.WorldPack) (*Cached
 		"recent_event_count":      len(snap.RecentEvents),
 	}
 	if v.PulseJSON, err = json.Marshal(pulsePayload); err != nil {
+		return nil, err
+	}
+
+	bulletins := filterPublicBulletins(snap.RecentEvents)
+	stormCount := 0
+	var coreRegion, frontlineRegion any
+	for _, r := range snap.Regions {
+		if r.Weather == "Storm" {
+			stormCount++
+		}
+		if r.ID == "lira" {
+			coreRegion = map[string]any{
+				"id": r.ID, "name": r.Name, "role": "Core Headquarters",
+				"weather": r.Weather, "temp_c": r.TempC, "population": r.Population,
+				"food_security": r.FoodSecurity, "sentiment": r.Sentiment, "danger_level": r.DangerLevel,
+			}
+		}
+		if r.ID == "iron" {
+			frontlineRegion = map[string]any{
+				"id": r.ID, "name": r.Name, "role": "Frontline · Forbidden Sector 7",
+				"weather": r.Weather, "temp_c": r.TempC, "population": r.Population,
+				"food_security": r.FoodSecurity, "sentiment": r.Sentiment, "danger_level": r.DangerLevel,
+			}
+		}
+	}
+	pubFactions := make([]map[string]any, 0, len(snap.Factions))
+	for _, f := range snap.Factions {
+		pubFactions = append(pubFactions, map[string]any{
+			"id":                    f.ID,
+			"name":                  f.Name,
+			"local_cpi":             f.LocalCPI,
+			"purchasing_power":      f.PurchasingPower,
+			"effective_idr_per_krm": f.EffectiveIDRPerKRM,
+			"at_war":                f.AtWar,
+		})
+	}
+	if v.PublicPulseJSON, err = json.Marshal(map[string]any{
+		"world_id":                snap.WorldID,
+		"world_name":              snap.WorldName,
+		"currency_code":           snap.CurrencyCode,
+		"currency_name":           snap.CurrencyName,
+		"reference_fiat":          snap.ReferenceFiat,
+		"base_idr_per_krm":        snap.BaseIDRPerKRM,
+		"floor_idr_per_krm":       snap.FloorIDRPerKRM,
+		"idr_per_krm":             snap.IDRPerKRM,
+		"krm_per_idr":             snap.KRMPerIDR,
+		"idr_change_vs_base_pct":  snap.IDRChangeVsBasePct,
+		"date":                    snap.Date,
+		"slot":                    snap.Slot,
+		"slot_time":               snap.SlotTime,
+		"interval_minutes":        snap.IntervalMinutes,
+		"global_cpi":              snap.GlobalCPI,
+		"global_purchasing_power": snap.GlobalPurchasingPower,
+		"total_population":        snap.TotalPopulation,
+		"avg_sentiment":           snap.AvgSentiment,
+		"active_routes":           snap.ActiveRoutes,
+		"total_routes":            snap.TotalRoutes,
+		"storm_count":             stormCount,
+		"core_region":             coreRegion,
+		"frontline_region":        frontlineRegion,
+		"factions":                pubFactions,
+		"recent_bulletins":        bulletins,
+	}); err != nil {
+		return nil, err
+	}
+	if v.PublicAtlasJSON, err = json.Marshal(map[string]any{
+		"world_id":         snap.WorldID,
+		"tick":             snap.Date.Tick,
+		"slot":             snap.Slot,
+		"slot_time":        snap.SlotTime,
+		"interval_minutes": snap.IntervalMinutes,
+		"currency": map[string]any{
+			"code":                    snap.CurrencyCode,
+			"reference_fiat":          snap.ReferenceFiat,
+			"base_idr_per_krm":        snap.BaseIDRPerKRM,
+			"idr_per_krm":             snap.IDRPerKRM,
+			"krm_per_idr":             snap.KRMPerIDR,
+			"global_cpi":              snap.GlobalCPI,
+			"global_purchasing_power": snap.GlobalPurchasingPower,
+		},
+		"factions": pubFactions,
+		"regions":  snap.Regions,
+		"routes":   snap.Routes,
+		"events":   bulletins,
+		"calendar": sim.CalendarRules(),
+	}); err != nil {
 		return nil, err
 	}
 	if v.CalJSON, err = json.Marshal(map[string]any{
@@ -151,6 +265,9 @@ func buildCachedView(snap sim.WorldSnapshot, pack *worldpack.WorldPack) (*Cached
 	if v.CurrJSON, err = json.Marshal(map[string]any{
 		"world_id":                snap.WorldID,
 		"tick":                    snap.Date.Tick,
+		"slot":                    snap.Slot,
+		"slot_time":               snap.SlotTime,
+		"interval_minutes":        snap.IntervalMinutes,
 		"currency_code":           snap.CurrencyCode,
 		"currency_name":           snap.CurrencyName,
 		"single_currency":         true,

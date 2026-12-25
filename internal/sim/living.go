@@ -7,9 +7,10 @@ import (
 )
 
 type Shipment struct {
-	Due  int64
-	Slot int
-	Qty  float64
+	Due     int64
+	DueSlot int `json:"due_slot,omitempty"`
+	Slot    int
+	Qty     float64
 }
 type Proposal struct {
 	ID   string `json:"id"`
@@ -39,6 +40,57 @@ func (e *Engine) receiveCargo() {
 	kept := e.life.Cargo[:0]
 	for _, c := range e.life.Cargo {
 		if c.Due > e.tick {
+			kept = append(kept, c)
+			continue
+		}
+		e.stock[c.Slot] += c.Qty
+	}
+	e.life.Cargo = kept
+}
+
+func (e *Engine) addCargo(dueDay int64, dueSlot, marketSlot int, qty float64) {
+	if qty <= 0 {
+		return
+	}
+	for i := range e.life.Cargo {
+		if e.life.Cargo[i].Due == dueDay && e.life.Cargo[i].DueSlot == dueSlot && e.life.Cargo[i].Slot == marketSlot {
+			e.life.Cargo[i].Qty += qty
+			return
+		}
+	}
+	e.life.Cargo = append(e.life.Cargo, Shipment{Due: dueDay, DueSlot: dueSlot, Slot: marketSlot, Qty: qty})
+}
+
+func (e *Engine) coalesceCargo() {
+	if len(e.life.Cargo) <= 1 {
+		return
+	}
+	type cargoKey struct {
+		due     int64
+		dueSlot int
+		slot    int
+	}
+	idxByKey := make(map[cargoKey]int, len(e.life.Cargo))
+	merged := make([]Shipment, 0, min(len(e.life.Cargo), 512))
+	for _, c := range e.life.Cargo {
+		if c.Qty <= 0 {
+			continue
+		}
+		k := cargoKey{due: c.Due, dueSlot: c.DueSlot, slot: c.Slot}
+		if idx, ok := idxByKey[k]; ok {
+			merged[idx].Qty += c.Qty
+			continue
+		}
+		idxByKey[k] = len(merged)
+		merged = append(merged, c)
+	}
+	e.life.Cargo = merged
+}
+
+func (e *Engine) receiveCargoAt(day int64, slot int) {
+	kept := e.life.Cargo[:0]
+	for _, c := range e.life.Cargo {
+		if c.Due > day || (c.Due == day && c.DueSlot > slot) {
 			kept = append(kept, c)
 			continue
 		}

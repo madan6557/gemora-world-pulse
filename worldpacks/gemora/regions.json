@@ -12,68 +12,68 @@
     "elevation_m": 39,
     "coastal": true,
     "gec_tier": "Amorphous",
-    "danger_level": 2,
+    "danger_level": 1,
     "comm_quality": 0.9,
-    "base_population": 14820,
-    "initial_sentiment": 66,
+    "base_population": 72300,
+    "initial_sentiment": 71,
     "food_focus": 1,
     "industry_focus": 1,
     "resources": [
       {
         "commodity_id": "grain",
-        "capacity": 4801.68,
-        "initial": 4321.51,
+        "capacity": 23425.2,
+        "initial": 21082.68,
         "renewable": true,
-        "regen_per_day": 72.025,
-        "extract_rate": 4.2415
+        "regen_per_day": 351.378,
+        "extract_rate": 33.1857
       },
       {
         "commodity_id": "fish",
-        "capacity": 2000.7,
-        "initial": 1800.63,
+        "capacity": 9760.5,
+        "initial": 8784.45,
         "renewable": true,
-        "regen_per_day": 30.01,
-        "extract_rate": 5.5019
+        "regen_per_day": 146.407,
+        "extract_rate": 26.8414
       },
       {
         "commodity_id": "timber",
-        "capacity": 1244.88,
-        "initial": 1120.39,
+        "capacity": 6073.2,
+        "initial": 5465.88,
         "renewable": true,
-        "regen_per_day": 18.673,
-        "extract_rate": 2.4732
+        "regen_per_day": 91.098,
+        "extract_rate": 12.0654
       },
       {
         "commodity_id": "worldshard",
-        "capacity": 133.38,
-        "initial": 120.04,
+        "capacity": 650.7,
+        "initial": 585.63,
         "renewable": true,
-        "regen_per_day": 2.001,
-        "extract_rate": 0.4293
+        "regen_per_day": 9.761,
+        "extract_rate": 2.0944
       },
       {
         "commodity_id": "medicine",
-        "capacity": 622.44,
-        "initial": 560.2,
+        "capacity": 3036.6,
+        "initial": 2732.94,
         "renewable": true,
-        "regen_per_day": 9.337,
-        "extract_rate": 1.3113
+        "regen_per_day": 45.549,
+        "extract_rate": 6.3971
       },
       {
         "commodity_id": "textiles",
-        "capacity": 889.2,
-        "initial": 800.28,
+        "capacity": 4338.0,
+        "initial": 3904.2,
         "renewable": true,
-        "regen_per_day": 13.338,
-        "extract_rate": 1.98
+        "regen_per_day": 65.07,
+        "extract_rate": 9.6593
       },
       {
         "commodity_id": "tidal_cell",
-        "capacity": 1067.04,
-        "initial": 960.34,
+        "capacity": 5205.6,
+        "initial": 4685.04,
         "renewable": true,
-        "regen_per_day": 16.006,
-        "extract_rate": 2.2052
+        "regen_per_day": 78.084,
+        "extract_rate": 10.7582
       }
     ]
   },
@@ -246,68 +246,68 @@
     "elevation_m": 215,
     "coastal": false,
     "gec_tier": "Amorphous",
-    "danger_level": 1,
+    "danger_level": 3,
     "comm_quality": 0.9,
-    "base_population": 72300,
-    "initial_sentiment": 71,
+    "base_population": 42500,
+    "initial_sentiment": 61,
     "food_focus": 1,
     "industry_focus": 1,
     "resources": [
       {
         "commodity_id": "grain",
-        "capacity": 23425.2,
-        "initial": 21082.68,
+        "capacity": 13770.0,
+        "initial": 12393.0,
         "renewable": true,
-        "regen_per_day": 351.378,
-        "extract_rate": 48.4121
+        "regen_per_day": 206.55,
+        "extract_rate": 28.458
       },
       {
         "commodity_id": "fish",
-        "capacity": 9760.5,
-        "initial": 8784.45,
+        "capacity": 5737.5,
+        "initial": 5163.75,
         "renewable": true,
-        "regen_per_day": 146.407,
-        "extract_rate": 18.5449
+        "regen_per_day": 86.062,
+        "extract_rate": 10.9012
       },
       {
         "commodity_id": "timber",
-        "capacity": 6073.2,
-        "initial": 5465.88,
+        "capacity": 3570.0,
+        "initial": 3213.0,
         "renewable": true,
-        "regen_per_day": 91.098,
-        "extract_rate": 13.2801
+        "regen_per_day": 53.55,
+        "extract_rate": 7.8064
       },
       {
         "commodity_id": "worldshard",
-        "capacity": 650.7,
-        "initial": 585.63,
+        "capacity": 382.5,
+        "initial": 344.25,
         "renewable": true,
-        "regen_per_day": 9.761,
-        "extract_rate": 1.8727
+        "regen_per_day": 5.737,
+        "extract_rate": 1.1008
       },
       {
         "commodity_id": "medicine",
-        "capacity": 3036.6,
-        "initial": 2732.94,
+        "capacity": 1785.0,
+        "initial": 1606.5,
         "renewable": true,
-        "regen_per_day": 45.549,
-        "extract_rate": 5.6683
+        "regen_per_day": 26.775,
+        "extract_rate": 3.332
       },
       {
         "commodity_id": "textiles",
-        "capacity": 4338.0,
-        "initial": 3904.2,
+        "capacity": 2550.0,
+        "initial": 2295.0,
         "renewable": true,
-        "regen_per_day": 65.07,
-        "extract_rate": 8.6182
+        "regen_per_day": 38.25,
+        "extract_rate": 5.066
       },
       {
         "commodity_id": "tidal_cell",
-        "capacity": 5205.6,
-        "initial": 4685.04,
+        "capacity": 3060.0,
+        "initial": 2754.0,
         "renewable": true,
-        "regen_per_day": 78.084,
-        "extract_rate": 11.7994
+        "regen_per_day": 45.9,
+        "extract_rate": 6.936
       }
     ]
   },
@@ -361,7 +361,7 @@
         "initial": 272.16,
         "renewable": true,
         "regen_per_day": 4.536,
-        "extract_rate": 0.836
+        "extract_rate": 0.8359
       },
       {
         "commodity_id": "medicine",
@@ -439,7 +439,7 @@
         "initial": 225.18,
         "renewable": true,
         "regen_per_day": 3.753,
-        "extract_rate": 0.6631
+        "extract_rate": 0.6632
       },
       {
         "commodity_id": "medicine",
@@ -595,7 +595,7 @@
         "initial": 173.34,
         "renewable": true,
         "regen_per_day": 2.889,
-        "extract_rate": 0.587
+        "extract_rate": 0.5871
       },
       {
         "commodity_id": "medicine",
@@ -829,7 +829,7 @@
         "initial": 102.87,
         "renewable": true,
         "regen_per_day": 1.714,
-        "extract_rate": 0.3094
+        "extract_rate": 0.3095
       },
       {
         "commodity_id": "medicine",
@@ -1297,7 +1297,7 @@
         "initial": 311.04,
         "renewable": true,
         "regen_per_day": 5.184,
-        "extract_rate": 0.916
+        "extract_rate": 0.9161
       },
       {
         "commodity_id": "medicine",
@@ -1375,7 +1375,7 @@
         "initial": 82.62,
         "renewable": true,
         "regen_per_day": 1.377,
-        "extract_rate": 0.2902
+        "extract_rate": 0.2903
       },
       {
         "commodity_id": "medicine",
@@ -1453,7 +1453,7 @@
         "initial": 208.17,
         "renewable": true,
         "regen_per_day": 3.469,
-        "extract_rate": 0.705
+        "extract_rate": 0.7051
       },
       {
         "commodity_id": "medicine",
@@ -1531,7 +1531,7 @@
         "initial": 148.23,
         "renewable": true,
         "regen_per_day": 2.471,
-        "extract_rate": 0.4834
+        "extract_rate": 0.4833
       },
       {
         "commodity_id": "medicine",
@@ -1609,7 +1609,7 @@
         "initial": 199.26,
         "renewable": true,
         "regen_per_day": 3.321,
-        "extract_rate": 0.6245
+        "extract_rate": 0.6246
       },
       {
         "commodity_id": "medicine",
@@ -1843,7 +1843,7 @@
         "initial": 244.62,
         "renewable": true,
         "regen_per_day": 4.077,
-        "extract_rate": 0.8439
+        "extract_rate": 0.844
       },
       {
         "commodity_id": "medicine",

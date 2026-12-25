@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemora World Pulse · KRM/IDR Live Feed</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="streamDot" title="Stream status"></span>
+        <span class="brand-name">Gemora World Pulse</span>
+        <span class="brand-sub" id="worldLabel">gemora-yar</span>
+      </div>
+      <nav class="nav">
+        <span class="pill" id="civilClock">--</span>
+        <span class="pill pill-accent" id="countdown">--:--</span>
+        <a class="link-btn" href="https://morneven.com/map" target="_blank" rel="noopener noreferrer">Open Map ↗</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card hero">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">Reference Rate · 30-Minute Interval</div>
+            <div class="quote-row">
+              <span class="quote-val" id="idrRate">Rp --</span>
+              <span class="delta" id="rangeDelta">--</span>
+            </div>
+            <div class="quote-meta">
+              <span>1 KRM = <strong id="idrRateMeta">--</strong> IDR</span>
+              <span>Base: <strong id="baseRate">Rp 1,200.00</strong></span>
+              <span>CPI: <strong id="globalCPI">--</strong></span>
+              <span>Slot: <strong id="slotLabel">--/52</strong></span>
+            </div>
+          </div>
+          <div class="range-group" role="tablist" aria-label="Chart range">
+            <button type="button" class="range-btn active" data-range="24h">24H</button>
+            <button type="button" class="range-btn" data-range="7d">7D</button>
+            <button type="button" class="range-btn" data-range="30d">30D</button>
+            <button type="button" class="range-btn" data-range="90d">90D</button>
+            <button type="button" class="range-btn" data-range="1y">1Y</button>
+            <button type="button" class="range-btn" data-range="all">ALL</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="krmChart" aria-label="KRM to IDR historical rate chart"></canvas>
+          <div class="chart-tip" id="chartTip" hidden></div>
+        </div>
+        <div class="chart-foot">
+          <span>Window High: <strong id="winHigh">--</strong></span>
+          <span>Window Low: <strong id="winLow">--</strong></span>
+          <span>Samples: <strong id="winCount">--</strong></span>
+          <span id="streamLabel">Connecting</span>
+        </div>
+      </section>
+
+      <section class="stats-row">
+        <div class="card stat">
+          <div class="label">Population</div>
+          <div class="value" id="statPop">--</div>
+          <div class="sub">26 inhabited regions</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Active Routes</div>
+          <div class="value" id="statRoutes">--</div>
+          <div class="sub">River, sea, land, relay</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Active Storms</div>
+          <div class="value" id="statStorms">--</div>
+          <div class="sub">Updated every 30 min</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Avg Sentiment</div>
+          <div class="value" id="statSentiment">--</div>
+          <div class="sub">Composite index (0-100)</div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="card" id="coreCard">
+          <div class="card-head">
+            <h2 id="coreName">Lirang Isle</h2>
+            <span class="badge badge-gold">Core Headquarters</span>
+          </div>
+          <div class="kv-grid" id="coreStats"></div>
+        </div>
+        <div class="card" id="frontCard">
+          <div class="card-head">
+            <h2 id="frontName">The Iron Citadel</h2>
+            <span class="badge badge-red">Frontline · Sector 7</span>
+          </div>
+          <div class="kv-grid" id="frontStats"></div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Factions · Local KRM</h2>
+            <span class="muted">Purchasing power</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faction</th>
+                  <th class="num">Local CPI</th>
+                  <th class="num">IDR / KRM</th>
+                  <th class="num">Status</th>
+                </tr>
+              </thead>
+              <tbody id="factionRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Public Dispatches</h2>
+            <span class="muted">Filtered live feed</span>
+          </div>
+          <ul class="bulletins" id="bulletinList">
+            <li class="muted">No recent public dispatches.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Public API Endpoints</h2>
+          <span class="muted">JSON &amp; SSE · 60 req/min/IP</span>
+        </div>
+        <div class="endpoints">
+          <a href="/v1/public/pulse" target="_blank" rel="noopener noreferrer"><code>GET /v1/public/pulse</code><span>Current world snapshot and KRM quote</span></a>
+          <a href="/v1/public/currency/intraday?range=24h" target="_blank" rel="noopener noreferrer"><code>GET /v1/public/currency/intraday</code><span>30-minute KRM/IDR history (24h, 7d, 30d, 90d, 1y, all)</span></a>
+          <a href="/v1/public/atlas" target="_blank" rel="noopener noreferrer"><code>GET /v1/public/atlas</code><span>Regions, routes, factions, and public bulletins</span></a>
+          <a href="/v1/public/stream" target="_blank" rel="noopener noreferrer"><code>GET /v1/public/stream</code><span>Server-Sent Events stream (tick, shock)</span></a>
+          <a href="/healthz" target="_blank" rel="noopener noreferrer"><code>GET /healthz</code><span>Service health and current tick</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

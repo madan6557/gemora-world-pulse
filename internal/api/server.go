@@ -1,12 +1,14 @@
 package api
 
 import (
-	_ "embed"
+	"embed"
 	"encoding/json"
+	"io/fs"
 	"net/http"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"morneven.com/gemora-world-pulse/internal/sim"
@@ -16,6 +18,9 @@ import (
 
 //go:embed openapi.yaml
 var openAPISpec []byte
+
+//go:embed web/*
+var webAssets embed.FS
 
 // Config holds HTTP server dependencies and behavior flags.
 type Config struct {
@@ -29,15 +34,16 @@ type Config struct {
 
 // Server serves the cached REST + SSE API for Gemora World Pulse.
 type Server struct {
-	mu      sync.Mutex // serializes admin mutations (tick/shock/reload/compact)
-	cfg     Config
-	engine  *sim.Engine
-	store   store.Store
-	cache   *SnapshotCache
-	auth    *AuthGuard
-	broker  *SSEBroker
-	mux     *http.ServeMux
-	started time.Time
+	mu         sync.Mutex // serializes admin mutations (tick/shock/reload/compact)
+	compacting atomic.Bool
+	cfg        Config
+	engine     *sim.Engine
+	store      store.Store
+	cache      *SnapshotCache
+	auth       *AuthGuard
+	broker     *SSEBroker
+	mux        *http.ServeMux
+	started    time.Time
 }
 
 // NewServer constructs a Server backed by the provided Engine and optional Store.
@@ -66,9 +72,17 @@ func NewServer(eng *sim.Engine, st store.Store, cfg Config) (*Server, error) {
 func (s *Server) Handler() http.Handler { return s.mux }
 
 func (s *Server) registerRoutes() {
+	s.mux.HandleFunc("GET /{$}", s.handleWebIndex)
+	s.mux.HandleFunc("GET /assets/{file}", s.handleWebAsset)
 	s.mux.HandleFunc("GET /health", s.handleHealth)
 	s.mux.HandleFunc("GET /healthz", s.handleHealth)
 	s.mux.HandleFunc("GET /openapi.yaml", s.handleOpenAPI)
+
+	s.mux.HandleFunc("OPTIONS /v1/public/{path...}", s.auth.RequirePublic(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) }))
+	s.mux.HandleFunc("GET /v1/public/pulse", s.auth.RequirePublic(s.handlePublicPulse))
+	s.mux.HandleFunc("GET /v1/public/currency/intraday", s.auth.RequirePublic(s.handlePublicCurrencyIntraday))
+	s.mux.HandleFunc("GET /v1/public/atlas", s.auth.RequirePublic(s.handlePublicAtlas))
+	s.mux.HandleFunc("GET /v1/public/stream", s.auth.RequirePublic(s.handlePublicStream))
 
 	s.mux.HandleFunc("GET /v1/atlas", s.auth.RequireRead(s.handleAtlas))
 	s.mux.HandleFunc("GET /v1/admin/proposals", s.auth.RequireAdmin(s.handleProposals))
@@ -96,15 +110,201 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /v1/admin/compact", s.auth.RequireAdmin(s.handleAdminCompact))
 }
 
+func (s *Server) handleWebIndex(w http.ResponseWriter, r *http.Request) {
+	b, err := fs.ReadFile(webAssets, "web/index.html")
+	if err != nil {
+		writeJSONError(w, http.StatusNotFound, "page unavailable")
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=60")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(b)
+}
+
+func (s *Server) handleWebAsset(w http.ResponseWriter, r *http.Request) {
+	file := r.PathValue("file")
+	var contentType string
+	switch file {
+	case "app.css":
+		contentType = "text/css; charset=utf-8"
+	case "app.js":
+		contentType = "application/javascript; charset=utf-8"
+	default:
+		writeJSONError(w, http.StatusNotFound, "asset not found")
+		return
+	}
+	b, err := fs.ReadFile(webAssets, "web/"+file)
+	if err != nil {
+		writeJSONError(w, http.StatusNotFound, "asset not found")
+		return
+	}
+	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(b)
+}
+
+func (s *Server) handlePublicPulse(w http.ResponseWriter, r *http.Request) {
+	v := s.cache.Get()
+	var payload map[string]any
+	if err := json.Unmarshal(v.PublicPulseJSON, &payload); err != nil {
+		writeJSONError(w, http.StatusInternalServerError, "snapshot serialization error")
+		return
+	}
+	payload["anchor_ms"] = v.AnchorMS
+	payload["server_ms"] = time.Now().UnixMilli()
+	payload["next_pulse_ms"] = s.nextPulseMS(v)
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, payload)
+}
+
+func (s *Server) handlePublicAtlas(w http.ResponseWriter, r *http.Request) {
+	v := s.cache.Get()
+	var payload map[string]any
+	if err := json.Unmarshal(v.PublicAtlasJSON, &payload); err != nil {
+		writeJSONError(w, http.StatusInternalServerError, "atlas serialization error")
+		return
+	}
+	payload["anchor_ms"] = v.AnchorMS
+	payload["server_ms"] = time.Now().UnixMilli()
+	payload["next_pulse_ms"] = s.nextPulseMS(v)
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, payload)
+}
+
+func (s *Server) handlePublicStream(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	q.Set("topics", "tick,shock")
+	r2 := r.Clone(r.Context())
+	u := *r.URL
+	u.RawQuery = q.Encode()
+	r2.URL = &u
+	s.broker.ServeHTTP(w, r2)
+}
+
+func downsampleIntraday(pts []store.IntradayPoint, maxPts int) []store.IntradayPoint {
+	if maxPts <= 2 || len(pts) <= maxPts {
+		return pts
+	}
+	out := make([]store.IntradayPoint, 0, maxPts)
+	step := float64(len(pts)-1) / float64(maxPts-1)
+	for i := 0; i < maxPts-1; i++ {
+		idx := int(float64(i) * step)
+		out = append(out, pts[idx])
+	}
+	out = append(out, pts[len(pts)-1])
+	return out
+}
+
+func (s *Server) handlePublicCurrencyIntraday(w http.ResponseWriter, r *http.Request) {
+	v := s.cache.Get()
+	rng := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("range")))
+	if rng == "" {
+		rng = "24h"
+	}
+	nowMS := time.Now().UnixMilli()
+	var sinceMS int64
+	limit := 1500
+	switch rng {
+	case "24h":
+		sinceMS = nowMS - int64(24*time.Hour/time.Millisecond)
+		limit = 60
+	case "7d":
+		sinceMS = nowMS - int64(7*24*time.Hour/time.Millisecond)
+		limit = 400
+	case "30d":
+		sinceMS = nowMS - int64(30*24*time.Hour/time.Millisecond)
+		limit = 1600
+	case "90d":
+		sinceMS = nowMS - int64(90*24*time.Hour/time.Millisecond)
+		limit = 4800
+	case "1y":
+		sinceMS = nowMS - int64(365*24*time.Hour/time.Millisecond)
+		limit = 18000
+	case "all":
+		sinceMS = 0
+		limit = 50000
+	default:
+		rng = "24h"
+		sinceMS = nowMS - int64(24*time.Hour/time.Millisecond)
+		limit = 60
+	}
+
+	var pts []store.IntradayPoint
+	if s.store != nil {
+		rows, err := s.store.GetCurrencyIntraday(v.Snapshot.WorldID, sinceMS, limit)
+		if err != nil {
+			writeJSONError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		pts = rows
+		if len(pts) == 0 && sinceMS > 0 {
+			pts, _ = s.store.GetCurrencyIntraday(v.Snapshot.WorldID, 0, min(limit, 500))
+		}
+	}
+	if len(pts) == 0 {
+		cur := s.engine.CurrentIntradayRecord(nowMS)
+		pts = []store.IntradayPoint{{
+			DayTick:      cur.DayTick,
+			Slot:         cur.Slot,
+			TimestampMS:  cur.TimestampMS,
+			GlobalCPI:    cur.GlobalCPI,
+			IDRPerKRM:    cur.IDRPerKRM,
+			KRMPerIDR:    cur.KRMPerIDR,
+			TradeUnits:   cur.TradeUnits,
+			ActiveRoutes: cur.ActiveRoutes,
+			Storms:       cur.Storms,
+		}}
+	}
+	pts = downsampleIntraday(pts, 1500)
+	highIDR := pts[0].IDRPerKRM
+	lowIDR := pts[0].IDRPerKRM
+	for _, p := range pts[1:] {
+		if p.IDRPerKRM > highIDR {
+			highIDR = p.IDRPerKRM
+		}
+		if p.IDRPerKRM < lowIDR {
+			lowIDR = p.IDRPerKRM
+		}
+	}
+	firstIDR := pts[0].IDRPerKRM
+	lastIDR := pts[len(pts)-1].IDRPerKRM
+	changePct := 0.0
+	if firstIDR > 0 {
+		changePct = float64(int(((lastIDR/firstIDR-1.0)*100.0)*100+0.5)) / 100
+		if lastIDR < firstIDR {
+			changePct = float64(int(((lastIDR/firstIDR-1.0)*100.0)*100-0.5)) / 100
+		}
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, map[string]any{
+		"world_id":            v.Snapshot.WorldID,
+		"currency_code":       v.Snapshot.CurrencyCode,
+		"reference_fiat":      v.Snapshot.ReferenceFiat,
+		"range":               rng,
+		"interval_minutes":    30,
+		"base_idr_per_krm":    v.Snapshot.BaseIDRPerKRM,
+		"current_idr_per_krm": lastIDR,
+		"change_pct":          changePct,
+		"high_idr":            highIDR,
+		"low_idr":             lowIDR,
+		"count":               len(pts),
+		"points":              pts,
+	})
+}
+
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	v := s.cache.Get()
 	writeJSON(w, http.StatusOK, map[string]any{
-		"status":        "ok",
-		"world_id":      v.Snapshot.WorldID,
-		"tick":          v.Tick,
-		"currency_code": v.Snapshot.CurrencyCode,
-		"sse_clients":   s.broker.ClientCount(),
-		"uptime_sec":    int64(time.Since(s.started).Seconds()),
+		"status":           "ok",
+		"world_id":         v.Snapshot.WorldID,
+		"tick":             v.Tick,
+		"slot":             v.Slot,
+		"interval_minutes": v.Snapshot.IntervalMinutes,
+		"currency_code":    v.Snapshot.CurrencyCode,
+		"sse_clients":      s.broker.ClientCount(),
+		"uptime_sec":       int64(time.Since(s.started).Seconds()),
 	})
 }
 

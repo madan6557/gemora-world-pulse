@@ -113,3 +113,97 @@ func TestSQLiteVacuumAndOpenAuto(t *testing.T) {
 	// Verify PostgresStore implements Store at compile time.
 	var _ Store = (*PostgresStore)(nil)
 }
+
+func TestSQLiteIntradayTieringAndReset(t *testing.T) {
+	dir := t.TempDir()
+	dbPath := filepath.Join(dir, "tier.db")
+	pqDir := filepath.Join(dir, "parquet")
+
+	st, err := OpenSQLite(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	p, err := worldpack.Load("../../worldpacks/gemora")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eng, err := sim.NewEngine(p, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Simulate 420 days via StepDay for baseline heavy rows + add intraday ticks spanning >364 days.
+	if err := st.SaveTickBatch(p.World.ID, eng.StepDays(420)); err != nil {
+		t.Fatal(err)
+	}
+	var intraSteps []sim.IntradayStepResult
+	for i := 0; i < 40; i++ {
+		stRes := eng.Step30(int64(1000 + i*1800_000))
+		intraSteps = append(intraSteps, stRes)
+	}
+	cp, err := eng.SaveCheckpoint()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := st.CommitIntradayBatch(p.World.ID, intraSteps, eng.Tick(), cp); err != nil {
+		t.Fatal(err)
+	}
+
+	pts, err := st.GetCurrencyIntraday(p.World.ID, 0, 100)
+	if err != nil || len(pts) != 40 {
+		t.Fatalf("expected 40 intraday points, got %d err=%v", len(pts), err)
+	}
+	if pts[0].TimestampMS >= pts[len(pts)-1].TimestampMS {
+		t.Fatalf("intraday points not sorted ascending")
+	}
+	filtered, err := st.GetCurrencyIntraday(p.World.ID, int64(1000+20*1800_000), 100)
+	if err != nil || len(filtered) != 20 {
+		t.Fatalf("expected 20 filtered intraday points, got %d err=%v", len(filtered), err)
+	}
+
+	// CompactHistory should prune heavy daily/weekly/per-faction rows while keeping currency_intraday and global monetary_daily.
+	beforeStats, _ := st.Stats(p.World.ID)
+	rep, err := st.CompactHistory(p.World.ID, eng.Tick(), 364, pqDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.PrunedDailyRows == 0 || rep.ArchivedFiles == 0 {
+		t.Fatalf("expected pruning and archive export, got %+v", rep)
+	}
+	if _, err := os.Stat(filepath.Join(pqDir, "currency_intraday.parquet")); err != nil {
+		t.Fatalf("missing currency_intraday.parquet: %v", err)
+	}
+	afterStats, _ := st.Stats(p.World.ID)
+	if afterStats["currency_intraday"] != 40 {
+		t.Fatalf("currency_intraday must never be pruned, got %d", afterStats["currency_intraday"])
+	}
+	if afterStats["weather_daily"] >= beforeStats["weather_daily"] {
+		t.Fatalf("expected weather_daily to be pruned: before=%d after=%d", beforeStats["weather_daily"], afterStats["weather_daily"])
+	}
+	globalMon, err := st.GetMonetaryHistory(p.World.ID, "", 5000)
+	if err != nil || len(globalMon) == 0 {
+		t.Fatalf("expected global monetary_daily preserved, got %d err=%v", len(globalMon), err)
+	}
+
+	// Meta & ResetWorld idempotency.
+	if err := st.SetMeta(p.World.ID, "reset_epoch", "ep-1"); err != nil {
+		t.Fatal(err)
+	}
+	if v, ok, err := st.GetMeta(p.World.ID, "reset_epoch"); err != nil || !ok || v != "ep-1" {
+		t.Fatalf("unexpected meta: %q %v %v", v, ok, err)
+	}
+	if err := st.ResetWorld(p.World.ID); err != nil {
+		t.Fatal(err)
+	}
+	resetStats, _ := st.Stats(p.World.ID)
+	for tbl, n := range resetStats {
+		if n != 0 {
+			t.Fatalf("expected table %s empty after ResetWorld, got %d", tbl, n)
+		}
+	}
+	if v, ok, err := st.GetMeta(p.World.ID, "reset_epoch"); err != nil || !ok || v != "ep-1" {
+		t.Fatalf("reset_epoch should remain controlled by caller, got %q %v %v", v, ok, err)
+	}
+}

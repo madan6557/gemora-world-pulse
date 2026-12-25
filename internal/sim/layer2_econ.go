@@ -4,9 +4,20 @@ import (
 	"math"
 )
 
+// diurnalActivity returns a normalized market activity curve over the 52 half-hour slots
+// of a 26-hour Gemora day. Its mean over slots 0..51 is exactly 1.0.
+func diurnalActivity(slot int) float64 {
+	return 1.0 - 0.35*math.Cos(2*math.Pi*float64(slot-4)/float64(IntervalsPerDay))
+}
+
 // stepLayer2 runs production, consumption, damped KRM market pricing, logistics,
 // and single-currency Kron (KRM) fiscal & purchasing-power updates.
 func (e *Engine) stepLayer2(date GemoraDate) {
+	e.stepProduction(date)
+	e.stepMarkets(date, 1, true, -1)
+}
+
+func (e *Engine) stepProduction(date GemoraDate) {
 	t := e.pack.World.Tuning
 	nC := e.nCommodities
 
@@ -141,9 +152,14 @@ func (e *Engine) stepLayer2(date GemoraDate) {
 			e.foodSecurity[r] = 1
 		}
 	}
+}
+
+func (e *Engine) stepMarkets(date GemoraDate, dt float64, endDay bool, slot int) {
+	t := e.pack.World.Tuning
+	nC := e.nCommodities
 
 	// 2. Trade route logistics & arbitrage in single currency KRM.
-	e.stepTradeRoutes(date, t.TradeArbitrageRate)
+	e.stepTradeRoutesInterval(date, t.TradeArbitrageRate, dt, endDay, slot)
 
 	// 3. Damped Supply & Demand pricing in KRM with daily move clamp.
 	var cpiSum float64
@@ -170,8 +186,8 @@ func (e *Engine) stepLayer2(date GemoraDate) {
 			if cur <= 0 || math.IsNaN(cur) || math.IsInf(cur, 0) {
 				cur = cmd.BasePriceKRM
 			}
-			delta := (target - cur) * t.PriceDamping
-			maxMove := cur * t.MaxDailyPriceMovePct
+			delta := (target - cur) * (1 - math.Pow(1-t.PriceDamping, dt))
+			maxMove := cur * t.MaxDailyPriceMovePct * dt
 			delta = clamp(delta, -maxMove, maxMove)
 			nextP := clamp(cur+delta, minP, maxP)
 			e.price[base+c] = nextP
@@ -198,12 +214,16 @@ func (e *Engine) stepLayer2(date GemoraDate) {
 	var totalSupply, totalReserve float64
 	for f := 0; f < e.nFactions; f++ {
 		tb := e.factionTradeBalanceKRM[f]
+		tbStep := tb
+		if slot >= 0 {
+			tbStep = e.slotFactionFlow[f]
+		}
 		// Trade balance feeds reserves; war drains reserves slightly.
 		warDrain := 0.0
 		if e.factionAtWar(f) {
-			warDrain = e.factionLiquidityKRM[f] * 0.0008
+			warDrain = e.factionLiquidityKRM[f] * 0.0008 * dt
 		}
-		e.factionReserveKRM[f] = math.Max(1000.0, e.factionReserveKRM[f]+tb*0.20-warDrain)
+		e.factionReserveKRM[f] = math.Max(1000.0, e.factionReserveKRM[f]+tbStep*0.20-warDrain)
 		totalSupply += e.factionLiquidityKRM[f]
 		totalReserve += e.factionReserveKRM[f]
 
@@ -216,7 +236,7 @@ func (e *Engine) stepLayer2(date GemoraDate) {
 			}
 		}
 		if fcPop > 0 {
-			e.factionCPI[f] = e.factionCPI[f] + (fcSum/fcPop-e.factionCPI[f])*t.MonetaryDamping*4.0
+			e.factionCPI[f] = e.factionCPI[f] + (fcSum/fcPop-e.factionCPI[f])*(1-math.Pow(1-t.MonetaryDamping*4.0, dt))
 		}
 		e.factionPurchasingPower[f] = 100.0 / math.Max(1.0, e.factionCPI[f])
 
@@ -229,17 +249,57 @@ func (e *Engine) stepLayer2(date GemoraDate) {
 		if tb < 0 {
 			targetSpread += clamp((-tb/math.Max(1, e.factionReserveKRM[f]))*0.5, 0, 0.03)
 		}
-		e.factionSpread[f] += (clamp(targetSpread, 0, 0.25) - e.factionSpread[f]) * t.MonetaryDamping
+		e.factionSpread[f] += (clamp(targetSpread, 0, 0.25) - e.factionSpread[f]) * (1 - math.Pow(1-t.MonetaryDamping, dt))
 	}
 	e.totalSupplyKRM = totalSupply
 	e.totalReserveKRM = totalReserve
 	if totalSupply > 0 {
 		e.reserveBackingRatio = totalReserve / totalSupply
 	}
+
+	// Mean-reverting intraday basis anchored to the 26-hour fundamental purchasing power.
+	if slot >= 0 {
+		act := diurnalActivity(slot)
+		stormCount := 0
+		for r := 0; r < e.nRegions; r++ {
+			if e.weather[r] == WeatherStorm {
+				stormCount++
+			}
+		}
+		disruptCount := 0
+		for i := 0; i < e.nRoutes; i++ {
+			if !e.routeActive[i] {
+				disruptCount++
+			}
+		}
+		stress := (float64(stormCount)/math.Max(1, float64(e.nRegions)))*0.7 +
+			(float64(disruptCount)/math.Max(1, float64(e.nRoutes)))*0.3
+		flowSignal := clamp(e.slotTradeFlow*0.000015, -0.0018, 0.0018)
+		noise := (e.rng.Float64()*2.0 - 1.0) * 0.0018 * act
+		impulse := noise + flowSignal - stress*0.0012
+		e.intradayBasis = clamp(e.intradayBasis*0.86+impulse, -0.025, 0.025)
+	}
 }
 
 func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
+	e.stepTradeRoutesInterval(date, arbRate, 1, true, -1)
+}
+
+func (e *Engine) stepTradeRoutesInterval(date GemoraDate, arbRate, dt float64, endDay bool, slot int) {
 	nC := e.nCommodities
+	if len(e.slotFactionFlow) != e.nFactions {
+		e.slotFactionFlow = make([]float64, e.nFactions)
+	}
+	for f := range e.slotFactionFlow {
+		e.slotFactionFlow[f] = 0
+	}
+	e.slotTradeFlow = 0
+	e.slotTradeUnits = 0
+	act := 1.0
+	if slot >= 0 {
+		act = diurnalActivity(slot)
+	}
+
 	for rtIdx, rt := range e.pack.Routes {
 		a := e.regionMap[rt.FromRegion]
 		b := e.regionMap[rt.ToRegion]
@@ -269,7 +329,9 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 		}
 		if e.routeDisruptDays[rtIdx] > 0 {
 			disrupt = 1.0
-			e.routeDisruptDays[rtIdx]--
+			if endDay {
+				e.routeDisruptDays[rtIdx]--
+			}
 		}
 		if disrupt >= 0.80 {
 			e.routeActive[rtIdx] = false
@@ -280,7 +342,7 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 
 		e.routeActive[rtIdx] = true
 		e.routeStatus[rtIdx] = "open"
-		capLeft := rt.Capacity * (1.0 - disrupt*0.5)
+		capLeft := rt.Capacity * dt * act * (1.0 - disrupt*0.5)
 		e.routeTravelDays[rtIdx] = rt.DistanceDays * (1.0 + disrupt*0.6)
 		if e.canon && date.Year >= 47 && (rt.ID == "sable-kuro" || rt.ID == "weft-aurora") && date.DayOfYear >= 268 && date.DayOfYear < 296 {
 			e.routeTravelDays[rtIdx] *= 1.35
@@ -291,7 +353,7 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 		movedTotal := 0.0
 
 		// Arbitrage trade on highest spread commodities (subject to news latency perception!).
-		for c := 0; c < nC && capLeft > 1.0; c++ {
+		for c := 0; c < nC && capLeft > 1.0*dt; c++ {
 			if e.rng.Float64() > 0.35 && c > 7 {
 				continue
 			}
@@ -320,8 +382,8 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 			if surplus <= 1.0 {
 				continue
 			}
-			qty := math.Min(capLeft, surplus*arbRate)
-			if qty <= 0.1 {
+			qty := math.Min(capLeft, surplus*(1-math.Pow(1-arbRate, dt)))
+			if qty <= 0.1*dt {
 				continue
 			}
 			e.stock[from*nC+c] -= qty
@@ -331,7 +393,15 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 			}
 			delivered := qty - lost
 			if e.canon {
-				e.life.Cargo = append(e.life.Cargo, Shipment{e.tick + int64(math.Ceil(e.routeTravelDays[rtIdx])), to*nC + c, delivered})
+				if slot >= 0 {
+					travelSlots := int64(math.Max(1, math.Round(e.routeTravelDays[rtIdx]*float64(IntervalsPerDay))))
+					absDue := date.Tick*IntervalsPerDay + int64(slot) + travelSlots
+					// Coalesce multi-day cargo to daily arrival (slot 0) so checkpoints stay compact (~20-25 KB).
+					dueDay := (absDue + IntervalsPerDay - 1) / IntervalsPerDay
+					e.addCargo(dueDay, 0, to*nC+c, delivered)
+				} else {
+					e.life.Cargo = append(e.life.Cargo, Shipment{Due: e.tick + int64(math.Ceil(e.routeTravelDays[rtIdx])), Slot: to*nC + c, Qty: delivered})
+				}
 			} else {
 				e.stock[to*nC+c] += delivered
 			}
@@ -341,6 +411,10 @@ func (e *Engine) stepTradeRoutes(date GemoraDate, arbRate float64) {
 			tradeVal := delivered * e.price[from*nC+c]
 			e.factionTradeBalanceKRM[fromF] += tradeVal
 			e.factionTradeBalanceKRM[toF] -= tradeVal
+			e.slotFactionFlow[fromF] += tradeVal
+			e.slotFactionFlow[toF] -= tradeVal
+			e.slotTradeFlow += tradeVal * (1.0 - risk*2.0)
+			e.slotTradeUnits += delivered
 		}
 		e.routeLoad[rtIdx] = movedTotal
 	}

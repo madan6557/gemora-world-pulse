@@ -442,9 +442,9 @@
     "bidirectional": true
   },
   {
-    "id": "iron-lira",
-    "from_region": "iron",
-    "to_region": "lira",
+    "id": "lira-iron",
+    "from_region": "lira",
+    "to_region": "iron",
     "mode": "relay",
     "distance_days": 1.5,
     "capacity": 120,
@@ -468,11 +468,11 @@
     "bidirectional": true
   },
   {
-    "id": "iron-kuro",
-    "from_region": "iron",
+    "id": "lira-kuro",
+    "from_region": "lira",
     "to_region": "kuro",
     "mode": "relay",
-    "distance_days": 1.2,
+    "distance_days": 1.9,
     "capacity": 120,
     "base_cost_krm": 0.4,
     "base_risk": 0.01,
@@ -481,11 +481,11 @@
     "bidirectional": true
   },
   {
-    "id": "iron-lumen",
-    "from_region": "iron",
+    "id": "lira-lumen",
+    "from_region": "lira",
     "to_region": "lumen",
     "mode": "relay",
-    "distance_days": 1.0,
+    "distance_days": 1.9,
     "capacity": 120,
     "base_cost_krm": 0.4,
     "base_risk": 0.01,
@@ -533,11 +533,11 @@
     "bidirectional": true
   },
   {
-    "id": "iron-isle",
-    "from_region": "iron",
-    "to_region": "isle",
+    "id": "lira-hollows",
+    "from_region": "lira",
+    "to_region": "hollows",
     "mode": "relay",
-    "distance_days": 0.9,
+    "distance_days": 1.1,
     "capacity": 120,
     "base_cost_krm": 0.4,
     "base_risk": 0.01,

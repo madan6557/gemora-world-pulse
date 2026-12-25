@@ -50,16 +50,20 @@ type StateDelta struct {
 }
 
 func (e *Engine) stepLayer4(date GemoraDate) {
+	e.stepEvents(date, 1, true)
+}
+
+func (e *Engine) stepEvents(date GemoraDate, dt float64, startDay bool) {
 	t := e.pack.World.Tuning
 	// Decay active shock cooldowns.
 	for k, v := range e.shockCooldown {
-		if v > 0 {
+		if startDay && v > 0 {
 			e.shockCooldown[k] = v - 1
 		}
 	}
 
 	// Probabilistically trigger calibrated world shocks.
-	if e.rng.Float64() < t.ShockDailyProb {
+	if e.rng.Float64() < 1-math.Pow(1-t.ShockDailyProb, dt) {
 		types := []string{"drought", "plague", "quake", "mine_discovery", "tech_breakthrough", "gemosphere_bloom"}
 		if e.canon {
 			types = []string{"drought", "quake", "mine_discovery", "gemosphere_bloom"}

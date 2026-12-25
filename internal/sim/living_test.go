@@ -99,7 +99,7 @@ func TestBridgeAndRecovery(t *testing.T) {
 				}
 			}
 			for _, r := range snap.Regions {
-				if r.Population <= 0 || (r.ID == "iron" && r.Population <= 50000) {
+				if r.Population <= 0 || (r.ID == "lira" && r.Population <= 50000) || (r.ID == "iron" && r.Population <= 25000) {
 					t.Fatal(r)
 				}
 			}

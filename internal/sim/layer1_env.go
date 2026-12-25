@@ -39,19 +39,36 @@ func (w WeatherState) String() string {
 
 // stepLayer1 updates daily weather via Markov transitions and regenerates natural resources.
 func (e *Engine) stepLayer1(date GemoraDate) {
+	e.stepEnvironment(date, 1, true, 1, -1)
+}
+
+func (e *Engine) stepEnvironment(date GemoraDate, refresh float64, endDay bool, regenDays float64, slot int) {
 	mIdx := date.Month - 1
 	if mIdx < 0 || mIdx >= len(e.pack.World.Calendar.MonthNames) {
 		mIdx = 0
 	}
+	diurnalTemp := 0.0
+	if slot >= 0 {
+		// Gentle 26-hour thermal wave: cooler before dawn, warmer midday.
+		diurnalTemp = -1.8 * math.Cos(2*math.Pi*float64(slot-4)/float64(IntervalsPerDay))
+	}
 
 	for r := 0; r < e.nRegions; r++ {
 		z := &e.pack.ClimateZones[e.regionZoneIdx[r]]
+		if refresh < 1 && e.regionDroughtDays[r] == 0 && e.rng.Float64() >= refresh {
+			targetTemp := z.MonthlyTempC[mIdx] + diurnalTemp
+			e.temperatureC[r] += (targetTemp-e.temperatureC[r])*0.06 + (e.rng.Float64()-0.5)*0.3
+			if regenDays > 0 {
+				e.regenerateRegion(r, e.weather[r], date, regenDays)
+			}
+			continue
+		}
 		baseTemp := z.MonthlyTempC[mIdx]
 		rainProb := z.MonthlyRainfall[mIdx]
 
 		// Daily jitter around seasonal curve.
 		jitter := (e.rng.Float64() - 0.5) * 4.5
-		temp := baseTemp + jitter
+		temp := baseTemp + jitter + diurnalTemp
 
 		prev := e.weather[r]
 		roll := e.rng.Float64()
@@ -88,7 +105,9 @@ func (e *Engine) stepLayer1(date GemoraDate) {
 		// Shock override: forced drought/storm windows from active shocks.
 		if e.regionDroughtDays[r] > 0 {
 			next = WeatherDrought
-			e.regionDroughtDays[r]--
+			if endDay {
+				e.regionDroughtDays[r]--
+			}
 		}
 
 		e.weather[r] = next
@@ -119,28 +138,34 @@ func (e *Engine) stepLayer1(date GemoraDate) {
 			e.harvestMult[r] = z.HarvestMod
 		}
 
-		// Regenerate renewable resource deposits via logistic growth.
-		for _, depIdx := range e.regionDepositIdx[r] {
-			dep := &e.deposits[depIdx]
-			if !dep.Renewable || dep.Capacity <= 0 {
-				continue
-			}
-			// Drought slows biological regeneration; lore crystals regenerate with Gemosphere resonance.
-			regenMod := 1.0
-			if e.pack.Commodities[dep.CommodityIdx].Category == "lore" {
-				regenMod = date.GemosphereLevel * e.regionLoreYieldMod[r]
-				if next == WeatherGemosphereSurge {
-					regenMod *= 1.8
-				}
-			} else if next == WeatherDrought {
-				regenMod = 0.25
-			} else if next == WeatherRain {
-				regenMod = 1.15
-			}
-			frac := dep.Remaining / dep.Capacity
-			growth := dep.RegenPerDay * regenMod * (1.0 - frac) * (0.4 + 0.6*frac)
-			dep.Remaining = clamp(dep.Remaining+growth, 0, dep.Capacity)
+		if regenDays > 0 {
+			e.regenerateRegion(r, next, date, regenDays)
 		}
+	}
+}
+
+func (e *Engine) regenerateRegion(r int, next WeatherState, date GemoraDate, days float64) {
+	// Regenerate renewable resource deposits via logistic growth.
+	for _, depIdx := range e.regionDepositIdx[r] {
+		dep := &e.deposits[depIdx]
+		if !dep.Renewable || dep.Capacity <= 0 {
+			continue
+		}
+		// Drought slows biological regeneration; lore crystals regenerate with Gemosphere resonance.
+		regenMod := 1.0
+		if e.pack.Commodities[dep.CommodityIdx].Category == "lore" {
+			regenMod = date.GemosphereLevel * e.regionLoreYieldMod[r]
+			if next == WeatherGemosphereSurge {
+				regenMod *= 1.8
+			}
+		} else if next == WeatherDrought {
+			regenMod = 0.25
+		} else if next == WeatherRain {
+			regenMod = 1.15
+		}
+		frac := dep.Remaining / dep.Capacity
+		growth := days * dep.RegenPerDay * regenMod * (1.0 - frac) * (0.4 + 0.6*frac)
+		dep.Remaining = clamp(dep.Remaining+growth, 0, dep.Capacity)
 	}
 }
 

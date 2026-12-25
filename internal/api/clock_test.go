@@ -125,3 +125,109 @@ func BenchmarkAtlas(b *testing.B) {
 		}
 	}
 }
+
+func TestIntradayRolloverPublicAPIAndUI(t *testing.T) {
+	st, err := store.OpenSQLite(filepath.Join(t.TempDir(), "public.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	s, anchor := liveAtlas(t, st)
+
+	// Advance +30m, +60m, +25h30m, +26h
+	checkSlot := func(offset time.Duration, wantDays int64, wantSlot int) {
+		if _, err := s.syncClock(anchor.Add(offset)); err != nil {
+			t.Fatal(err)
+		}
+		v := s.cache.Get()
+		if v.Tick != sim.PresentTick+wantDays || v.Slot != wantSlot {
+			t.Fatalf("at +%v: got tick=%d slot=%d, want +%d slot=%d", offset, v.Tick, v.Slot, wantDays, wantSlot)
+		}
+	}
+	checkSlot(30*time.Minute, 0, 1)
+	checkSlot(60*time.Minute, 0, 2)
+	checkSlot(25*time.Hour+30*time.Minute, 0, 51)
+	checkSlot(26*time.Hour, 1, 0)
+
+	// HTML & JS assets
+	for _, tc := range []struct {
+		path string
+		ct   string
+	}{
+		{"/", "text/html"},
+		{"/assets/app.css", "text/css"},
+		{"/assets/app.js", "application/javascript"},
+	} {
+		rr := httptest.NewRecorder()
+		s.mux.ServeHTTP(rr, httptest.NewRequest("GET", tc.path, nil))
+		if rr.Code != 200 || rr.Header().Get("Content-Type") == "" {
+			t.Fatalf("GET %s failed: %d", tc.path, rr.Code)
+		}
+	}
+
+	// CORS preflight
+	optReq := httptest.NewRequest("OPTIONS", "/v1/public/pulse", nil)
+	optReq.Header.Set("Origin", "https://morneven.com")
+	optRes := httptest.NewRecorder()
+	s.mux.ServeHTTP(optRes, optReq)
+	if optRes.Code != 204 || optRes.Header().Get("Access-Control-Allow-Origin") != "https://morneven.com" {
+		t.Fatalf("CORS preflight failed: %d origin=%q", optRes.Code, optRes.Header().Get("Access-Control-Allow-Origin"))
+	}
+
+	// Public pulse verifies Lirang core & Iron Citadel frontline
+	pReq := httptest.NewRequest("GET", "/v1/public/pulse", nil)
+	pReq.Header.Set("Origin", "https://morneven.com")
+	pRes := httptest.NewRecorder()
+	s.mux.ServeHTTP(pRes, pReq)
+	if pRes.Code != 200 {
+		t.Fatalf("GET /v1/public/pulse: %d", pRes.Code)
+	}
+	var pulse struct {
+		IntervalMinutes int            `json:"interval_minutes"`
+		CoreRegion      map[string]any `json:"core_region"`
+		FrontlineRegion map[string]any `json:"frontline_region"`
+	}
+	if err := json.Unmarshal(pRes.Body.Bytes(), &pulse); err != nil {
+		t.Fatal(err)
+	}
+	if pulse.IntervalMinutes != 30 || pulse.CoreRegion["id"] != "lira" || pulse.FrontlineRegion["id"] != "iron" {
+		t.Fatalf("unexpected public pulse: %+v", pulse)
+	}
+
+	// Public intraday history
+	iRes := httptest.NewRecorder()
+	s.mux.ServeHTTP(iRes, httptest.NewRequest("GET", "/v1/public/currency/intraday?range=24h", nil))
+	if iRes.Code != 200 {
+		t.Fatalf("GET /v1/public/currency/intraday: %d", iRes.Code)
+	}
+	var intra struct {
+		Count  int                   `json:"count"`
+		Points []store.IntradayPoint `json:"points"`
+	}
+	if err := json.Unmarshal(iRes.Body.Bytes(), &intra); err != nil || intra.Count < 10 {
+		t.Fatalf("unexpected intraday payload: count=%d err=%v", intra.Count, err)
+	}
+
+	// Public atlas
+	aRes := httptest.NewRecorder()
+	s.mux.ServeHTTP(aRes, httptest.NewRequest("GET", "/v1/public/atlas", nil))
+	if aRes.Code != 200 {
+		t.Fatalf("GET /v1/public/atlas: %d", aRes.Code)
+	}
+
+	// Rate limit check (burst=25)
+	got429 := false
+	for i := 0; i < 35; i++ {
+		rr := httptest.NewRecorder()
+		req := httptest.NewRequest("GET", "/v1/public/pulse", nil)
+		req.RemoteAddr = "203.0.113.10:12345"
+		s.mux.ServeHTTP(rr, req)
+		if rr.Code == 429 {
+			got429 = true
+			break
+		}
+	}
+	if !got429 {
+		t.Fatalf("expected 429 from public per-IP rate limiter")
+	}
+}
