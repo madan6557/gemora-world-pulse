@@ -21,6 +21,7 @@ ENV PORT=8080 \
     WORLDPULSE_PARQUET_OUT=/data/parquet \
     WORLDPULSE_KEEP_DAILY=364
 EXPOSE 8080
+# HIVE sets http_proxy, and BusyBox wget would send this local check through it.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/healthz" >/dev/null || exit 1
+  CMD wget -Y off -qO- "http://127.0.0.1:${PORT}/healthz" >/dev/null || exit 1
 CMD ["worldpulse", "serve"]
